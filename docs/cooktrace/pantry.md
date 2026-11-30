@@ -62,7 +62,7 @@ Delivery uses whatever push provider you have configured (Apprise, Gotify, or nt
 
 The details sheet's Nutrition rows are editable directly in Edit mode. Pick a serving size (e.g. `100 g`, `1 slice (28 g)`) and enter values per serving; the FDA-style label on any recipe using this item recomputes on the fly.
 
-For **Recompute From Pantry** to cross the volume-to-mass boundary, each item can carry a **`g_per_cup`** density override. Recipe Editor and Recipe View both surface a "Set N g/cup" chip next to any skipped ingredient so you can fill densities in one tap without leaving the recipe.
+For **Recompute From Pantry** to cross the volume-to-mass boundary (a recipe's tsp, tbsp or cups of an item you weigh in grams), each item can carry a **Density** in grams per cup. Set it in the item's sheet in Edit mode, below Serving Size: type it from the package or a kitchen scale, or tap **Look It Up** to fill it from the built-in table of common ingredients (from the next release; before, the sheet had no field for it). A recipe that skips an ingredient for its missing density offers "Set N g/cup" when the table knows the ingredient, and **Set Density** otherwise, which opens the item's sheet at that field.
 
 ## Barcode scanning
 

@@ -130,7 +130,7 @@ The Nutrition column renders a full FDA-style label via `NutritionFactsBox.svelt
 
 ### Auto-recompute from Pantry
 
-Tap **Recompute From Pantry** on the Nutrition column and every linked pantry row contributes its nutrition to the total, weighted by ingredient quantity. Volume-to-grams jumps use the density table and, cross-family (mass to volume), each pantry item's `g_per_cup` override. Ingredients without a linked pantry item or without a density get a skipped-item badge with an inline "Set N g/cup" chip so you can fill the gap in one tap.
+Tap **Recompute From Pantry** on the Nutrition column and every linked pantry row contributes its nutrition to the total, weighted by ingredient quantity. Volume-to-grams jumps use the density table and, cross-family (mass to volume), each pantry item's `g_per_cup` override. Ingredients without a linked pantry item or without a density are listed as skipped. One that needs a density offers an inline "Set N g/cup" chip when the built-in table knows it, and **Set Density** otherwise, which opens the pantry item at its density field (from the next release).
 
 ## Sharing
 
