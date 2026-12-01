@@ -146,7 +146,7 @@ Deliberately not in the current MCP surface:
 
 ## CookTrace
 
-Twenty-six tools across three phases.
+Twenty-seven tools across three phases.
 
 ### Read tools (`mcp:read`)
 
@@ -169,6 +169,7 @@ Twenty-six tools across three phases.
 | `add_shopping_item` | Add one item to the shopping list | `name*`, `quantity`, `unit`, `aisle` | The created item |
 | `check_shopping_item` | Mark a shopping list item checked/unchecked | `item_id*`, `checked*` | `ok`, `item_id`, `name`, `checked` |
 | `update_pantry_stock` | Update an existing pantry item's stock/quantity | `item_id*`, `in_stock`, `quantity` | `ok`, `item_id`, `name`, `in_stock`, `quantity`. Does not create new pantry rows. |
+| `update_pantry_item` | Rename or tidy an existing pantry item (from the next release) | `item_id*`, `name`, `brand`, `notes`, `category_id` (one of your pantry categories; `null` takes it off) | `ok`, `item_id`, `was`, `name`, and `changed` (the fields that differed). Only the fields sent change; only your own items. |
 | `update_recipe` | Change one of the caller's recipes; only the fields sent change | `recipe_id*`, `name`, `description`, `servings`, `prep_minutes`, `cook_minutes`, `rest_minutes`, `total_minutes` (`null` goes back to the sum), `ingredients` (replaces the list; pantry links kept by name), `steps` (replaces the list), `tags`, `source_url`, `notes`, `nutrition` (per serving, by key: `calories`, `proteins`, `carbohydrates`, `fat`, `fiber`, `sugars`, `sodium` and the rest the app's Nutrition Facts box shows; `null` removes one; merged), `category` (an id or name from `list_recipe_categories`, any case; `null` takes it off; an unknown or ambiguous name is an error, never a new category), `favorite`, `rating` (1 to 5, `null` for none) | `changed` (the fields that differed; `[]` and nothing saved when none did) and `updated`: id, name, servings, counts, `img_url`, `nutrition`. Saves as the app does: the replaced copy is kept as an earlier version and a change to what you cook is a new version in History, so every edit can be undone in the app. Favorite and rating aren't part of a version, so changing them adds none. |
 | `set_recipe_image` | Set a recipe's photo | `recipe_id*`, `image_url` (public http/https, fetched through the address guard; your server's own network only with `ALLOW_PRIVATE_RECIPE_URLS`) or `image_data` (base64, with or without a `data:` prefix) | `updated`, with the new `/uploads/...` path. JPEG, PNG, WebP, GIF, AVIF or HEIC by its bytes, up to 12 MB. The previous photo stays in the earlier version. |
 | `plan_cook` | Plan a recipe for a day, as the app's Plan a Cook does | `recipe_id*`, `date*`, `any_day` (some day of the week the date falls in), `meal_type`, `servings` (leave out unless the user said; the list then uses the recipe's own), `notes` | `planned`: entry_id, recipe_id, recipe_name, date, any_day, meal_type, servings, notes. Never logs a cook. Can plan a recipe shared with the caller, as the app can. |

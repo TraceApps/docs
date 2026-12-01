@@ -38,6 +38,7 @@ CookTrace registers 21 tools that Trace can call in a single conversation, spann
 - `add_to_pantry`: create a pantry item.
 - `set_pantry_density`: set `g_per_cup` so nutrition can convert cross-family.
 - `set_pantry_stock`: mark an item in/out of stock or set a quantity.
+- `update_pantry_items`: rename, translate or tidy pantry items (name, brand, notes, category), many in one go: "translate my pantry to English" (from the next release).
 - `add_to_cookbook`: put a recipe into a cookbook.
 - `import_recipe_from_url`: scrape and save a URL.
 - `create_recipe`: build a new recipe from a structured payload (used by the photo-import flow).

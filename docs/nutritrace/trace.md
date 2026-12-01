@@ -28,6 +28,7 @@ Trace runs a tool-use loop (up to 12 rounds per turn) with a set of NutriTrace-s
 - **`log_food`**: add a specific known food to a meal on a date.
 - **`log_quick_calories`**: add a Quick Calories entry (no persistent food row) to a meal on a date, for a calorie number you give it ("log 200 calories for lunch"). Trace is told never to put its own estimates there; those come on a card.
 - **`add_activity_entry`**: log a manual workout.
+- **`update_foods`**: rename, translate or tidy foods in your Foods library (name, brand, notes, categories), many in one go; nutrition, portions and photos stay as they are. It finds them with the read tool **`get_foods`** (from the next release).
 
 ### Propose-and-review tools
 

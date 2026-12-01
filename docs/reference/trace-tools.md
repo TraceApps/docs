@@ -43,6 +43,7 @@ Twenty-one tools; the biggest surface of the four. Read tools return recipe, pan
 | `add_to_pantry` | New pantry item or update by name | `name*`, `in_stock`, `quantity`, `unit`, `brand`, `notes` | Pantry row id |
 | `set_pantry_density` | Volume-to-weight conversion | `pantry_id*`, `g_per_cup*` | Enables cross-family nutrition calc |
 | `set_pantry_stock` | "I'm out of butter" | `pantry_id*`, `in_stock*` | Boolean flip |
+| `update_pantry_items` | Rename, translate or tidy pantry items, many at once (from the next release) | `items*` (array of `{pantry_id*, name, brand, notes, category_id}`, up to 100; only the fields given change) | `changed` (each item's old and new name) and `failed` |
 | `add_to_cookbook` | Add recipes to a regular cookbook | `cookbook_id*`, `recipe_ids*` | Updated recipe list |
 | `import_recipe_from_url` | Scrape schema.org/Recipe | `url*`, `add_to_pantry`, `apply_tags` | New recipe id in the library |
 | `create_recipe` | Dictated or photo-imported recipe | `name*`, `ingredients*`, `steps*`, plus optional metadata | New recipe id |
@@ -114,6 +115,8 @@ Sixteen tools covering diary reads, wellness reads, and structured writes. The `
 | `get_wellness_data` | Wearable metrics (steps, sleep, HR, HRV, readiness, VO2) | `from*`, `to*` | Daily rows across enabled sources |
 | `get_body_composition` | Withings scale data | `from*`, `to*` | Weight, body fat %, muscle mass, visceral fat, ECG, segmental |
 | `get_diary` | One date's diary, or every day of a range | `date*`, `to` (last day of a range, up to 31 days a call) | Meals, items, nutrition, water, day notes, activities. With `to`: `days[]`, `days_with_nothing_logged` (counted, not listed), `complete`, `next_from` (where the rest starts) and `more`, about 16,000 characters a call |
+| `get_foods` | The Foods library with ids, page by page (from the next release) | `query` (name or brand, accents aside), `offset` | `count`, `offset`, `next_offset` and `foods[]` (100 a page): id, name, brand, categories, notes |
+| `update_foods` | Rename, translate or tidy foods, many at once (from the next release) | `items*` (array of `{food_id*, name, brand, notes, categories}`, up to 100) | `changed` (each food's old and new name) and `failed`. Nutrition, portions and photos stay as they are. |
 | `get_meals` | Saved Meals and Recipes library, page by page | `query`, `offset` | `count` (every match), `offset`, `returned`, `next_offset`, `complete`, `more` and `meals[]` (50 a page, meals then recipes, by name): items, totals, notes |
 | `get_workouts` | Wearable-synced workouts | `from*`, `to*` | Name, duration, distance, HR, GPS availability |
 | `get_goals` | Nutrition and wellness targets | none | Calorie, macro, nutrient targets |
