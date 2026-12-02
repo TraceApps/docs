@@ -38,6 +38,8 @@ LiftTrace registers 21 tools that Trace can call across a single conversation, s
 
 Trace won't write to a date more than 60 days before or after today until you confirm it, so a model that guessed the wrong year can't file a workout where you'd never find it.
 
+Each reply lists the steps it took under it, and a tool call the model only wrote out as text is taken out: see [What a reply shows](../trace/setup.md#reply-steps).
+
 Trace picks tools per turn based on the conversation. Multi-tool turns are common ("check my active program, look at last week's push sessions, prescribe today").
 
 ## Context Trace has by default

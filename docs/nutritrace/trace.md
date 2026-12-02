@@ -41,6 +41,8 @@ These two tools have the strictest system-prompt guardrails. The model is told: 
 
 A named food you ask Trace to log is still searched in your Foods and Open Food Facts first; a card comes when you ask for an estimate or nothing matches. A question that only asks for the numbers ("how much protein is in a bagel?") gets an answer in the chat. One card is on screen at a time: asking Trace to log another food brings its card in place of the waiting one, and a card you already added, saved or discarded doesn't come back by itself. Ask for it again and Trace's reply gets a **Show Card Again** button: tap it and the same card comes back with its usual buttons. Only the newest such reply has the button, and it goes once you tap it, when another card comes up, when you clear the conversation, or when the chat is loaded again, for example after a reload. Another serving of a food you already saved is logged from your Foods, not saved again.
 
+Each reply lists the steps it took under it, and a tool call the model only wrote out as text is taken out: see [What a reply shows](../trace/setup.md#reply-steps).
+
 ### In coaching
 
 For a coach, Trace can look at a client and **draft** targets or a day plan; a card opens the draft in the Targets editor or the Plans builder, where the coach changes anything and sends it. For a client, Trace can explain a recommendation from their coach. Trace never sends a recommendation and never reads the conversation. See [Coaching](coaching.md).

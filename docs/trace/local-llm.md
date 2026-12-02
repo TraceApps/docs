@@ -79,7 +79,7 @@ In LiftTrace 1.4.0 and later (the other apps from their next release), **Test Co
 
 ## Models without tool support
 
-Some local models can't call tools, and the runner answers with an error such as `tool use is not supported`. NoteTrace 1.1.0 and LiftTrace 1.4.0 and later then ask again without tools and say once that the model can't use them: Trace still answers, but can't look anything up or log anything. NutriTrace and CookTrace do the same from their next release; until then every chat with such a model fails. For Trace's full set, pick a model with tool support (in Ollama's library, one tagged **tools**).
+Some local models can't call tools, and the runner answers with an error such as `tool use is not supported`. NoteTrace 1.1.0 and LiftTrace 1.4.0 and later then ask again without tools and say once that the model can't use them: Trace still answers, but can't look anything up or log anything. NutriTrace and CookTrace do the same from their next release; until then every chat with such a model fails. For Trace's full set, pick a model with tool support (in Ollama's library, one tagged **tools**). A model that writes a tool call into its reply as text instead of making it runs nothing; Trace takes that out of the reply and says so (see [What a reply shows](setup.md#reply-steps)).
 
 ## When Trace gets no answer
 

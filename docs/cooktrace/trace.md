@@ -43,6 +43,8 @@ CookTrace registers 21 tools that Trace can call in a single conversation, spann
 - `import_recipe_from_url`: scrape and save a URL.
 - `create_recipe`: build a new recipe from a structured payload (used by the photo-import flow).
 
+Each reply lists the steps it took under it, and a tool call the model only wrote out as text is taken out: see [What a reply shows](../trace/setup.md#reply-steps).
+
 Trace picks tools per turn based on the conversation. Multi-tool turns are common ("check pantry, find recipes that match, plan one for Wednesday, add missing items to shopping").
 
 ## Smart Log
