@@ -37,6 +37,8 @@ For a question about many notes, Trace pages through every match and reads the n
 
 Reminder times are read in your own time zone (the one your device is set to); Trace is told the current date and time with every message. Trace follows the same rules you do: it can't edit a note shared with you as view-only, and only a note's owner can set its reminder or move it to the trash. It can't change a [Read Only](features.md#editor) note's title, text or items (it can still tick items), and it can make a note Read Only but never turn that off. When Trace rewrites a note's text, the previous text goes to version history. Trash is always restorable for 30 days.
 
+Each reply lists the steps it took under it, and a tool call the model only wrote out as text is taken out: see [What a reply shows](../trace/setup.md#reply-steps).
+
 The full tool list is in the [Trace tool catalog](../reference/trace-tools.md#notetrace). The same tools are available to external AI agents over [MCP](mcp.md).
 
 ## Voice notes {#voice}

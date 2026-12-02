@@ -61,6 +61,16 @@ Payload caps on the proxy bound a compromised account from burning your API budg
 
 Every `/api/ai/chat` request goes through a per-user limiter: 60 requests a minute in LiftTrace and NutriTrace, 30 in CookTrace and NoteTrace (NoteTrace's `/api/ai/relay`, which it uses when Trace is set by environment variables, allows 60). The limits live in each app's `server/routes/ai.js`. One answer can take up to 12 rounds of looking things up (`TOOL_ROUNDS` in `src/lib/aiChat.js`); when they run out, Trace answers from what it found and says what's left.
 
+## What a reply shows {#reply-steps}
+
+From each app's next release, every reply that looked something up or changed something lists the steps it took right under it, such as "Changed pantry items · 12", with a red mark on a step that failed (hover it for the reason) and how many items in a batch didn't go through ([cooktrace#115](https://github.com/TraceApps/cooktrace/issues/115)). The list is shown with the reply only, not kept in the saved chat history.
+
+Some models, often small local ones, write a tool call out as text (`get_pantry()`, a JSON block, a `<tool_call>` tag) instead of calling it, and nothing runs. Trace takes such a call out of the reply and says so under it. A reply that was nothing but that says nothing was done: try again, or pick a model that supports tools (see [Models without tool support](local-llm.md#models-without-tool-support)).
+
+Replies show light markdown: **bold**, lists and line breaks render as such instead of raw asterisks (LiftTrace already did). HTML in a reply is shown as text, never run, and an image in a reply shows as a link rather than loading by itself, so a reply can't send anything to an outside address without your tap. Links open outside the app.
+
+Only a call written on its own counts: a sentence that mentions a tool, a list of tool names, or a code block that does more than call one stays as the model wrote it.
+
 ## Related
 
 - [Cloud providers](cloud.md)
