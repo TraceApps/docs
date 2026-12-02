@@ -112,7 +112,7 @@ For one-offs rather than a full backfill, open NutriTrace's **Foods** screen, ta
 
 The chip also participates in **All** mode, so a single search merges CookTrace pantry hits alongside your local foods, Open Food Facts, USDA, and Mealie, each row carrying a source badge.
 
-Search matches against the **composed** name, not the raw database column. A variant stored as "Bread" under a "Flour" generic is presented (and matched) as "Flour, Bread", so typing `flour` still finds it. Without that, filtering out the generic parent would make its variants unreachable by the word people actually search for. Brand and category are in the match set too.
+Search matches against the **composed** name, not the raw database column. A variant stored as "Bread" under a "Flour" generic is presented (and matched) as "Flour, Bread", so typing `flour` still finds it. Without that, filtering out the generic parent would make its variants unreachable by the word people actually search for. Brand and category are in the match set too. From the next release, accents and case don't matter (`vacio` finds Vacío), and a variant that already names its parent ("cafe molido" under "Café") shows once, not as "Café, cafe molido" ([cooktrace#109](https://github.com/TraceApps/cooktrace/issues/109)).
 
 ### Run the import in NutriTrace
 

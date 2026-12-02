@@ -13,6 +13,8 @@ Three tabs across the top: **Recipes** (yours), **Shared** (recipes another user
 
 Search is instant client-side. Long-press any card for a context menu (Cook Now, Add to Cookbook, Share, Print, Delete).
 
+In the Android app, from the next release, Back goes one step inside a tab (from a recipe to the list), from any other tab to Recipes, and from Recipes it offers to exit ([cooktrace#99](https://github.com/TraceApps/cooktrace/issues/99)). The installed web app works the same way, except that it closes from Recipes without asking; a browser tab keeps the browser's usual history.
+
 ## Cook a recipe {#cook}
 
 Tap into a recipe and the view lays out in three columns above 1280px, two between 960 and 1279, and stacks below. Left column is Ingredients (sticky as you scroll), middle is Steps and Notes, right is Nutrition. A print stylesheet drops the chrome for a clean paper copy.
