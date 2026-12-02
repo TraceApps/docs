@@ -43,6 +43,8 @@ Pantry search picks the right thing depending on how specific your query is:
 
 This means typing "oatly" in a Recipe Editor's ingredient picker jumps straight to the Oatly Barista row, while typing "milk" lets you pick which milk you meant.
 
+Accents and case don't matter: `jalapeno` finds Jalapeño. From the next release that holds everywhere you search your own things, the ingredient suggestions in the Recipe Editor and Manage > Units included ([cooktrace#109](https://github.com/TraceApps/cooktrace/issues/109), [nutritrace#346](https://github.com/TraceApps/nutritrace/issues/346)).
+
 ## Expiration dates and digest
 
 Set an **Expires On** date when adding or editing an item. Cards then show:
