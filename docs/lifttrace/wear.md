@@ -30,7 +30,7 @@ With the phone app in Local mode (Use Locally, no server), the watch works throu
 
 Installed from the Releases page, the watch app keeps itself on the same release as the phone. When the phone app updates, it tells the watch the next time it opens, and the watch downloads that release's watch app from GitHub.
 
-- **The first time,** opening LiftTrace on the watch shows Android's install screen, saying the watch isn't allowed to install apps from this source. Tap **Settings**, turn on **Install unknown apps** for LiftTrace, and go back: the update installs.
+- **The first time,** the watch has to allow LiftTrace to install apps, once. From the next release, opening LiftTrace on the watch shows **Allow Updates**: tap the check mark, then **Install unknown apps**, scroll down and tap **OK**, and go back: the update installs. On an earlier release, Android shows its own screen instead, and on a Pixel Watch its **Settings** button only opens Settings. Go to **Settings > Apps & notifications > App info > LiftTrace > Advanced > Install unknown apps**, tap **OK**, then open LiftTrace again.
 - **After that,** updates install by themselves while the watch is on its charger, so an update never closes the app in the middle of a workout.
 - **On a watch without that setting,** each update is offered when you open LiftTrace. Cancel it and it's offered again later in the day.
 - **Only forward.** The watch moves to a newer release, never back: if you put an older phone app back, the watch stays where it is until the phone passes it.
