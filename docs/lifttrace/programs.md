@@ -18,6 +18,8 @@ On first boot the app seeds a set of templates and programs so the Programs page
 
 Seeds live in `server/seed-templates.js` and `server/seed-programs.json`. The starter programs are shared by every account and read-only: open one and choose **Duplicate** from its menu to get a copy of your own to change.
 
+The starter programs name their exercises without linking them to your library. From the next release, **Load Workout** links each one to the library exercise with the same name, case and accents aside (your own exercise before a catalog's), so **Auto-Fill Last Weights** and the **Last** row find its history, and days already logged from a starter program count as that exercise's history in Statistics and Records ([#171](https://github.com/TraceApps/lifttrace/issues/171)). An exercise your library doesn't have by that name has no history to fill from.
+
 ## The active program
 
 Exactly one program is active per user. On the Programs page, tap **Activate** on the one you want to follow; the previous active program deactivates automatically. The Diary then does two things:
