@@ -23,6 +23,8 @@ Finish the workout by tapping the summary bar at the bottom. You get a 1080x1350
 
 Full details in [Diary and set logging](diary.md).
 
+In the Android app, from the next release, Back goes one step inside a tab, from any other tab to the Diary, and from the Diary the app goes to the background, as other Android apps do; a workout in progress is kept (from [cooktrace#99](https://github.com/TraceApps/cooktrace/issues/99)). The installed web app works the same way; a browser tab keeps the browser's usual history.
+
 ## Follow an active program
 
 ![Programs with Push / Pull / Legs active, assigned by a coach, and its preview pane listing the three workouts](../assets/img/lifttrace/03-programs.png)
