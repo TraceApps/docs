@@ -13,6 +13,8 @@ Every var below also accepts the Docker secrets convention `<NAME>_FILE=/run/sec
 | `EXERCISEDB_OSS_URL` | `https://oss.exercisedb.dev` | Override the community mirror URL for the `exercisedb-oss` source. Point at your own deployment if you want to self-host the mirror or reduce load on the public one. |
 | `ALLOW_PRIVATE_RADIO_URLS` | `0` | Set `1` or `true` to let every account play radio stations on your own network (loopback, RFC1918, IPv6 ULA). An admin always can. A warning is logged at startup when it is set. |
 | `UPDATE_CHECK` | (unset) | `off` (or `0`, `false`, `no`) stops the server asking GitHub about new releases for good, whatever **Settings, Updates** says, and locks that setting. Unset, the setting decides. 1.4.0 and later. |
+| `METRICS_ENABLED` | (unset) | From the next release. `true` (or `1`, `yes`, `on`) serves Prometheus metrics for HTTP requests on `METRICS_PORT`. Off by default. |
+| `METRICS_PORT` | `9464` | From the next release. The port for `/metrics`, never the app's own port. |
 
 ### Defaults for everyone
 
@@ -52,6 +54,12 @@ An admin can play stations on your own network (`127.0.0.1`, `10.0.0.0/8`, `172.
 ### `UPDATE_CHECK`
 
 Update checks are off on a fresh install until someone says yes: the setup wizard asks, and an admin can change it later in **Settings, Updates**. An install that was already running before 1.4.0 keeps checking, as it did before. When checks are on, the server asks `api.github.com` for the latest release at most once a day (**Check Now** asks at once), and nothing about you or your data is sent. Browsers never contact GitHub themselves: they ask your server. The Android app asks GitHub directly for a new APK, and only once you said yes on that phone; `UPDATE_CHECK` doesn't reach it. Read in `server/lib/update-check.js`.
+
+### `METRICS_ENABLED`
+
+From the next release. For Prometheus and Grafana: one histogram, `http_server_request_duration_seconds`, labeled `http_request_method`, `http_route` and `http_response_status_code`, the OpenTelemetry HTTP names, so standard dashboards and alerts work as they are. `http_route` is the route's pattern (`/api/workout/:date`), never the address with its dates and ids in it; anything no route handled counts as `other`.
+
+`/metrics` answers on `METRICS_PORT` (default `9464`), a port of its own, so it never goes out through the reverse proxy or tunnel that publishes the app. It has no sign-in: publish the port only to your Prometheus, never outside your network. In Docker, map it like `PORT` (`9464:9464`), or let Prometheus reach the container on your Docker network. If the port is taken or isn't a port, the server logs a warning and runs on without metrics (or on 9464). The counts start again when the server restarts. Read in `server/lib/metrics.js`.
 
 ## Not LiftTrace-specific
 
