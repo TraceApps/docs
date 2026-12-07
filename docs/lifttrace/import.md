@@ -42,12 +42,11 @@ Unmatched exercise names persist as free-text and stay attached to their sets. Y
 
     Notes: the iPhone and Android exports both work (the iPhone file separates columns with commas, the Android file with semicolons). The iPhone file doesn't say whether weights are kg or lb, so they are read in your LiftTrace weight unit; set it to match Strong before importing. Strong does not export supersets. Rest values are exported but not persisted.
 
-??? details "Hevy (iOS / Android)"
+??? details "Hevy (app or website)"
     **Export from Hevy**
 
-    1. Open Hevy.
-    2. Go to Profile icon > Settings > Export Data.
-    3. Choose CSV. Save or send the file.
+    1. In the Hevy app, go to Profile icon > Settings > Export Data and choose CSV. Or, on Hevy's website, go to Profile > Settings > Export Data.
+    2. Save or send the file. Import it as it comes: opening it in a spreadsheet and saving it again can change its dates.
 
     **Import to LiftTrace**
 
@@ -56,7 +55,7 @@ Unmatched exercise names persist as free-text and stay attached to their sets. Y
     3. Upload the `.csv`.
     4. Review and commit.
 
-    Notes: Hevy exports superset markers, so the Hevy adapter reconstructs superset groupings during import. RPE is not exported.
+    Notes: Hevy exports superset markers, so the Hevy adapter reconstructs superset groupings during import, and RPE carries through. From the next release, a file exported from the website or in any of Hevy's languages imports too, and weights and distances exported in pounds and miles are converted ([#174](https://github.com/TraceApps/lifttrace/issues/174)). Exercise names come in the language Hevy wrote them in, so names in another language won't match your library by themselves: they come in as free text, and you can link one to a library exercise later with Replace on any workout that has it. If the file's dates can't be read, the import says so; export it again and import it without re-saving it.
 
 ??? details "FitNotes (Android)"
     **Export from FitNotes**
