@@ -86,6 +86,7 @@ The shorthand `OIDC_*` variables alias `OIDC_PROVIDER_1_*`. For multi-provider s
 | `OIDC_SCOPE` | `openid profile email` | Space-separated scopes. | Y | Y | Y |
 | `OIDC_REDIRECT_URIS` | unset | Comma-separated callback URLs: `https://<host>/api/auth/oidc/callback/<provider-id>` (the ID is in the startup log, usually `1`). The Android app uses the same one. See [The callback URL](../auth/oidc.md#the-callback-url). | Y | Y | Y |
 | `OIDC_TOKEN_AUTH_METHOD` | `client_secret_post` | Also `client_secret_basic` or `none`. | Y | Y | Y |
+| `OIDC_ID_TOKEN_SIGNED_RESPONSE_ALG` | RS256 if offered | Algorithm the IdP signs ID tokens with (`ES256`, `EdDSA`, ...). Unset: RS256 when the IdP offers it, otherwise the first one it lists. See [Signing algorithm](../auth/oidc.md#signing-algorithm). | Y | Y | Y |
 | `OIDC_ADMIN_GROUP_CLAIM` | unset | Claim name that lists groups, e.g. `groups`. | Y | Y | Y |
 | `OIDC_ADMIN_GROUP_VALUE` | unset | Members of this group become admins at each sign-in; everyone else becomes a regular user. | Y | Y | Y |
 | `OIDC_AUTO_LINK` | `1` | Link SSO identity to an existing account with the same verified email. | Y | Y | Y |

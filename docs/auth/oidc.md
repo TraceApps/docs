@@ -54,6 +54,7 @@ Full field reference (defaults in parentheses):
 | `OIDC_SCOPE` | Scopes requested (`openid profile email`). Add extras with a space, for example `openid profile email groups`. |
 | `OIDC_REDIRECT_URIS` | Comma-separated callback URLs (see [The callback URL](#the-callback-url)). When there are several, the one on the same address the user opened the app at is used, otherwise the first. |
 | `OIDC_TOKEN_AUTH_METHOD` | `client_secret_post` (default), `client_secret_basic`, or `none`. |
+| `OIDC_ID_TOKEN_SIGNED_RESPONSE_ALG` | Algorithm the IdP signs ID tokens with, such as `RS256`, `ES256` or `EdDSA`. Leave it unset unless your IdP needs it; see [Signing algorithm](#signing-algorithm). |
 | `OIDC_ADMIN_GROUP_CLAIM` | Name of the ID-token claim that carries the user's groups (unset: no group mapping). |
 | `OIDC_ADMIN_GROUP_VALUE` | Value inside that claim that makes the user an admin (unset: no group mapping). |
 | `OIDC_AUTO_LINK` | `1` = link to an existing local account with the same email, when the IdP marks it verified (default `1`). |
@@ -67,6 +68,14 @@ Sign-in uses the authorization code flow with PKCE. The app reads the user's det
 
 
 `OIDC_APP_LINK_TOKEN=off` refuses single sign-on from Android builds that take their session in the deep link (from before the one-time code). On by default; see [The Android app's sign-in](#android).
+
+## Signing algorithm { #signing-algorithm }
+
+The IdP signs each ID token, and the app only accepts the algorithm it expects. Unset, that's RS256 when the IdP's discovery document offers it. An IdP that doesn't list RS256 gets its own algorithm: the first one it lists there, taking one signed with a key pair (`ES256`, `EdDSA`, `PS256` and so on) before one signed with the client secret (`HS256` and so on), and never `none`. So IdPs that sign with ES256 (Kanidm by default) or EdDSA work with nothing extra set.
+
+Set `OIDC_ID_TOKEN_SIGNED_RESPONSE_ALG` (or `OIDC_PROVIDER_N_ID_TOKEN_SIGNED_RESPONSE_ALG`) only when the IdP lists several algorithms and signs your client's tokens with one that isn't RS256. Keycloak, for one, lists many and lets each client pick; if you picked ES256 there, set `ES256` here. A name the app doesn't know (a typo such as `ES265`) is ignored, with a warning in the server log at startup that lists the ones it knows. A wrong choice shows in the server log as `unexpected JWT alg received, expected RS256, got: ES256`, and sign-in returns to the login page.
+
+Releases before each app's next one accept only RS256. With those, have the IdP sign with RS256, for Kanidm with `kanidm system oauth2 warning-enable-legacy-crypto <client name>`.
 
 ## Single vs multi-provider
 
