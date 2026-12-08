@@ -8,6 +8,8 @@ Nothing to set up. Open Food Facts is enabled out of the box under **Settings â†
 
 **Search Language** matches product names in that language. Any language other than English also matches English names, so a product named only in English still shows up. From the next release the list includes Ukrainian, and the Search Country and Upload Country lists include Ukraine.
 
+**Search Country** keeps name search to products sold in that country. If Open Food Facts ever refuses the country filter (it renamed the field once, [#355](https://github.com/TraceApps/nutritrace/issues/355)), the search runs again without it and a line above the results says they're from every country. A search Open Food Facts doesn't answer says it couldn't search, rather than showing no results; on the Foods page's **All** source, the line under the results names any source that couldn't be searched.
+
 !!! note "Recently added products may not be found by name"
     As of November 2026, OFF's search service has not taken in products added or changed after mid-December 2024 ([search-a-licious#469](https://github.com/openfoodfacts/search-a-licious/issues/469)), so a newer product can be missing from name search in any language. Scanning or typing its barcode still finds it, because barcode lookups read the product directly. OFF has said a coming release rebuilds the index.
 
