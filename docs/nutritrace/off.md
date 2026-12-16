@@ -37,6 +37,10 @@ https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food
 
 Override with `OFF_LOCAL_URL` if you host your own snapshot or need a specific mirror. The download is ~7-8 GB; give it time on a first boot. The lookup path falls through to the public OFF API during the download unless air-gap mode is set.
 
+**Search Country.** From the next release, name search on the mirror keeps to each person's Search Country (or the instance default) using the countries the snapshot lists for each product, and for the United States and Canada, among equally good matches puts the country's own packaging first (by the barcode's GS1 prefix), on the mirror and on the public Open Food Facts search alike. Other countries keep the usual order, since a barcode prefix doesn't prove where a product is sold. A mirror file without a `countries_tags` column searches every country, and the app says so above the results ([#363](https://github.com/TraceApps/nutritrace/issues/363)).
+
+**Regional mirror.** From the next release, `OFF_LOCAL_COUNTRIES` (for example `United States`, or `en:united-states,en:canada`) keeps only the products sold in those countries each time the mirror downloads. For one country the file is roughly a tenth of the size, and searches and scans are much faster. A refresh needs room for the mirror you have, the full download and the filtered copy at once. A barcode from another country falls through to the public Open Food Facts API, or isn't found in air-gap mode. A country name that matches nothing fails the refresh and keeps the mirror you had. Settings > Connected Services > Open Food Facts shows the countries the mirror holds now and the ones waiting for the next refresh. A scheduled refresh that fails waits a day before trying again (**Refresh Now** tries right away). Filtering uses at most 2 GB of memory (`OFF_LOCAL_FILTER_MEMORY` changes it) and spills the rest to a temporary folder beside the mirror.
+
 **Refresh.** The mirror is a snapshot, not a live view. **Settings → Connected Services → Open Food Facts → Auto-refresh schedule** (admin-only) lets you set how often to re-download. **Refresh Now** kicks a refresh on demand. Refresh writes to a `.new` sibling file and atomic-renames on completion, so a failed download never leaves you with a half-written mirror.
 
 !!! warning "Bind-mount must be a directory, not the file"
@@ -57,6 +61,8 @@ The full local-mode env-var summary:
 | `OFF_LOCAL_DB` | In-container path to the Parquet or DuckDB file. Presence enables the mirror. |
 | `OFF_LOCAL_ONLY` | `1` to refuse the public OFF API entirely (air-gap). |
 | `OFF_LOCAL_URL` | Override the download source. Defaults to the Hugging Face `food.parquet`. |
+| `OFF_LOCAL_COUNTRIES` | From the next release. Keep only the products sold in these countries when the mirror downloads (a regional mirror): Open Food Facts country names or tags, comma-separated, such as `United States` or `en:united-states,en:canada`. For one country the file is about a tenth of the size and searches are much faster. Empty keeps the whole world. |
+| `OFF_LOCAL_FILTER_MEMORY` | From the next release. Memory cap for the regional filter step, such as `1GB`. Default `2GB`; the rest spills to disk beside the mirror. |
 | `OFF_LOCAL_DB_HOST_PATH` | Compose-only var used as the host side of the bind-mount default. |
 
 ## Fallback matrix

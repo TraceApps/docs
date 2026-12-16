@@ -46,6 +46,8 @@ Read in `server/lib/off-local.js`.
 | `OFF_LOCAL_DB` | In-container path to the Parquet or DuckDB file (e.g. `/data/off-mirror/off.parquet`). Presence enables the mirror. |
 | `OFF_LOCAL_ONLY` | `1` = air-gap; refuse the public OFF API entirely. |
 | `OFF_LOCAL_URL` | Override the download source. Defaults to the Hugging Face `food.parquet`. |
+| `OFF_LOCAL_COUNTRIES` | From the next release. Keep only the products sold in these countries when the mirror downloads (a regional mirror): Open Food Facts country names or tags, comma-separated, such as `United States` or `en:united-states,en:canada`. For one country the file is about a tenth of the size and searches are much faster. Empty keeps the whole world. |
+| `OFF_LOCAL_FILTER_MEMORY` | From the next release. Memory cap for the regional filter step, such as `1GB`. Default `2GB`; the rest spills to disk beside the mirror. |
 | `OFF_LOCAL_DB_HOST_PATH` | Compose-only var used as the host side of the bind-mount default (`${OFF_LOCAL_DB_HOST_PATH:-./off-mirror}:/data/off-mirror`). |
 
 See [Open Food Facts](off.md) for the full walkthrough (~7-8 GB download, refresh schedule, ODbL banner).
