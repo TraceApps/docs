@@ -9,7 +9,7 @@ If you have been logging elsewhere, LiftTrace can absorb the history. Five sourc
 3. Pick the source.
 4. Upload the export file.
 5. Review the preview: number of workouts, number of matched vs unmatched exercises, dates that conflict with existing LiftTrace workouts.
-6. Choose **skip** or **replace** on duplicate-date collisions.
+6. Choose **skip** or **replace** for workouts you already have (see [Duplicates](#duplicates)).
 7. Commit.
 
 Unmatched exercise names persist as free-text and stay attached to their sets. You can relink them to library entries later from the exercise picker.
@@ -128,14 +128,18 @@ Every adapter normalizes to a canonical shape (`{ date, name, notes, duration_mi
 
 If a source-app exercise does not match anything in your library, it does not block the import; the set is kept with the raw name and shows up in the diary the same way any exercise does. You can relink it to a library entry from the exercise's row menu > **Rename / Relink**.
 
-## Duplicate-date behavior
+## Duplicates
 
-If the import preview sees a workout on a date you already have logged in LiftTrace, you get a per-workout choice:
+A workout in the file counts as one you already have when a workout with the same date and the same name is already logged. A differently named workout on the same day, such as a morning and an evening session, is imported beside yours. The server has always matched this way; from the next release the Android app in Local mode does too.
 
-- **Skip**: keep your existing LiftTrace workout, drop the imported one.
-- **Replace**: overwrite the existing LiftTrace workout with the imported one.
+When the preview finds any, the import asks once for all of them:
 
-The default is skip so you cannot accidentally clobber sets you logged natively. Choose per row; there is no bulk-replace switch, on purpose.
+- **Skip**: keep your existing workouts and leave out the imported copies.
+- **Replace**: put the imported workouts in place of your existing ones.
+
+## Connection
+
+On a phone connected to a server, the import goes straight to the server; it is never saved to send later. From the next release, if the server's answer doesn't arrive, the app says it couldn't confirm the import. The import may still have gone through, so check your workout history before importing the file again.
 
 ## What is not supported
 
