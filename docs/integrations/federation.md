@@ -38,7 +38,7 @@ Federation always starts on the app that owns the data by minting a token, then 
 
 **On CookTrace**: sign in as the account whose recipes you want NT to pull, open Settings, expand **API Tokens**, click **New Token**. Give it a name like "NutriTrace recipe pull" and tick `read:recipes`. Same format (`ct_pat_<43 chars>`), same one-shot reveal.
 
-**On the client side** (the app pulling or pushing): open Settings, find the section for the other app (**NutriTrace federation** on CookTrace/LiftTrace, **CookTrace** under Connected Services on NutriTrace, **CookTrace** under Integrations on NoteTrace), paste the instance URL and token, click Save. The client hits `/api/v1/me` on the target and echoes back the username on success, or a specific error if the URL is wrong, the token is invalid, or the scopes are missing.
+**On the client side** (the app pulling or pushing): open Settings, find the section for the other app (**NutriTrace federation** on CookTrace/LiftTrace, **CookTrace** under Food Sources on NutriTrace, **CookTrace** under Integrations on NoteTrace), paste the instance URL and token, click Save. The client hits `/api/v1/me` on the target and echoes back the username on success, or a specific error if the URL is wrong, the token is invalid, or the scopes are missing.
 
 Creating a token on either app asks for the password (and two-step code, when that's on) and when it should expire, from the next release. See [API tokens](../auth/sessions.md#api-tokens).
 

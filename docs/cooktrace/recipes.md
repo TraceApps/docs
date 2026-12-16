@@ -50,7 +50,7 @@ Ingredient and step checkboxes persist to `localStorage` as `ct:checks:<recipeId
 
 ### Timers
 
-Times written in a step ("simmer for 15 minutes", "1h 20m") become timer chips you tap to start. They're found in English, Spanish, French, Italian, German, Swedish and Russian, whatever language the app is in, since a recipe is written in its cook's language: "1 hora y 30 minutos", "1h30", "20 bis 25 Minuten", "полчаса", "an hour", "half an hour". A range starts on its lower end, so you check early rather than late. The watch finds the same times from the same list of words.
+Times written in a step ("simmer for 15 minutes", "1h 20m") become timer chips you tap to start. They're found in English, Spanish, French, Italian, German, Swedish, Russian and Romanian, whatever language the app is in, since a recipe is written in its cook's language: "1 hora y 30 minutos", "1h30", "20 bis 25 Minuten", "полчаса", "20 de minute", "an hour", "half an hour". A range starts on its lower end, so you check early rather than late. The watch finds the same times from the same list of words.
 
 For a time the step doesn't write down, Cook Mode has a **Timer** button at the top, and each step a **Timer** of its own. Either opens a picker with quick picks (1 minute to 1 hour 30) and a keypad that fills in from the right, as a phone's Clock does: 1, 3, 0 is 1:30. A step's Timer starts on the step's first time and is named for the step; a keyboard can type the time too. Timers run up to 24 hours.
 

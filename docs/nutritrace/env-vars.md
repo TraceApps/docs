@@ -44,7 +44,7 @@ Read in `server/lib/off-local.js`.
 | Var | Purpose |
 |---|---|
 | `OFF_LOCAL_DB` | In-container path to the Parquet or DuckDB file (e.g. `/data/off-mirror/off.parquet`). Presence enables the mirror. |
-| `OFF_LOCAL_ONLY` | `1` = air-gap; refuse the public OFF API entirely. |
+| `OFF_LOCAL_ONLY` | `1` (or `true`) = air-gap; refuse the public OFF API entirely. Empty, `0`, `false`, `no` or `off` is off. |
 | `OFF_LOCAL_URL` | Override the download source. Defaults to the Hugging Face `food.parquet`. |
 | `OFF_LOCAL_COUNTRIES` | From the next release. Keep only the products sold in these countries when the mirror downloads (a regional mirror): Open Food Facts country names or tags, comma-separated, such as `United States` or `en:united-states,en:canada`. For one country the file is about a tenth of the size and searches are much faster. Empty keeps the whole world. |
 | `OFF_LOCAL_FILTER_MEMORY` | From the next release. Memory cap for the regional filter step, such as `1GB`. Default `2GB`; the rest spills to disk beside the mirror. |
@@ -60,7 +60,7 @@ See [Wellness and wearables](wellness.md), [Fitbit → Google Health migration](
 
 ## USDA and Mealie
 
-**None.** Both are per-user under **Settings → Connected Services**. USDA needs a free `api.data.gov` key; Mealie needs the base URL of your running Mealie plus a personal API token. See [USDA and Mealie integration](usda-mealie.md). A Mealie or CookTrace on your own network works for every account.
+**None.** Both are per-user under **Settings → Food Sources**. USDA needs a free `api.data.gov` key; Mealie needs the base URL of your running Mealie plus a personal API token. See [USDA and Mealie integration](usda-mealie.md). A Mealie or CookTrace on your own network works for every account.
 
 ## Images from a link
 
@@ -87,7 +87,7 @@ From the next release. What anyone who hasn't chosen their own starts with; each
 | `DEFAULT_TIME_FORMAT` | `12h` \| `24h` |
 | `DEFAULT_ENERGY_UNIT` | `kcal` \| `kJ` |
 | `DEFAULT_OFF_SEARCH_LANGUAGE` | `en`, `fr`, `de`, `es`, `it`, `pt`, `nl`, `pl`, `ru`, `uk`, `ja`, `zh`, `ar`, `ko` |
-| `DEFAULT_OFF_SEARCH_COUNTRY` | `World`, or a country as Settings > Connected Services lists it (`United Kingdom`) |
+| `DEFAULT_OFF_SEARCH_COUNTRY` | `World`, or a country as Settings > Food Sources lists it (`United Kingdom`) |
 
 ## Full Backup schedule
 

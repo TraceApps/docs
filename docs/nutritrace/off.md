@@ -4,7 +4,7 @@ Open Food Facts (OFF) is the primary source of ready-made barcode and food looku
 
 ## Cloud usage (default)
 
-Nothing to set up. Open Food Facts is enabled out of the box under **Settings → Connected Services → Open Food Facts**. Barcode scans read `world.openfoodfacts.org` and name searches go to OFF's search service, `search.openfoodfacts.org`. Each user can set a **Search Language** and **Search Country** (`offSearchLanguage`, `offSearchCountry`), and an import preference (`offImportPortion`) picks per-serving vs per-100g when OFF publishes both.
+Nothing to set up. Open Food Facts is enabled out of the box under **Settings → Food Sources → Open Food Facts**. Barcode scans read `world.openfoodfacts.org` and name searches go to OFF's search service, `search.openfoodfacts.org`. Each user can set a **Search Language** and **Search Country** (`offSearchLanguage`, `offSearchCountry`), and an import preference (`offImportPortion`) picks per-serving vs per-100g when OFF publishes both.
 
 **Search Language** matches product names in that language. Any language other than English also matches English names, so a product named only in English still shows up. From the next release the list includes Ukrainian, and the Search Country and Upload Country lists include Ukraine.
 
@@ -37,11 +37,11 @@ https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food
 
 Override with `OFF_LOCAL_URL` if you host your own snapshot or need a specific mirror. The download is ~7-8 GB; give it time on a first boot. The lookup path falls through to the public OFF API during the download unless air-gap mode is set.
 
-**Search Country.** From the next release, name search on the mirror keeps to each person's Search Country (or the instance default) using the countries the snapshot lists for each product, and for the United States and Canada, among equally good matches puts the country's own packaging first (by the barcode's GS1 prefix), on the mirror and on the public Open Food Facts search alike. Other countries keep the usual order, since a barcode prefix doesn't prove where a product is sold. A mirror file without a `countries_tags` column searches every country, and the app says so above the results ([#363](https://github.com/TraceApps/nutritrace/issues/363)).
+**Search Country.** From the next release, name search on the mirror keeps to each person's Search Country (or the instance default) using the countries the snapshot lists for each product, and for the United States and Canada, among equally good matches puts the country's own packaging first (by the barcode's GS1 prefix), on the mirror and on the public Open Food Facts search alike. Other countries keep the usual order, since a barcode prefix doesn't prove where a product is sold. A mirror file without a `countries_tags` column searches every country, and the app says so above the results ([#363](https://github.com/TraceApps/nutritrace/issues/363)). Also from the next release, foods from the mirror show their Nutri-Score and NOVA group, as foods from the public service do. CookTrace has the same mirror for its Pantry: see [CookTrace's local mirror](../cooktrace/off-mirror.md).
 
-**Regional mirror.** From the next release, `OFF_LOCAL_COUNTRIES` (for example `United States`, or `en:united-states,en:canada`) keeps only the products sold in those countries each time the mirror downloads. For one country the file is roughly a tenth of the size, and searches and scans are much faster. A refresh needs room for the mirror you have, the full download and the filtered copy at once. A barcode from another country falls through to the public Open Food Facts API, or isn't found in air-gap mode. A country name that matches nothing fails the refresh and keeps the mirror you had. Settings > Connected Services > Open Food Facts shows the countries the mirror holds now and the ones waiting for the next refresh. A scheduled refresh that fails waits a day before trying again (**Refresh Now** tries right away). Filtering uses at most 2 GB of memory (`OFF_LOCAL_FILTER_MEMORY` changes it) and spills the rest to a temporary folder beside the mirror.
+**Regional mirror.** From the next release, `OFF_LOCAL_COUNTRIES` (for example `United States`, or `en:united-states,en:canada`) keeps only the products sold in those countries each time the mirror downloads. For one country the file is roughly a tenth of the size, and searches and scans are much faster. A refresh needs room for the mirror you have, the full download and the filtered copy at once. A barcode from another country falls through to the public Open Food Facts API, or isn't found in air-gap mode. A country name that matches nothing fails the refresh and keeps the mirror you had. Settings > Food Sources > Open Food Facts shows the countries the mirror holds now and the ones waiting for the next refresh. A scheduled refresh that fails waits a day before trying again (**Refresh Now** tries right away). Filtering uses at most 2 GB of memory (`OFF_LOCAL_FILTER_MEMORY` changes it) and spills the rest to a temporary folder beside the mirror.
 
-**Refresh.** The mirror is a snapshot, not a live view. **Settings → Connected Services → Open Food Facts → Auto-refresh schedule** (admin-only) lets you set how often to re-download. **Refresh Now** kicks a refresh on demand. Refresh writes to a `.new` sibling file and atomic-renames on completion, so a failed download never leaves you with a half-written mirror.
+**Refresh.** The mirror is a snapshot, not a live view. **Settings → Food Sources → Open Food Facts → Auto-Refresh** (admin-only) lets you set how often to re-download. **Refresh Now** kicks a refresh on demand. Refresh writes to a `.new` sibling file and atomic-renames on completion, so a failed download never leaves you with a half-written mirror.
 
 !!! warning "Bind-mount must be a directory, not the file"
     If `OFF_LOCAL_DB` points at a path that Docker created as a file bind-mount (as opposed to a directory bind-mount), Docker's auto-mount behavior creates a directory at the mount point and refresh breaks with `EISDIR`. Mount the parent directory (`/data/off-mirror`) as a directory bind-mount and let NutriTrace manage the file inside it.
@@ -52,14 +52,14 @@ Set `OFF_LOCAL_ONLY=1` and NutriTrace refuses to fall back to the public OFF API
 
 The MCP tools `search_external_foods` and `log_external_food` follow the same rules: local copy first, and nothing outside the server in air-gap mode, USDA included (from the next release; see [MCP](mcp.md#foods-from-open-food-facts-and-usda)).
 
-Air-gap mode also disables the OFF account contribute path entirely, since Share-to-OFF requires reaching out to `world.openfoodfacts.org` to POST. The button hides in that mode.
+Air-gap mode also refuses Share to OFF, which has to reach `world.openfoodfacts.org`; it says so when you try. From the next release air-gap holds while the mirror is still downloading, if it can't be opened, or if `OFF_LOCAL_DB` is missing (before, those cases asked the public service), and `OFF_LOCAL_ONLY` set to `0`, `false`, `no` or `off` counts as off. A mirror file that won't open shows in Settings > Food Sources > Open Food Facts with the reason; **Retry** downloads a fresh copy, or copy a good file over it, with no restart. Product photos still load from `images.openfoodfacts.org`; block it at your firewall if nothing may leave.
 
 The full local-mode env-var summary:
 
 | Var | Purpose |
 |---|---|
 | `OFF_LOCAL_DB` | In-container path to the Parquet or DuckDB file. Presence enables the mirror. |
-| `OFF_LOCAL_ONLY` | `1` to refuse the public OFF API entirely (air-gap). |
+| `OFF_LOCAL_ONLY` | `1` (or `true`) to refuse the public OFF API entirely (air-gap). Empty, `0`, `false`, `no` or `off` is off. |
 | `OFF_LOCAL_URL` | Override the download source. Defaults to the Hugging Face `food.parquet`. |
 | `OFF_LOCAL_COUNTRIES` | From the next release. Keep only the products sold in these countries when the mirror downloads (a regional mirror): Open Food Facts country names or tags, comma-separated, such as `United States` or `en:united-states,en:canada`. For one country the file is about a tenth of the size and searches are much faster. Empty keeps the whole world. |
 | `OFF_LOCAL_FILTER_MEMORY` | From the next release. Memory cap for the regional filter step, such as `1GB`. Default `2GB`; the rest spills to disk beside the mirror. |
@@ -75,7 +75,7 @@ The full local-mode env-var summary:
 
 ## Not backed up
 
-The OFF mirror is **excluded from full backups** (`DEPLOY.md:218`). On a fresh restore the file re-downloads on the configured schedule; if you want an off-site snapshot of the mirror itself, use rsync, restic, or borg against the host bind-mount path. Excluding it from backups is deliberate: 7-8 GB of publicly-mirrorable data does not need to sit inside every nightly ZIP.
+The OFF mirror is **excluded from full backups** (`DEPLOY.md:218`). On a fresh restore the file re-downloads on the configured schedule; if you want an off-site snapshot of the mirror itself, use rsync, restic, or borg against the host bind-mount path. Excluding it from backups is deliberate: 7-8 GB of publicly-mirrorable data does not need to sit inside every nightly ZIP. Keep the mirror outside the uploads folder, which backups include.
 
 ## Licensing
 

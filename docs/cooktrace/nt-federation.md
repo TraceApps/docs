@@ -53,7 +53,7 @@ CookTrace uses the same personal-access-token model as NutriTrace. Open Settings
 
 ### Configure NutriTrace
 
-In NutriTrace, open **Settings, Connected Services, CookTrace**:
+In NutriTrace, open **Settings, Food Sources, CookTrace**:
 
 1. **Base URL**: your CookTrace origin, e.g. `https://cooktrace.example.com`.
 2. **API Token**: paste the `ct_pat_...` value.
@@ -92,7 +92,7 @@ A network failure or other non-404 error does **not** trigger the banner (offlin
 
 ### Bulk import all recipes
 
-Instead of pulling recipes one at a time from the source-chip picker, you can also grab everything CookTrace has in one shot. In NutriTrace open **Settings, Connected Services, CookTrace** and use the **Import All Recipes** action once the connection is verified. NT pages through every recipe on the CookTrace side, upserts each one via the same `(source_app, source_external_id)` dedup key the single-recipe picker uses, and reports imported / updated / skipped counts. Safe to re-run: subsequent invocations update existing imports in place rather than duplicating.
+Instead of pulling recipes one at a time from the source-chip picker, you can also grab everything CookTrace has in one shot. In NutriTrace open **Settings, Food Sources, CookTrace** and use the **Import All Recipes** action once the connection is verified. NT pages through every recipe on the CookTrace side, upserts each one via the same `(source_app, source_external_id)` dedup key the single-recipe picker uses, and reports imported / updated / skipped counts. Safe to re-run: subsequent invocations update existing imports in place rather than duplicating.
 
 It asks CookTrace for each recipe on its own, and CookTrace allows each token 60 requests a minute (`API_RATE_LIMIT_PER_MIN` on the CookTrace server changes it). A bigger catalog waits whenever it reaches that, with a countdown under the button, and carries on: about a minute for every 60 recipes. A recipe that still can't be imported (deleted on CookTrace, or the server not answering) is named in a warning with the reason. A re-run counts recipes it already brought over as updated. This needs NutriTrace from the next release; before it, the import found no recipes, or stopped after about 60 and counted the rest as skipped.
 
@@ -116,7 +116,7 @@ Search matches against the **composed** name, not the raw database column. A var
 
 ### Run the import in NutriTrace
 
-In NutriTrace **Settings, Connected Services, CookTrace**, once the connection is verified, use **Import Pantry Items**. NT pulls every leaf pantry row from CookTrace and upserts it into your foods library via the same `(source_app='cooktrace', source_external_id='pantry:<id>')` dedup key the recipe flow uses.
+In NutriTrace **Settings, Food Sources, CookTrace**, once the connection is verified, use **Import Pantry Items**. NT pulls every leaf pantry row from CookTrace and upserts it into your foods library via the same `(source_app='cooktrace', source_external_id='pantry:<id>')` dedup key the recipe flow uses.
 
 Leaf-only rule: **generic parents with variants are skipped**. Their variants carry the real nutrition; a top-level "Flour" placeholder next to "Flour, Bread" and "Flour, All-Purpose" in your foods library would be misleading and unusable. Standalone pantry items and individual variants both come across; variants get a "Parent, Child" display name (e.g. "Flour, Bread") so they read cleanly in NT's foods list.
 

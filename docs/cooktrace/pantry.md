@@ -68,7 +68,7 @@ For **Recompute From Pantry** to cross the volume-to-mass boundary (a recipe's t
 
 ## Barcode scanning
 
-The scanner is native (ML Kit) on Android via `@capacitor-mlkit/barcode-scanning`. In the browser it uses ZXing; if a code won't read, pick html5-qrcode or Quagga2 from the engine picker in the scanner itself, and the browser remembers the choice. Under Settings > Connected Services > Barcode Scanner:
+The scanner is native (ML Kit) on Android via `@capacitor-mlkit/barcode-scanning`. In the browser it uses ZXing; if a code won't read, pick html5-qrcode or Quagga2 from the engine picker in the scanner itself, and the browser remembers the choice. Under Settings > Food Sources > Barcode Scanner:
 
 - **Beep on Scan** (default on).
 - **Auto-Enable Flashlight** (web only; Android's system camera handles torch).
@@ -91,6 +91,8 @@ Free, no key. Enable under Settings > Food Sources > Open Food Facts. Optional f
 - **Upload Country** for the "Share to OFF" flow.
 - **Account Username / Password**: your own Open Food Facts account, needed for **Share to OFF**.
 
+From the next release a server can answer scans and searches from its own copy of Open Food Facts: see [Local Open Food Facts mirror](off-mirror.md).
+
 !!! note "Recently added products may not be found by name"
     As of November 2026, Open Food Facts' search service has not taken in products added or changed after mid-December 2024 ([search-a-licious#469](https://github.com/openfoodfacts/search-a-licious/issues/469)), so a newer product can be missing from name search. Scanning its barcode still finds it. Open Food Facts has said a coming release rebuilds the index.
 
@@ -106,7 +108,7 @@ A recipe that uses the item picks these up, so a gluten-free flour linked to the
 
 ## USDA FoodData Central
 
-Optional. Grab a free API key from `https://fdc.nal.usda.gov/api-key-signup`, paste it into Settings > Connected Services > USDA. Results carry a **data-type badge** (Foundation, SR Legacy, Branded, Survey (FNDDS), Experimental) so you can tell what kind of entry you are picking. Per-user, so different household members can use different keys or none at all. See [Food data quality signals](../reference/food-data-quality.md) for how to read the badges.
+Optional. Grab a free API key from `https://fdc.nal.usda.gov/api-key-signup`, paste it into Settings > Food Sources > USDA. Results carry a **data-type badge** (Foundation, SR Legacy, Branded, Survey (FNDDS), Experimental) so you can tell what kind of entry you are picking. Per-user, so different household members can use different keys or none at all. See [Food data quality signals](../reference/food-data-quality.md) for how to read the badges.
 
 Items are saved per 100 g (100 ml for drinks), the way USDA gives every value. To bring an item added from USDA up to date, tap **Edit** on it and then **Refresh from USDA**, under the barcode. It needs USDA turned on with your API key, and a connection. It fills the item's nutrition and serving from USDA the way Refresh from OFF does, and nothing is saved until you tap Save. Earlier versions saved an item added from USDA with a serving size other than 100 g with wrong values ([nutritrace#290](https://github.com/TraceApps/nutritrace/issues/290)); Refresh from USDA, or adding the item again, fixes it; a recipe's saved nutrition picks up the new values when it's calculated again.
 

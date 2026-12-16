@@ -45,7 +45,7 @@ Both are client-side filters (no extra API calls) and were added in 1.0.3. Every
 
 Camera-based scanner that looks products up in Open Food Facts: native `@capacitor-mlkit/barcode-scanning` on Android, ZXing in the browser (html5-qrcode and Quagga2 are in the scanner's engine picker). Toggles: `barcodeBeep` (audio confirmation), `barcodeFlashlight` (device-only, per-device pref, does not sync).
 
-**Unknown barcodes** open the food editor prefilled with the barcode field so you can enter the food manually and contribute back. If you have OFF account credentials set (Settings → Connected Services → Open Food Facts), the food editor's **Share to Open Food Facts** button uploads your entry (with photo) to the OFF community database. The button flips to "View on OFF" when the product already exists, opening the OFF wiki page where edits properly track history and moderation.
+**Unknown barcodes** open the food editor prefilled with the barcode field so you can enter the food manually and contribute back. If you have OFF account credentials set (Settings → Food Sources → Open Food Facts), the food editor's **Share to Open Food Facts** button uploads your entry (with photo) to the OFF community database. The button flips to "View on OFF" when the product already exists, opening the OFF wiki page where edits properly track history and moderation.
 
 ## Scan Label (AI OCR)
 
@@ -95,7 +95,7 @@ If you already made a custom nutrient with one of these names, such as Copper, i
 
 ## Import from Open Food Facts / USDA / Mealie
 
-Each source is a per-user toggle under **Settings → Connected Services**:
+Each source is a per-user toggle under **Settings → Food Sources**:
 
 - **Open Food Facts**: no key, on by default. Barcode and name lookups; per-serving vs per-100g preference when both are published; optional OFF account credentials for the Share-to-OFF button and per-user language / country biasing. See [Open Food Facts](off.md) for the local-mirror setup.
 - **USDA FoodData Central**: free API key required (`usdaEnabled`, `usdaApiKey`). Per-source data-type badge on results.

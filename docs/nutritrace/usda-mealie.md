@@ -2,7 +2,7 @@
 
 Two optional per-user sources that live alongside Open Food Facts (OFF) in the Foods picker. **USDA FoodData Central** gives you the US government's own nutrition database (better than OFF for US foods, narrower coverage). **Mealie** pulls your self-hosted recipes into the picker so you can log them the same way you log any other meal.
 
-Both are free. Both are configured per-user under **Settings → Connected Services**. Neither requires anything at the container level unless you want to env-lock the setting.
+Both are free. Both are configured per-user under **Settings → Food Sources**. Neither requires anything at the container level unless you want to env-lock the setting.
 
 ## USDA FoodData Central
 
@@ -17,7 +17,7 @@ FoodData Central is the USDA's public nutrition database: Foundation Foods, SR L
 
 ### Configure NutriTrace
 
-**Settings → Connected Services → USDA FoodData Central**:
+**Settings → Food Sources → USDA FoodData Central**:
 
 1. Toggle **Enable** (`usdaEnabled`).
 2. Paste the API key (`usdaApiKey`).
@@ -65,7 +65,7 @@ Mealie needs to be reachable from your NutriTrace server (not from the browser).
 
 ### Configure NutriTrace
 
-**Settings → Connected Services → Mealie**:
+**Settings → Food Sources → Mealie**:
 
 1. Toggle **Enable** (`mealieEnabled`).
 2. **Base URL** (`mealieBaseUrl`): the URL Mealie is served at (`https://mealie.example.com` or `http://mealie:9000`).
@@ -93,7 +93,7 @@ CookTrace needs to be reachable from your NutriTrace server (not from the browse
 
 ### Configure NutriTrace
 
-**Settings, Connected Services, CookTrace**:
+**Settings, Food Sources, CookTrace**:
 
 1. Toggle **Enable** (`cooktraceEnabled`).
 2. **Base URL** (`cooktraceBaseUrl`): the URL CookTrace is served at (`https://cooktrace.example.com` or `http://cooktrace:3003`).

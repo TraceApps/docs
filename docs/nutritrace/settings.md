@@ -83,7 +83,7 @@ Food category chips (`foodCategories`). Personal taxonomy for the foods, meals a
 
 User-defined units on top of the built-in mass / volume set (`customUnits`). Handy for household-specific measures ("scoop", "bar", "cookie"). `USER_PREFS`.
 
-## Connected Services
+## Food Sources
 
 Per-user integrations for food data:
 
@@ -185,7 +185,7 @@ Create the initial admin (setup wizard entry). Invites list, revoke invite. User
 
 ### Defaults for Everyone
 
-From the next release. What anyone who hasn't chosen their own starts with: **Language**, **Date Format**, **Time Format**, **Energy**, and Open Food Facts **Search Language** and **Search Country**. **Each Device** (the default) leaves it to each browser's or phone's region; food search stays worldwide unless you pick a country. A person's own choice in Regional & Units or Connected Services always wins, and nothing is written into their settings, so changing a default here reaches everyone who still hasn't chosen, invited accounts and ones you add included. The weekly email, push messages and agents (MCP, the public API) use your default for someone who hasn't chosen. The body units (weight, height, circumference, distance, temperature) have no default: goals are saved as numbers in each account's unit. A default set by a `DEFAULT_*` [environment variable](env-vars.md#defaults-for-everyone) shows here, locked. The Android app keeps the last defaults it saw, so they hold offline; in Local mode (no server) the phone's region decides.
+From the next release. What anyone who hasn't chosen their own starts with: **Language**, **Date Format**, **Time Format**, **Energy**, and Open Food Facts **Search Language** and **Search Country**. **Each Device** (the default) leaves it to each browser's or phone's region; food search stays worldwide unless you pick a country. A person's own choice in Regional & Units or Food Sources always wins, and nothing is written into their settings, so changing a default here reaches everyone who still hasn't chosen, invited accounts and ones you add included. The weekly email, push messages and agents (MCP, the public API) use your default for someone who hasn't chosen. The body units (weight, height, circumference, distance, temperature) have no default: goals are saved as numbers in each account's unit. A default set by a `DEFAULT_*` [environment variable](env-vars.md#defaults-for-everyone) shows here, locked. The Android app keeps the last defaults it saw, so they hold offline; in Local mode (no server) the phone's region decides.
 
 ## Authentication (admin)
 

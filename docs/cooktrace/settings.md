@@ -84,7 +84,7 @@ Deep dive: [Trace setup](../trace/setup.md).
 
 Deep dive: [NutriTrace federation](../integrations/federation.md).
 
-## Connected Services (per-user)
+## Food Sources (per-user)
 
 Food-lookup sources:
 
