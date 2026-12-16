@@ -153,7 +153,7 @@ While a rest runs, the Android app shows it as a notification, so you can check 
 - **Skip Rest**, **+30s** and **Pause** work from the notification without opening the app. Paused, it says how long is left ("Rest paused, 1:12 left") and offers **Resume** and **Skip Rest**.
 - Tapping it opens the Diary on that workout.
 
-It is silent (the rest alert still makes the sound at the end, and "Rest complete" still appears), it stays on this phone rather than also showing on a paired watch, and it goes away at zero, when you skip, or when you finish the workout. Swipe it away and it stays away for that rest. On Android 16 and later, where the system allows it, it is also a Live Update: the countdown sits in the status bar as a chip.
+It is silent (the rest alert still makes the sound at the end, and "Rest complete" still appears), it stays on this phone rather than also showing on a paired watch, and it goes away at zero, when you skip, or when you finish the workout. Swipe it away and it stays away for that rest. From the next release, **Settings > Notifications > Rest Timer** (or **Device Notifications**) turns off this notification and "Rest complete" together, and the sound and buzz stay. On Android 16 and later, where the system allows it, it is also a Live Update: the countdown sits in the status bar as a chip.
 
 To keep the battery cost down, the bar is redrawn about once a second only while the screen is on and the app is still running in the background; with the screen off nothing is redrawn, and the countdown itself is always drawn by Android.
 
