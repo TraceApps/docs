@@ -18,4 +18,13 @@ companion) don't apply to them. Each has its own documentation.
 
     [:octicons-arrow-right-24: About Fathom](fathom.md)
 
+-   ![Periscope](../assets/img/periscope-logo.png){ width="120" .app-card-icon }
+
+    **Periscope**
+
+    Every computer you look after, from anywhere: remote desktops,
+    terminals and files, with your own remote access platform. In preview.
+
+    [:octicons-arrow-right-24: About Periscope](periscope.md)
+
 </div>

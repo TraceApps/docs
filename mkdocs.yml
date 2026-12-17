@@ -253,6 +253,7 @@ nav:
   - From TraceApps:
       - Overview: from-traceapps/index.md
       - Fathom: from-traceapps/fathom.md
+      - Periscope: from-traceapps/periscope.md
   - Support: support.md
   - Reference:
       - Troubleshooting: reference/troubleshooting.md

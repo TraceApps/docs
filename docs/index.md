@@ -60,6 +60,14 @@ The same principles, a different job. These apps aren't built on the Trace stack
 
     [:octicons-arrow-right-24: Fathom docs](https://traceapps.github.io/fathom/)
 
+-   ![Periscope](assets/img/periscope-logo.png){ width="120" .app-card-icon }
+
+    **Periscope**
+
+    Every computer you look after, from anywhere: remote desktops, terminals and files, with your own remote access platform. In preview.
+
+    [:octicons-arrow-right-24: Periscope docs](https://traceapps.github.io/periscope/)
+
 </div>
 
 ## New here?
