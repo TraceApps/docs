@@ -176,6 +176,7 @@ From each app's next release, a signed-out browser or phone that can't read the 
 
 - **Can't reach your server right now. Check that it's running, then Retry.** The server, or the proxy in front of it, didn't answer, or answered with its own error page (a 502 while the container restarts). The page also retries when the browser comes back online.
 - **Your server answered with an error. Try again in a moment.** The app answered, but with an error.
+- **Your server answered, but the app can't read its answers: usually a reverse proxy in front of it removed the headers the app needs (CORS).** (in the Android app) See [The Android app and CORS](#android-cors).
 - **Something in front of your server is asking you to sign in. Sign in there, then reload this page.** (in a browser) A sign-in proxy's own session ended. In the Android app this reads **Something other than NoteTrace answered with a web page** (or CookTrace, LiftTrace, NutriTrace): see [The Android app behind a sign-in proxy](#android-behind-a-login).
 
 A server that takes the connection but never answers (a hotel or airport Wi-Fi sign-in page, a weak signal, a host gone quiet behind a VPN) counts as no connection after a few seconds, from each app's next release. A browser with your account kept opens it after about 3 seconds, reads show what the app has kept after 4 (whole lists and stats after 10, for a small server with a big account; 1.5 once the server has gone quiet), and once the server has gone quiet, changes wait to be sent as they do offline. A change that is sent waits for the server as before. The quiet spell lasts 20 seconds at most and ends as soon as anything comes back from the server. Anything the server answers by asking another service or that carries a whole account (Trace, a link's preview, food databases, wellness providers, update checks, imports, exports, backups, uploads) waits as long as it takes, as before.
@@ -283,6 +284,27 @@ When the proxy answers instead of the app, the app says so (from each app's next
           resources:
             - '^/api/.*$'
     ```
+
+## The Android app and CORS { #android-cors }
+
+The Android app's screens run in a WebView at an address of their own, so every request they send to your server is cross-origin, and the server answers with the CORS headers that allow it:
+
+| App | The Android app's address |
+|---|---|
+| NoteTrace | `https://app.notetrace.local` |
+| NutriTrace | `https://app.nutritrace.local` |
+| LiftTrace | `https://app.lifttrace.local` |
+| CookTrace | `https://app.cooktrace.local` |
+
+A proxy that removes `Access-Control-Allow-Origin` and `Access-Control-Allow-Credentials` from the server's answers, or answers the browser's `OPTIONS` preflight itself without them, breaks the app after sign-in: the first sign-in goes through Android's own HTTP, where CORS doesn't apply, and everything after it is refused. The web app talks to its own address and isn't affected, so it works in a browser on the same phone. The Wear OS app isn't affected either.
+
+From each app's next release, the app checks this when you enter the server's address, in first-run setup and in Settings > Server Connection, and says **Your server answered, but the app can't read its answers: usually a reverse proxy in front of it removed the headers the app needs (CORS)** instead of going on. The sign-in page says it too, and an app already signed in says it once instead of looking offline. Earlier versions went back to the sign-in page after every sign-in (LiftTrace looked offline instead). The sign-in page also has **Use a different server**, which does what Disconnect in Settings > Server Connection does, so you can enter another address without clearing the app's data.
+
+A proxy passes the server's headers through unless it's set to change them. One that changes them by default:
+
+=== "Cosmos Cloud"
+
+    Cosmos's header hardening, on by default, removes the app's CORS headers and allows only the route's own hostname. Open the app's route (URLs > the route > Security) and set **Custom CORS Origin** to the Android app's address from the table, for example `https://app.notetrace.local`. That keeps the rest of the hardening. Turning on **Disable Header Hardening** also works.
 
 ## Deeper recipes
 
