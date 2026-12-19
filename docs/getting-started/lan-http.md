@@ -83,6 +83,8 @@ Any other `http://` address, a public domain or IP, is refused before the app se
 
 Only the connection to your server can use plain HTTP. Everything else the app reaches itself still needs HTTPS: Open Food Facts, USDA and recipe sites, update checks, AI providers, internet radio stations, pictures from elsewhere, and ntfy, Gotify or Apprise when the phone sends a push. Coming from a debug build that connected over plain HTTP, the app asks before it contacts the server again, and a saved `http://` server that isn't on your own network is refused.
 
+Pictures, audio and video from your server show whether you entered it by IP address or by name. Android's web view won't load them from a plain-HTTP IP address on its own, so from each app's next release the app fetches them for it, from your confirmed server only. Earlier versions showed no pictures, avatars or videos from a server entered by IP (pictures already saved on the phone for offline use still showed); enter the server by name instead, such as `http://nas.local:3004`, or update.
+
 The Wear OS apps (LiftTrace, CookTrace and NoteTrace) use plain HTTP only to the server the phone confirmed. The phone tells the watch the next time the app opens on it, after you choose **Connect Anyway**.
 
 Earlier versions of LiftTrace, CookTrace and NoteTrace need HTTPS on Android: see [HTTPS on the LAN](../self-hosting/lan-https.md).

@@ -32,6 +32,14 @@ A running list of the failure modes that actually catch self-hosters out. Organi
 
 Debug builds you make yourself follow the same rule as release builds from those versions. See [Android debug builds](../contribute/dev-setup.md#android-debug-builds).
 
+### No pictures in the Android app over plain HTTP { #android-http-pictures }
+
+**Symptom:** The Android app is connected to your server over plain HTTP by IP address (such as `http://192.168.1.20:3004`), signing in and syncing work, but the app's logo, avatars, pictures and videos don't show, apart from pictures already saved on the phone for offline use.
+
+**Cause:** Android's web view never loads pictures, audio or video from a plain-HTTP IP address into the app, whatever the app allows. A server entered by name (`http://nas.local:3004`) isn't affected.
+
+**Fix:** Update the app: from each app's next release it fetches them from your confirmed server itself. Until then, enter the server by name in Settings, Server Connection, or use HTTPS. See [LAN HTTP setup](../getting-started/lan-http.md#the-android-apps).
+
 Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunnel and Tailscale](../self-hosting/tunnels.md).
 
 ## Trace AI
