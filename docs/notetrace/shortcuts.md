@@ -11,6 +11,7 @@ Single-key shortcuts only work when you're not typing in a field. Turn them off 
 | `c` | New note |
 | `l` | New list |
 | `v` | New voice note (starts recording) |
+| `Ctrl` + `V` (`⌘` + `V` on a Mac) | New note from a copied image |
 | `/` | Search (opens the search box in the header) |
 | `Ctrl` + `K` (`⌘` + `K` on a Mac) | Search, from anywhere in the app |
 | `j` / `k` | Next / previous note |
