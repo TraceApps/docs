@@ -22,7 +22,7 @@ companion) don't apply to them. Each has its own documentation.
 
     **Periscope**
 
-    Remote access you own: remote desktops,
+    All your computers, from anywhere: remote desktops,
     terminals and files, with your own remote access platform. In preview.
 
     [:octicons-arrow-right-24: About Periscope](periscope.md)
