@@ -68,7 +68,7 @@ Reading images works with Claude, OpenAI, Gemini, and OpenAI-compatible servers 
 
 ## Where the requests go {#privacy}
 
-With your own key, Trace calls your provider directly from your browser or phone. When an admin sets Trace with environment variables (`AI_PROVIDER`, `AI_API_KEY`), requests go through the NoteTrace server instead, so the key never reaches the device. The chat still works with your notes in that setup: the server passes each request on to the provider with its key and the configured model, and the note tools run on your device as usual. Transcripts and image text are saved on your NoteTrace server with the note.
+With your own key, Trace calls your provider directly from your browser or phone. When an admin sets Trace with environment variables (`AI_PROVIDER`, `AI_API_KEY`), requests go through the NoteTrace server instead, so the key never reaches the device. The chat still works with your notes in that setup: the server passes each request on to the provider with its key and the configured model, and the note tools run on your device as usual. If the provider refuses the server's key, Trace says so with the provider's own words (from the next release; before, it said "Not signed in"): check `AI_API_KEY`. Transcripts and image text are saved on your NoteTrace server with the note.
 
 With Trace set by environment variables, voice note transcription and image reading follow the server's provider: on a Claude server there's no transcription, so voice notes are saved without a transcript and no Transcribe button shows.
 
