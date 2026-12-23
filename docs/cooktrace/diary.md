@@ -2,9 +2,11 @@
 
 Both live on the same page (`/diary`). The distinction is a single column on each row: `kind = 'cooked'` for a log entry, `kind = 'planned'` for something scheduled. That means the same UI, the same drag-and-drop, and one-tap promotion from planned to cooked.
 
+Switch between List, Week, Month and Photos at the top. The Diary opens on the view you last picked, on every device you sign in on (from the next release). A week opened from a recipe, or a month opened from the heatmap, doesn't change it.
+
 ## List view
 
-Rows grouped by date, 60 days back and 30 days forward by default. Each row shows the recipe hero, name, meal type, per-cook rating, notes, and a status pill (Cooked / Planned). Planned rows have a **Mark as Cooked** button that flips `kind` and stamps the entry to today (or keeps the planned date if you'd rather).
+Rows grouped by date, 60 days back and 30 days forward by default. Today and later come first, soonest at the top, so the next planned cook leads; past days follow, most recent first (from the next release). Each row shows the recipe hero, name, meal type, per-cook rating, notes, and a status pill (Cooked / Planned). Planned rows have a **Mark as Cooked** button that flips `kind` and stamps the entry to today (or keeps the planned date if you'd rather).
 
 Add a cook or a plan from the **+** button: pick a recipe, date, and meal type (Breakfast / Lunch / Dinner / Snack, or unset). Notes and a per-cook rating are optional.
 
