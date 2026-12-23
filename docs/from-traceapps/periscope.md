@@ -1,6 +1,6 @@
 # Periscope
 
-**Every computer you look after, from anywhere.** Remote desktops, terminals
+**Remote access you own.** Remote desktops, terminals
 and files in one app, and your own remote access platform to go with it.
 
 !!! note "Preview"

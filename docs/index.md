@@ -64,7 +64,7 @@ The same principles, a different job. These apps aren't built on the Trace stack
 
     **Periscope**
 
-    Every computer you look after, from anywhere: remote desktops, terminals and files, with your own remote access platform. In preview.
+    Remote access you own: remote desktops, terminals and files, with your own remote access platform. In preview.
 
     [:octicons-arrow-right-24: Periscope docs](https://traceapps.github.io/periscope/)
 
