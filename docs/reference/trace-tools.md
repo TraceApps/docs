@@ -148,7 +148,7 @@ Offered only to people in coaching: the coach tools to anyone with the Coach rol
 
 Every app caps the tool-call loop at **12 rounds** per user message, in `_callClaudeWithTools`, `_callOpenAIWithTools`, `_callGeminiWithTools` and, where Trace's tools run through the server, `callAIProxy`. That's enough to page through a list and read in batches. When the rounds run out, Trace sends one last request with the tools turned off, so it answers from what it found and says what's left. It does the same sooner once the tool answers add up to about 300 kB; calls past that in the same round aren't run, and the model is told so. Through the server, LiftTrace and NutriTrace also wrap up before a request would pass the server's 60 messages. A CookTrace recipe import that runs out of rounds stops and says how many recipes it saved.
 
-Tool execution stays **client-side** even when the server-side AI proxy is in use (`AI_ENABLED=1` env-locked mode; in CookTrace that mode answers without tools). The proxy relays messages and returns tool-call requests; the client executes each tool against the user's local database and UI state, then loops. This keeps the API key on the server without giving the server write access to the user's data.
+Tool execution stays **client-side** even when the server-side AI proxy is in use (`AI_ENABLED=1` env-locked mode; CookTrace and NoteTrace through `/api/ai/relay`). The proxy relays messages and returns tool-call requests; the client executes each tool against the user's local database and UI state, then loops. This keeps the API key on the server without giving the server write access to the user's data.
 
 ## Working with tools when writing prompts
 

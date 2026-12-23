@@ -16,7 +16,7 @@ Good for: personal instances, family instances where each person prefers a diffe
 
 ### Env-locked (admin sets it once)
 
-If any of `AI_PROVIDER / AI_API_KEY / AI_MODEL / AI_BASE_URL / AI_ENABLED` is present as an environment variable at server boot, that config is seeded into `app_config`, marked with `ai_env_locked=true`, and the per-user Settings fields freeze with a "Configured via environment variables" banner. All users then share the admin's config, and the API key never reaches the browser: the client sends only `{ messages, systemPrompt, tools? }` to `POST /api/ai/chat`, and the server proxies the request to Claude, OpenAI, Gemini, or your local endpoint.
+If any of `AI_PROVIDER / AI_API_KEY / AI_MODEL / AI_BASE_URL / AI_ENABLED` is present as an environment variable at server boot, that config is seeded into `app_config`, marked with `ai_env_locked=true`, and the per-user Settings fields freeze with a "Configured via environment variables" banner. All users then share the admin's config, and the API key never reaches the browser: the client sends only `{ messages, systemPrompt, tools? }` to `POST /api/ai/chat`, and the server proxies the request to Claude, OpenAI, Gemini, or your local endpoint. CookTrace and NoteTrace send Trace's chat to `POST /api/ai/relay` instead: the app builds the provider's own request with its tools, and the server adds its key and model and forwards it. Either way Trace's tools run in the app, as with a personal key.
 
 Good for: multi-user instances where the admin wants one budget, one provider, and no risk of a user leaking a personal key into logs.
 
@@ -59,7 +59,7 @@ Payload caps on the proxy bound a compromised account from burning your API budg
 
 ## Rate limiting
 
-Every `/api/ai/chat` request goes through a per-user limiter: 60 requests a minute in LiftTrace and NutriTrace, 30 in CookTrace and NoteTrace (NoteTrace's `/api/ai/relay`, which it uses when Trace is set by environment variables, allows 60). The limits live in each app's `server/routes/ai.js`. One answer can take up to 12 rounds of looking things up (`TOOL_ROUNDS` in `src/lib/aiChat.js`); when they run out, Trace answers from what it found and says what's left.
+Every `/api/ai/chat` request goes through a per-user limiter: 60 requests a minute in LiftTrace and NutriTrace, 30 in CookTrace and NoteTrace (their `/api/ai/relay`, which Trace's chat uses when Trace is set by environment variables, allows 60). The limits live in each app's `server/routes/ai.js`. One answer can take up to 12 rounds of looking things up (`TOOL_ROUNDS` in `src/lib/aiChat.js`); when they run out, Trace answers from what it found and says what's left.
 
 ## What a reply shows {#reply-steps}
 

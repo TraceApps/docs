@@ -76,7 +76,7 @@ Trace works with:
 
 The models each one lists, and the defaults, are on [Trace models](../trace/models.md); CookTrace's next release brings the same lists as the other apps.
 
-Choose your provider under Settings > AI Assistant. The **Custom model** sentinel (`__custom__`) lets you type any model ID for Claude, OpenAI, or Gemini when the preset list gets stale. When the operator locks the AI config via `AI_*` env vars, the UI fields disable and Trace calls proxy through `POST /api/ai/chat` so the browser never sees the key. See [Trace setup](../trace/setup.md) for the full walkthrough.
+Choose your provider under Settings > AI Assistant. The **Custom model** sentinel (`__custom__`) lets you type any model ID for Claude, OpenAI, or Gemini when the preset list gets stale. When the operator locks the AI config via `AI_*` env vars, the UI fields disable and Trace's requests go through the server (`POST /api/ai/relay`), which adds the key and model, so the browser never sees the key. Trace's tools still run in the app, as with your own key. See [Trace setup](../trace/setup.md) for the full walkthrough.
 
 ## Sample prompts to try
 
