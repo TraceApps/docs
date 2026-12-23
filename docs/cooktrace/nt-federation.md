@@ -65,7 +65,7 @@ The token stays on NT's own server. NT's browser and mobile app never see it; th
 
 Open the Foods screen, tap the **Recipes** tab, hit the source chip row. A **CookTrace** chip appears next to Local (and next to From Others, when applicable). Tap it and type: NT proxies each keystroke to `GET /api/v1/recipes?q=...` on your CookTrace instance and lists the matches by name.
 
-Pick a recipe: NT fetches `GET /api/v1/recipes/<id>`, opens NT's Recipe editor pre-filled with:
+From the Diary's **+** (from the next release), picking a recipe logs it right away: your own copy if you've imported it before, otherwise a new one saved to your recipes first. On the Foods screen, picking a recipe is importing it. NT fetches `GET /api/v1/recipes/<id>` and opens NT's Recipe editor pre-filled with:
 
 - **Name, servings, image** from the CookTrace recipe row.
 - **Ingredients**, one row per CT ingredient, with the pantry-link brand and name where available, plus the per-ingredient nutrition snapshot CT stores when the ingredient is linked to a pantry item.

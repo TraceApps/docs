@@ -82,7 +82,7 @@ From the next release. What anyone who hasn't chosen their own starts with; each
 
 | Var | Values |
 |---|---|
-| `DEFAULT_LANGUAGE` | `en` \| `fr` \| `de` \| `es` \| `ru` \| `nb` |
+| `DEFAULT_LANGUAGE` | `en` \| `fr` \| `de` \| `es` \| `it` \| `ru` \| `nb` \| `sv` |
 | `DEFAULT_DATE_FORMAT` | `ISO` \| `US` \| `EU` \| `natural` |
 | `DEFAULT_TIME_FORMAT` | `12h` \| `24h` |
 | `DEFAULT_ENERGY_UNIT` | `kcal` \| `kJ` |
