@@ -25,7 +25,7 @@ From the next release. What anyone who hasn't chosen their own starts with; each
 
 | Env var | Values |
 | --- | --- |
-| `DEFAULT_LANGUAGE` | `en` \| `es` \| `fr` \| `sv` |
+| `DEFAULT_LANGUAGE` | `en` \| `es` \| `fr` \| `it` \| `sv` |
 | `DEFAULT_MEASUREMENT_SYSTEM` | `metric` \| `imperial` |
 | `DEFAULT_ENERGY_UNIT` | `kcal` \| `kJ` |
 | `DEFAULT_DATE_FORMAT` | `ISO` \| `US` \| `EU` \| `natural` |
