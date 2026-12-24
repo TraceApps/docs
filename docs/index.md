@@ -46,6 +46,30 @@ TraceApps is a family of four single-container self-hosted apps. They share the 
 
 </div>
 
+## From TraceApps
+
+The same principles, a different job. These apps aren't built on the Trace stack, so the shared setup pages here don't apply to them, and each has its own docs. [What sets them apart](from-traceapps/index.md).
+
+<div class="grid cards from-traceapps" markdown>
+
+-   ![Fathom](assets/img/fathom-logo.png){ width="120" .app-card-icon }
+
+    **Fathom**
+
+    An all-in-one Jellyfin client for desktop and Android, with Seerr requests and YouTube built in.
+
+    [:octicons-arrow-right-24: Fathom docs](https://traceapps.github.io/fathom/)
+
+-   ![Periscope](assets/img/periscope-logo.png){ width="120" .app-card-icon }
+
+    **Periscope**
+
+    All your computers, from anywhere: remote desktops, terminals and files, with your own remote access platform. In preview.
+
+    [:octicons-arrow-right-24: Periscope docs](https://traceapps.github.io/periscope/)
+
+</div>
+
 ## New here?
 
 Start with **[Get Started → Install with Docker Compose](getting-started/compose.md)**. One page covers every app with per-app tabs.

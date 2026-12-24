@@ -243,6 +243,10 @@ nav:
       - Migrate from Lose It / Cronometer / Waistline: nutritrace/migrate-other.md
       - Settings reference: nutritrace/settings.md
       - Env vars (app-specific): nutritrace/env-vars.md
+  - From TraceApps:
+      - Overview: from-traceapps/index.md
+      - Fathom: from-traceapps/fathom.md
+      - Periscope: from-traceapps/periscope.md
   - Support: support.md
   - Reference:
       - Troubleshooting: reference/troubleshooting.md

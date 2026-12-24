@@ -1,10 +1,10 @@
-/* Center-align the app-card icons on the landing page grid. */
+/* Center-align the app-card icons on the home page grid. */
 .app-card-icon {
   display: block;
   margin: 0 auto 1rem auto;
 }
 
-/* Slightly tighter grid gutters on the landing page */
+/* Slightly tighter grid gutters on the home page */
 .md-typeset .grid.cards > * {
   text-align: center;
 }
@@ -15,4 +15,11 @@
   display: block;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* "From TraceApps" cards keep the same width as the Trace app cards above
+   them, even when the row holds only one or two (auto-fill leaves the rest
+   of the row empty instead of stretching a lone card across the page). */
+.md-typeset .grid.cards.from-traceapps {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
 }
