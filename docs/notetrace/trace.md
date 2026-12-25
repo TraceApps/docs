@@ -6,19 +6,23 @@ Nothing on this page runs until Trace is set up, and each feature sends only wha
 
 ## Ask Trace in the editor {#editor}
 
-On a text note, the **Ask Trace** button (sparkle icon) in the editor bar offers three actions:
+On a text note, the **Ask Trace** button (sparkle icon) in the editor bar offers these actions:
 
 | Action | What it does | Apply with |
 |---|---|---|
 | **Tidy Up** | Fixes spelling and grammar and adds structure, keeping your meaning and facts | **Use This** replaces the text |
+| **Expand** | Turns short notes and shorthand into full sentences, without adding facts | **Use This** replaces the text |
 | **Summarize** | A few bullet points with the key facts and to-dos | **Add to Top** puts the summary above the text |
 | **Make a Checklist** | Turns the note into checkable items | **Make Checklist** converts the note |
+| **Custom Instruction** | Does what you type: "Translate to Spanish", "Make it a table", "Write it as an email" | **Use This** replaces the text; **Add Below** puts it under the text |
 
-Trace's result is shown first, and nothing changes until you apply it. Applying always saves the text you had as a restore point in [version history](notes.md#version-history), even if you edited a minute ago, so an unwanted rewrite is one tap to undo. **Try Again** asks for a fresh result.
+For **Custom Instruction**, type what you want and press **Enter** or **Ask Trace** (**Shift+Enter** starts a new line on a computer); **Back** from the result returns to your instruction to change it. Trace's result is shown first, and nothing changes until you apply it. Applying always saves the text you had as a restore point in [version history](notes.md#version-history), even if you edited a minute ago, so an unwanted rewrite is one tap to undo. **Try Again** asks for a fresh result. While Trace works, or a result waits, a click outside keeps the menu open; **Cancel**, **Esc** or the back gesture stops the request, and closing with a result waiting asks before throwing it away. If the note changed while Trace worked, **Use This** asks before replacing the newer text.
 
 ## Chat with your notes {#chat}
 
-Open Trace from the round button and ask in plain words. Trace can call note tools, so it answers from your real notes and can change them:
+To show Trace a picture, use the image button beside the message box. From 1.2.0 you can also paste a screenshot or copied image into the message box. Copied text that comes with a picture of itself, such as cells from a spreadsheet, pastes as text.
+
+Open Trace from the round button and ask in plain words. While a note is open over the page, the round button steps aside: on a text note, use **Ask Trace** in the note's bar, or close the note to chat. Trace can call note tools, so it answers from your real notes and can change them:
 
 - "What's on my groceries list?"
 - "Start a packing list for the cabin: charger, boots, headlamp."
@@ -27,8 +31,13 @@ Open Trace from the round button and ask in plain words. Trace can call note too
 - "What's due this week?" or "Make the taxes item due April 15."
 - "Label everything about the homelab as Homelab."
 - "Move the old moving checklist to the trash."
+- "Go through all my notes and list every license key, with the note each is in."
 
-Reminder times are read in your own time zone (the one your device is set to); Trace is told the current date and time with every message. Trace follows the same rules you do: it can't edit a note shared with you as view-only, and only a note's owner can set its reminder or move it to the trash. When Trace rewrites a note's text, the previous text goes to version history. Trash is always restorable for 30 days.
+For a question about many notes, Trace pages through every match and reads the notes in batches. One answer can take up to 12 rounds of looking things up; if that isn't enough for everything you asked, it answers from what it found and says what's left, so you can ask for the rest or narrow it down (one label, say).
+
+Reminder times are read in your own time zone (the one your device is set to); Trace is told the current date and time with every message. Trace follows the same rules you do: it can't edit a note shared with you as view-only, and only a note's owner can set its reminder or move it to the trash. It can't change a [Read Only](features.md#editor) note's title, text or items (it can still tick items), and it can make a note Read Only but never turn that off. When Trace rewrites a note's text, the previous text goes to version history. Trash is always restorable for 30 days.
+
+Each reply lists the steps it took under it, and a tool call the model only wrote out as text is taken out: see [What a reply shows](../trace/setup.md#reply-steps).
 
 The full tool list is in the [Trace tool catalog](../reference/trace-tools.md#notetrace). The same tools are available to external AI agents over [MCP](mcp.md).
 
@@ -59,7 +68,7 @@ Reading images works with Claude, OpenAI, Gemini, and OpenAI-compatible servers 
 
 ## Where the requests go {#privacy}
 
-With your own key, Trace calls your provider directly from your browser or phone. When an admin sets Trace with environment variables (`AI_PROVIDER`, `AI_API_KEY`), requests go through the NoteTrace server instead, so the key never reaches the device. The chat still works with your notes in that setup: the server passes each request on to the provider with its key and the configured model, and the note tools run on your device as usual. Transcripts and image text are saved on your NoteTrace server with the note.
+With your own key, Trace calls your provider directly from your browser or phone. When an admin sets Trace with environment variables (`AI_PROVIDER`, `AI_API_KEY`), requests go through the NoteTrace server instead, so the key never reaches the device. The chat still works with your notes in that setup: the server passes each request on to the provider with its key and the configured model, and the note tools run on your device as usual. If the provider refuses the server's key, Trace says so with the provider's own words (from 1.2.0; before, it said "Not signed in"): check `AI_API_KEY`. Transcripts and image text are saved on your NoteTrace server with the note.
 
 With Trace set by environment variables, voice note transcription and image reading follow the server's provider: on a Claude server there's no transcription, so voice notes are saved without a transcript and no Transcribe button shows.
 

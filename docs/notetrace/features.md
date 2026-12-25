@@ -46,7 +46,7 @@ Lists already in Tasks come first. Adding or moving an undated task to one of th
 
 ### Repeating tasks {#repeat}
 
-A task can repeat **Daily**, on **Weekdays**, **Weekly**, **Monthly**, or **Yearly**: open its due date and pick one under Repeat (a task with no date yet starts today). Ticking a repeating task doesn't finish it. It moves to the next time it comes round and a message says when, with Undo. Ticked early, it moves on one step; ticked late, the missed ones are skipped rather than piling up as overdue. The 31st of a month lands on the last day of a shorter month. The date's icon has a small repeat arrow, in Tasks and in the note.
+A task can repeat **Daily**, on **Weekdays**, **Weekly**, **Monthly**, or **Yearly**: open its due date and pick one under Repeat (a task with no date yet starts today). Ticking a repeating task doesn't finish it. It moves to the next time it comes round and a message says when, with Undo. Ticked early, it moves on one step; ticked late, the missed ones are skipped rather than piling up as overdue. The 31st of a month falls on the last day of a shorter month. The date's icon has a small repeat arrow, in Tasks and in the note.
 
 ### Completed {#completed}
 
@@ -91,7 +91,7 @@ Select notes with **Ctrl+click** (**Cmd+click** on a Mac), the round check that 
 
 ## Your own order {#order}
 
-Drag a note to move it: press and drag with a mouse, or long-press and drag on a phone. The first drag switches Notes to **Your Order**, which follows you to every device; new notes still land at the top. Switch back to newest edit first in **Settings, Appearance, Note Order**.
+Drag a note to move it: press and drag with a mouse, or long-press and drag on a phone. The first drag switches Notes to **Your Order**, which follows you to every device; new notes still go at the top. Switch back to newest edit first in **Settings, Appearance, Note Order**.
 
 On a phone, swipe a card sideways to archive it (in Archive, a swipe brings it back), with **Undo** for a few seconds. Pull down at the top of the list to refresh. Turn swiping off in **Settings, Appearance, Swipe to Archive**.
 
@@ -101,7 +101,7 @@ On a phone, swipe a card sideways to archive it (in Archive, a swipe brings it b
 
 The editor saves as you type; there is no Save button. A brand-new note is only created once it has something in it, and a note you empty out is removed instead of leaving a blank card behind.
 
-Text notes use a rich editor with bold, italic, underline, strikethrough, highlight, headings, lists, checkboxes, quotes, and code. What's saved is plain Markdown, so the same note reads correctly in an export or any other Markdown app. Type **/** for slash commands (headings, lists, a checkbox, an image, a reminder, and more), and press **?** in the notes list for keyboard shortcuts. See [Keyboard shortcuts and slash commands](shortcuts.md).
+Text notes use a rich editor with bold, italic, underline, strikethrough, highlight, headings, lists, checkboxes, quotes, code, and tables. What's saved is plain Markdown, so the same note reads correctly in an export or any other Markdown app. Type **/** for slash commands (headings, lists, a checkbox, a table, an image, a reminder, and more), and press **?** in the notes list for keyboard shortcuts. See [Keyboard shortcuts and slash commands](shortcuts.md).
 
 **Formatting by tap or click.** Select some text and a small bar appears over it (under it on a phone, clear of the system's copy menu) with **Bold**, **Italic**, **Underline**, **Highlight**, **Link**, and **Clear Formatting**. The full set is in the formatting bar above the text on a computer, and behind the **Formatting** button on a phone. **Link** turns the selected words into a link (a bare `example.com` gets `https://`); with the cursor in a link it edits it, and clearing the address removes it. **Clear Formatting** takes bold, italic, highlight, and links off the selection. A computer nests list items and checkboxes with **Tab** and **Shift+Tab**; a phone has **Indent** and **Outdent** buttons in its formatting row.
 
@@ -109,27 +109,33 @@ Text notes use a rich editor with bold, italic, underline, strikethrough, highli
 
 **Highlight** marks text with a soft yellow, from the formatting bar, `/highlight`, or by typing `==text==`. It's saved as `==text==`.
 
+**Right-to-left writing** works line by line: a line in Arabic or Hebrew reads from the right, and one in English from the left, so a note can mix them. The same goes for checklists, cards, public links, printing, and Trace's chat.
+
+**Tables** come from the **Table** button in the formatting bar or `/table`: three columns with a header row. **Tab** moves to the next cell (in the last cell it adds a row), **Shift+Tab** goes back, **Enter** moves down a row, adding one at the bottom (Enter in an empty last row leaves the table), and **Shift+Enter** starts a new line in the cell. With the cursor in a table, the formatting bar shows **Add Row**, **Add Column**, **Delete Row**, **Delete Column**, and **Delete Table** in place of the Table button. A table is saved as a Markdown table (`| Item | Qty |`), so it reads the same in Obsidian and other Markdown apps, and a note imported with tables keeps them. Markdown keeps a cell to one paragraph, so a line break in a cell is saved as `<br>` (as GitHub and Obsidian write it), the first row is always the header, and a table pasted from a web page or a document comes in with merged cells split and each cell's paragraphs and list items as lines. A wide table scrolls sideways by itself, and a table in Arabic or Hebrew has its first column on the right.
+
+**Read Only** keeps a note you mostly read (instructions, codes, addresses, a recipe) safe from accidental changes. Turn it on in **More Options** (the three dots), **Read Only**. The note then opens for reading: no cursor, no keyboard, and no formatting bar, but you can still select and copy text, follow links, open images and files, play voice notes, and tick checkboxes and checklist items. A bar at the top says **Read Only**; **Edit** lets you change it for this visit, and it's read only again when you close it (**Done Editing** sooner). Its color, labels, pin, reminder, archive and trash still work, and its card shows a crossed-out pencil. Turn it off in **More Options** again. Read Only is the note's own, so it's the same on all your up-to-date devices and for everyone it's shared with; anyone who can edit the note can turn it off. In Tasks, a Read Only list's items can be ticked but not changed, and Quick Add won't add to it. It guards against accidents in the app, not against someone who can edit the note: Trace and MCP agents can't change a Read Only note's title, text or items, but an edit made offline before it turned Read Only still syncs. On the watch, a Read Only list's items can be ticked but none added.
+
 A note opens by growing out of its card, and shrinks back into it when you close it.
 
 Checklists have one row per item. Press Enter for the next item, drag the handle to reorder, and checked items collapse into a **checked items** group under the list. **Show Checkboxes** and **Hide Checkboxes** switch a note between text and checklist: each line becomes an item, and a checklist turned into text becomes checkboxes in the text, ticks and all, so switching back gives the same list.
 
-The bar along the bottom holds reminder, Ask Trace, Send to CookTrace, share, add image, attach file, drawing, record voice note, color, labels, and text/checklist, with **More Options** (the three dots) for archive, print, save as template, version history, and trash. Buttons only appear where they apply: Ask Trace on text notes once Trace is set up, Send to CookTrace on checklists once CookTrace is linked. On a phone the bar stays above the keyboard while you type and keeps a short row: **Add** (image, voice note, checkboxes), **Formatting** (swaps the bar to bold, headings, lists, and the rest), color, reminder, and **More Options** for labels, sharing, Trace, CookTrace, archive, version history, and trash.
+The bar along the bottom holds reminder, Ask Trace, Send to CookTrace, share, add image, attach file, drawing, record voice note, color, labels, and text/checklist, with **More Options** (the three dots) for Read Only, archive, print, save as template, version history, and trash. Buttons only appear where they apply: Ask Trace on text notes once Trace is set up, Send to CookTrace on checklists once CookTrace is linked. On a phone the bar stays above the keyboard while you type and keeps a short row: **Add** (image, voice note, checkboxes), **Formatting** (swaps the bar to bold, headings, lists, and the rest), color, reminder, and **More Options** for labels, sharing, Trace, CookTrace, Read Only, archive, version history, and trash.
 
 ## Images {#images}
 
-Add images with the image button, by pasting an image, or by dragging image files onto the editor. They sit above the text or checklist: one image fills the width, more form a grid. Tap one to see it full screen, and swipe or use the arrow keys to move between them. Large photos are scaled down before upload (longest side 2400px). Images sync to every device and come along when a note is shared.
+Add images with the image button, by pasting an image, or by dragging image files onto the editor. A copied image, such as a screenshot, doesn't need saving first: press **Ctrl+V** (**⌘V** on a Mac) with a note open to add it there, or in the notes list with no note open to start a new note with it. A copy that also holds text, such as spreadsheet cells, pastes as text. Copied text that comes with a picture of itself, such as cells from a spreadsheet or a passage from Word, pastes as text, not as an image (from 1.2.0; before, it also added the picture, and in the title only the picture). They sit above the text or checklist: one image fills the width, more form a grid. Tap one to see it full screen, and swipe or use the arrow keys to move between them. Large photos are scaled down before upload (longest side 2400px). Images sync to every device and come along when a note is shared.
 
 ## Drawings {#drawings}
 
 Sketch, handwrite, or whiteboard straight into a note, the way Google Keep does.
 
 - **Start one** with the brush on the **Capture a thought** bar or **Drawing** in a phone's **+** menu (a new note that opens on a blank sheet), or add one to any note with the brush in the editor's toolbar, **Drawing** in a phone's **Add** sheet, or `/drawing`.
-- **Tools**: **Pen**, **Marker**, and **Highlighter**, each with its own colour and three sizes; an **Eraser** that removes whole strokes it touches; and **Select**, a lasso that picks up strokes to move or **Delete**. A stylus draws thinner and thicker with pressure.
+- **Tools**: **Pen**, **Marker**, and **Highlighter**, each with its own color and three sizes; an **Eraser** that removes whole strokes it touches; and **Select**, a lasso that picks up strokes to move or **Delete**. A stylus draws thinner and thicker with pressure.
 - **The sheet**: **Paper** or **Dark**, plain or with **Dots**, **Squares**, or **Lines**. It grows downward as you draw near the bottom, and **Clear the Drawing** starts over.
 - **Getting around**: two fingers pan and zoom on a touch screen. With a stylus, fingers never draw, so your palm can rest on the screen, and one finger pans. With a mouse, the wheel scrolls, **Ctrl** or **Cmd** with the wheel zooms, and the middle button or **Space** and drag pans. The zoom button returns to the full width.
 - **Undo** and **Redo** cover every stroke, erase, move, and sheet change.
 
-**Done** (or the back arrow, or Android's back gesture) saves the drawing as a picture on the note, with a small brush on it. It shows on the card like any image, and tapping it in the editor opens it again with every stroke still editable. A drawing cleared of every stroke leaves the note, with Undo. With **Read Text in New Images** on, Trace reads handwriting in a drawing into search as well. Tools, colours, sizes, and the sheet you last used are remembered on each device.
+**Done** (or the back arrow, or Android's back gesture) saves the drawing as a picture on the note, with a small brush on it. It shows on the card like any image, and tapping it in the editor opens it again with every stroke still editable. A drawing cleared of every stroke leaves the note, with Undo. With **Read Text in New Images** on, Trace reads handwriting in a drawing into search as well. Tools, colors, sizes, and the sheet you last used are remembered on each device.
 
 ## Files {#files}
 
@@ -159,7 +165,7 @@ Start a voice note from the microphone on Capture a thought (or **+**, then **Vo
 
 ## Trace {#trace}
 
-**Ask Trace** in the editor tidies up a note, summarizes it, or turns it into a checklist, and shows you the result before anything changes. In the Trace chat, ask about your notes or have Trace create lists, add and check items, set reminders, and apply labels. See [Trace in NoteTrace](trace.md).
+**Ask Trace** in the editor tidies up a note, expands it, summarizes it, turns it into a checklist, or does what you type as a **Custom Instruction**, and shows you the result before anything changes. In the Trace chat, ask about your notes or have Trace create lists, add and check items, set reminders, and apply labels. See [Trace in NoteTrace](trace.md).
 
 ## Labels, colors, archive, trash {#organize}
 
@@ -177,7 +183,7 @@ Notes are drawn a screenful at a time and more appear as you scroll, so thousand
 
 The web app keeps working when the connection drops, in a browser tab or installed as an app. It opens without a connection and shows the notes, images, and voice notes it has already seen, and you can keep editing:
 
-- **What works offline**: writing and editing notes and lists (titles, text, items, ticking, reordering, due dates), new notes and lists, colours, pins, labels on a note, reminders, archive, trash and restore, pictures and drawings added to a note, your settings, your own profile with its picture, and search over the notes this browser has seen. Tasks and the Tasks Due badge follow along. A picture travels inside the note and becomes an ordinary file on your server when the queue goes up; one too large to keep says so rather than being lost quietly.
+- **What works offline**: writing and editing notes and lists (titles, text, items, ticking, reordering, due dates), new notes and lists, colors, pins, labels on a note, reminders, archive, trash and restore, pictures and drawings added to a note, your settings, your own profile with its picture, and search over the notes this browser has seen. Tasks and the Tasks Due badge follow along. A picture travels inside the note and becomes an ordinary file on your server when the queue goes up; one too large to keep says so rather than being lost quietly.
 
 ### What does not work offline
 
@@ -200,7 +206,7 @@ A note this browser has never seen is not there offline either: nothing is fetch
 
 A small bar at the top says **Offline** and how many edits are waiting. Edits are kept in the browser, so they survive closing the tab or a reload. When the connection is back they go to the server on their own (tap the bar to send them sooner) and it says **Edits synced**.
 
-They sync the same way the Android app does. If a note was also changed somewhere else while you were offline, the newer change wins and the other one is kept in [version history](#history), so nothing is lost. Checklist items merge one by one, so ticking an item offline and adding one on your phone both stick.
+They sync the same way the Android app does. If a note was also changed somewhere else while you were offline, the newer change wins and the other one is kept in [version history](#history), so nothing is lost. From 1.2.0, that's decided part by part: a title changed here and the text changed elsewhere are both kept (see [How sync works](../mobile/sync.md#two-edits-of-the-same-thing-the-newer-edit-of-each-field)). Checklist items merge one by one, so ticking an item offline and adding one on your phone both stick.
 
 Signing out clears this browser's offline copy. If edits are still waiting, NoteTrace tries to send them first and asks before signing out without them, whichever way you sign out. The Android app has its own offline story: see [Local vs server-connected mode](../mobile/modes.md).
 
@@ -208,17 +214,17 @@ A voice note whose upload fails isn't lost: it's kept on the device, shows as **
 
 ## Search {#search}
 
-Tap the magnifier in the header (or press `/`) to search. The header turns into a search box that says what you're searching (Search Notes, Search Archive, or a label), and three filters slide in under it: **Type** (Lists, Text, Images, Voice, Files, Reminders, Shared, Links), **Color**, and **Label**. Each opens the same kind of menu (a sheet at the bottom of a phone) where you tick as many as you like; the filter then says what it's set to, like "Lists +1", or shows the colours you picked. Picks within a filter match any of them, and different filters must all match. The funnel button clears every filter, **Clear** in a menu clears just that one, and the ✕ or **Esc** closes search and clears everything. Matching words are marked on the cards, and a note found by a word inside a voice note, an image, or a file shows that line with a microphone, image, or file icon. Your recent searches sit in one row under an empty search box, ready to run again. On a phone, the + button steps aside while you search. The search box searches titles, note bodies, checklist items, voice note transcripts, text read from images, and the text inside PDFs and text files together within the view you're in (Notes, Archive, Trash, or a label), and matches word beginnings as you type, so `jelly` finds "Jellyfin". Press **Ctrl+K** (**Cmd+K** on a Mac) from anywhere to jump to it.
+Tap the magnifier in the header (or press `/`) to search. The header turns into a search box that says what you're searching (Search Notes, Search Archive, or a label), and three filters slide in under it: **Type** (Lists, Text, Images, Voice, Files, Reminders, Shared, Links), **Color**, and **Label**. Each opens the same kind of menu (a sheet at the bottom of a phone) where you tick as many as you like; the filter then says what it's set to, like "Lists +1", or shows the colors you picked. Picks within a filter match any of them, and different filters must all match. The funnel button clears every filter, **Clear** in a menu clears just that one, and the ✕ or **Esc** closes search and clears everything. Matching words are marked on the cards, and a note found by a word inside a voice note, an image, or a file shows that line with a microphone, image, or file icon. Your recent searches sit in one row under an empty search box, ready to run again. On a phone, the + button steps aside while you search. The search box searches titles, note bodies, checklist items, voice note transcripts, text read from images, and the text inside PDFs and text files together within the view you're in (Notes, Archive, Trash, or a label), and matches word beginnings as you type, so `jelly` finds "Jellyfin". Press **Ctrl+K** (**Cmd+K** on a Mac) from anywhere to jump to it.
 
 ## Print or save as PDF {#print}
 
-**Print or Save as PDF** in a note's **⋮** menu (or **Ctrl+P**, **Cmd+P** on a Mac, while the note is open) lays the note out as a clean page: the title, its labels and when it was last edited, the text with its headings, lists, and links, or the list with checked items struck through and due dates beside them, then the note's pictures and drawings, voice note summaries and transcripts, and the names of attached files. Your browser's or Android's print dialog opens with it, and choosing **Save as PDF** there makes a PDF. The page always prints on white, whatever the note's colour or your theme.
+**Print or Save as PDF** in a note's **⋮** menu (or **Ctrl+P**, **Cmd+P** on a Mac, while the note is open) lays the note out as a clean page: the title, its labels and when it was last edited, the text with its headings, lists, and links, or the list with checked items struck through and due dates beside them, then the note's pictures and drawings, voice note summaries and transcripts, and the names of attached files. Your browser's or Android's print dialog opens with it, and choosing **Save as PDF** there makes a PDF. The page always prints on white, whatever the note's color or your theme.
 
 ## Templates {#templates}
 
 A template is a note to start from, like a meeting agenda, a packing list, or a weekly review.
 
-- **Save one**: open a note and choose **Save as Template** in its **⋮** menu, then name it. The template keeps the note's title, text or list items, and colour; pictures, files, labels, and reminders stay with the note, and checked items come back unchecked.
+- **Save one**: open a note and choose **Save as Template** in its **⋮** menu, then name it. The template keeps the note's title, text or list items, and color; pictures, files, labels, and reminders stay with the note, and checked items come back unchecked.
 - **Use one**: **New from Template** on the **Capture a thought** bar, or **Template** at the top of a phone's **+** menu. With one template it opens straight away; with more, pick from the list. The new note is an ordinary note, so changing it never changes the template.
 - **Fill-ins**: `{date}`, `{time}`, and `{weekday}` in a template's title, text, or items become today's date (in your Date Format), the time, and the day of the week, so "Standup {date}" starts as "Standup Sep 16, 2026".
 - **Manage them** in **Settings › Notes › Templates**: rename, or delete with Undo. To change what a template holds, make a note from it, edit that, and save it as a template again.

@@ -18,6 +18,7 @@ The note appears in the other person's NoteTrace right away, and on their phone 
 |---|---|---|---|
 | Title, body, color, checklist items, images | Edit | Edit | Read |
 | Check off items | Yes | Yes | No |
+| Read Only on or off | Yes | Yes | No |
 | Version history | Browse and restore | Browse and restore | Browse |
 | Pin and archive | Their own | Their own | Their own |
 | Labels | Their own | Their own | Their own |
@@ -26,7 +27,7 @@ The note appears in the other person's NoteTrace right away, and on their phone 
 | Add or remove people | Yes | No | No |
 | Leave the note | n/a | Yes | Yes |
 
-Pinning or archiving a shared note only changes it for you. Labels you add to a shared note are only visible to you, and your label counts only include notes you can see.
+A Read Only note is read only for everyone it's shared with, and anyone who can edit it can turn that off. Pinning or archiving a shared note only changes it for you. Labels you add to a shared note are only visible to you, and your label counts only include notes you can see.
 
 ## Leaving and losing access
 
@@ -50,7 +51,7 @@ Only the owner can make or remove the link, and like the rest of sharing it need
 
 ## Editing at the same time
 
-Shared notes follow the same rules as editing one note from two devices. Checklist items merge per item, so two people adding and checking items at once both keep their changes. For the title and body, the later edit wins and the other one is saved in [version history](notes.md#version-history) rather than lost.
+Shared notes follow the same rules as editing one note from two devices. Checklist items merge per item, so two people adding and checking items at once both keep their changes. For the title and body, the later edit wins and the other one is saved in [version history](notes.md#version-history) rather than lost. From 1.2.0, each part of the note keeps its own newest edit: one person renaming the note and another changing its text or color both keep their changes.
 
 ## Related
 

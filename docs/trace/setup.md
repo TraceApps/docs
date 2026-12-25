@@ -16,7 +16,7 @@ Good for: personal instances, family instances where each person prefers a diffe
 
 ### Env-locked (admin sets it once)
 
-If any of `AI_PROVIDER / AI_API_KEY / AI_MODEL / AI_BASE_URL / AI_ENABLED` is present as an environment variable at server boot, that config is seeded into `app_config`, marked with `ai_env_locked=true`, and the per-user Settings fields freeze with a "Configured via environment variables" banner. All users then share the admin's config, and the API key never reaches the browser: the client sends only `{ messages, systemPrompt, tools? }` to `POST /api/ai/chat`, and the server proxies the request to Claude, OpenAI, Gemini, or your local endpoint.
+If any of `AI_PROVIDER / AI_API_KEY / AI_MODEL / AI_BASE_URL / AI_ENABLED` is present as an environment variable at server boot, that config is seeded into `app_config`, marked with `ai_env_locked=true`, and the per-user Settings fields freeze with a "Configured via environment variables" banner. All users then share the admin's config, and the API key never reaches the browser: the client sends only `{ messages, systemPrompt, tools? }` to `POST /api/ai/chat`, and the server proxies the request to Claude, OpenAI, Gemini, or your local endpoint. CookTrace and NoteTrace send Trace's chat to `POST /api/ai/relay` instead: the app builds the provider's own request with its tools, and the server adds its key and model and forwards it. Either way Trace's tools run in the app, as with a personal key.
 
 Good for: multi-user instances where the admin wants one budget, one provider, and no risk of a user leaking a personal key into logs.
 
@@ -44,7 +44,7 @@ Per-provider walkthroughs live on their own pages: see [Cloud providers](cloud.m
 
 ## Picking a model
 
-Each provider comes with a picker containing the current recommended defaults plus a `Custom…` entry (sentinel value `__custom__` in the UI). Choosing `Custom…` reveals a free-text field; whatever you type is stored verbatim in `ai_model` and used on every request. There is no separate `AI_MODEL_CUSTOM` env var: `AI_MODEL` accepts any string the provider recognises.
+Each provider comes with a picker containing the current recommended defaults plus a `Custom…` entry (sentinel value `__custom__` in the UI). Choosing `Custom…` reveals a free-text field; whatever you type is stored verbatim in `ai_model` and used on every request. There is no separate `AI_MODEL_CUSTOM` env var: `AI_MODEL` accepts any string the provider recognizes.
 
 If you're env-locked and want a model outside the picker's list, set `AI_MODEL=your-model-id` in your compose file. The lock covers custom values too.
 
@@ -59,7 +59,17 @@ Payload caps on the proxy bound a compromised account from burning your API budg
 
 ## Rate limiting
 
-Every `/api/ai/chat` request goes through a per-user limiter: 30 requests per 60 seconds. Trace's own chat loop caps tool-use rounds at 5. Both numbers live in `server/routes/ai.js` if you want to change them.
+Every `/api/ai/chat` request goes through a per-user limiter: 60 requests a minute in LiftTrace and NutriTrace, 30 in CookTrace and NoteTrace (their `/api/ai/relay`, which Trace's chat uses when Trace is set by environment variables, allows 60). The limits live in each app's `server/routes/ai.js`. One answer can take up to 12 rounds of looking things up (`TOOL_ROUNDS` in `src/lib/aiChat.js`); when they run out, Trace answers from what it found and says what's left.
+
+## What a reply shows {#reply-steps}
+
+From NoteTrace 1.2.0 and the other apps' next releases, every reply that looked something up or changed something lists the steps it took right under it, such as "Changed pantry items · 12", with a red mark on a step that failed (hover it for the reason) and how many items in a batch didn't go through ([cooktrace#115](https://github.com/TraceApps/cooktrace/issues/115)). The list is shown with the reply only, not kept in the saved chat history.
+
+Some models, often small local ones, write a tool call out as text (`get_pantry()`, a JSON block, a `<tool_call>` tag) instead of calling it, and nothing runs. Trace takes such a call out of the reply and says so under it. A reply that was nothing but that says nothing was done: try again, or pick a model that supports tools (see [Models without tool support](local-llm.md#models-without-tool-support)).
+
+Replies show light markdown: **bold**, lists and line breaks render as such instead of raw asterisks (LiftTrace already did). HTML in a reply is shown as text, never run, and an image in a reply shows as a link rather than loading by itself, so a reply can't send anything to an outside address without your tap. Links open outside the app.
+
+Only a call written on its own counts: a sentence that mentions a tool, a list of tool names, or a code block that does more than call one stays as the model wrote it.
 
 ## Related
 

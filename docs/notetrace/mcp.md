@@ -4,14 +4,14 @@ NoteTrace speaks the [Model Context Protocol](https://modelcontextprotocol.io), 
 
 This is separate from [Trace in NoteTrace](trace.md), which runs inside the app. The tools are the same ones Trace uses, with the same rules, so an agent can do what Trace can and nothing more.
 
-Off by default. Opt in with an env var and an API token.
+Off by default. Opt in with an env var and an API token. To let another app only add notes and tasks, without reading or changing anything, use a `notes:create` token with the [public REST API](public-api.md) instead (from 1.2.0).
 
 ## Available tools
 
-Fourteen tools across three tiers. The full argument reference is in the [MCP tool catalog](../reference/mcp-tools.md#notetrace).
+Fifteen tools across three tiers. The full argument reference is in the [MCP tool catalog](../reference/mcp-tools.md#notetrace).
 
-- **Read** (`mcp:read` and `MCP_ENABLED=1`): `search_notes`, `get_note`, `list_labels`, `list_reminders`, `list_tasks`.
-- **Write** (`mcp:write` and `MCP_WRITE_ENABLED=1`): `create_note`, `update_note`, `append_to_note`, `add_checklist_items`, `check_checklist_item`, `set_due_date`, `set_reminder`, `set_labels`. A text rewrite from `update_note` keeps the previous text in version history. `set_due_date` can also make an item repeat, and `check_checklist_item` on a repeating item moves it to its next date (returned as `next_due`) rather than finishing it. `set_reminder` reads a time without an offset in its `time_zone` argument, or else in the time zone of your most recent reminder set from a device, or else the server's.
+- **Read** (`mcp:read` and `MCP_ENABLED=1`): `search_notes`, `get_note`, `read_notes`, `list_labels`, `list_reminders`, `list_tasks`. `search_notes` pages through every match (`offset`, `next_offset`, `complete`) and shows where each note matched; `read_notes` reads up to 25 notes in full in one call.
+- **Write** (`mcp:write` and `MCP_WRITE_ENABLED=1`): `create_note`, `update_note`, `append_to_note`, `add_checklist_items`, `check_checklist_item`, `set_due_date`, `set_reminder`, `set_labels`. A text rewrite from `update_note` keeps the previous text in version history. `update_note` can make a note Read Only (`read_only: true`) but not turn it off, and a Read Only note's title, text and items can't be changed through MCP; ticking items still works. `set_due_date` can also make an item repeat, and `check_checklist_item` on a repeating item moves it to its next date (returned as `next_due`) rather than finishing it. `set_reminder` reads a time without an offset in its `time_zone` argument, or else in the time zone of your most recent reminder set from a device, or else the server's.
 - **Destructive** (`mcp:destroy`, `MCP_DESTROY_ENABLED=1`, and `confirm: true` on every call): `move_to_trash`. Trashed notes can still be restored for 30 days.
 
 A tool from a tier that isn't enabled, or that the token's scopes don't cover, doesn't appear in `tools/list`.
@@ -36,7 +36,8 @@ API tokens need an account to belong to, so they're available on a server with u
 
 1. Open **Settings, API Tokens**.
 2. Create a token, name it (for example "claude-desktop"), and tick the scopes: `mcp:read`, plus `mcp:write` and `mcp:destroy` if you want those tiers.
-3. Copy the token (it starts with `note_pat_`). It's shown once.
+3. Pick when it expires, choose Create, and confirm with your password (and two-step code, when that's on). From 1.2.0; see [API tokens](../auth/sessions.md#api-tokens).
+4. Copy the token (it starts with `note_pat_`). It's shown once.
 
 The token acts as the account that created it and sees only that account's notes, plus notes shared with it.
 
@@ -59,7 +60,7 @@ Restart Claude Desktop and ask "What's on my groceries list?" or "Add batteries 
 
 ## Security model
 
-- **Off by default**, and each tier has its own env flag and token scope.
+- **Off by default**, and each tier has its own env var and token scope.
 - **Same rules as the app.** View-only shared notes can't be changed, and only a note's owner can set its reminder or trash it.
 - **Rate limited per token** (`API_RATE_LIMIT_PER_MIN`, 60 by default). Over the limit returns `429`.
 - **Origin check.** Server-to-server clients send no `Origin` header and pass. A browser-based MCP client must be listed in `ALLOWED_ORIGINS`.
@@ -82,9 +83,9 @@ Restart Claude Desktop and ask "What's on my groceries list?" or "Add batteries 
 
 **403 on the endpoint.** The token has none of the `mcp:*` scopes.
 
-**A write tool is missing from the list.** Both the server flag and the token scope are needed for its tier.
+**A write tool is missing from the list.** Both the server's env var and the token scope are needed for its tier.
 
-**Settings, API Tokens isn't there.** It only appears for an admin on a server with user accounts.
+**Settings, API Tokens isn't there.** It only appears on a server with user accounts. Only an admin can give a token the MCP scopes.
 
 ## Related
 

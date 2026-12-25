@@ -39,11 +39,11 @@ The full URL grammar is on the [Apprise wiki](https://github.com/caronc/apprise/
 
 The stored setting keys are `notifPushService=apprise`, `appriseUrl`, and `appriseTag`. Values live per user in `user_settings` and never leave the server after storage; the browser sends `{ title, message, priority }` to `POST /api/notify` and the server posts the outbound call.
 
-**4. Test.** Hit the "Send test" button next to the dropdown. A `Test notification, push service connected` message should land on every configured Apprise target within a second.
+**4. Test.** Hit the "Send test" button next to the dropdown. A `Test notification, push service connected` message should arrive on every configured Apprise target within a second.
 
 ## Priority mapping
 
-TraceApps sends a numeric priority (1 to 8). Apprise doesn't have a native priority field, so the server maps priority `>= 7` to Apprise `type: warning` and everything else to `type: info`. Individual notification services then map `warning` to whatever they support (Discord embed colour, Pushover priority, etc).
+TraceApps sends a numeric priority (1 to 8). Apprise doesn't have a native priority field, so the server maps priority `>= 7` to Apprise `type: warning` and everything else to `type: info`. Individual notification services then map `warning` to whatever they support (Discord embed color, Pushover priority, etc).
 
 ## Related
 

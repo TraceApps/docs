@@ -21,7 +21,7 @@ Any variable in the tables below can also be provided via Docker secrets by suff
 |---|---|---|---|---|---|
 | `PORT` | `3003` (CT), `3002` (LT), `3001` (NT) | Container listen port, the same as each app's sample host port. Change if you remap. | Y | Y | Y |
 | `BASE_URL` | (empty) | Subpath mount, e.g. `/cooktrace`. Must start with `/`, no trailing slash. Emitted to the browser as `window.__<APP>_CONFIG__.basePath`. | Y | Y | Y |
-| `PUBLIC_URL` | (empty) | NutriTrace 1.4.0 and LiftTrace 1.4.0 and later (and NoteTrace 1.1.0, see its [env vars](../notetrace/env-vars.md)): the full address people open the app at, subpath included (e.g. `https://nutrition.example.com`). Links in emails (password reset, invites, sharing; in LiftTrace also coaching and the weekly summary) use it. Unset, they use an address an admin has opened the app at. CookTrace reads it only for the links in its weekly summary email. See [Links in emails](../integrations/smtp.md#links-in-emails). | Y | Y | Y |
+| `PUBLIC_URL` | (empty) | NutriTrace 1.4.0 and LiftTrace 1.4.0 and later (and NoteTrace 1.1.0, see its [env vars](../notetrace/env-vars.md); CookTrace from its next release): the full address people open the app at, subpath included (e.g. `https://nutrition.example.com`). Links in emails (password reset, invites, sharing; in LiftTrace also coaching and the weekly summary) use it. Unset, they use an address an admin has opened the app at. CookTrace also uses it for its weekly summary email; before its next release, that's the only place it reads it. From NoteTrace 1.2.0 and the other apps' next releases, the server answers cross-origin requests (CORS) only from the Android app and from this address, compared exactly, and also takes it as the app's own address when it refuses changes sent from other sites' pages: set it when your reverse proxy passes neither the public `Host` nor `X-Forwarded-Host` (see [If changes are refused](../getting-started/reverse-proxy.md#cross-site-refused)). See [Links in emails](../integrations/smtp.md#links-in-emails). | Y | Y | Y |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info`, `debug`. | Y | Y | Y |
 | `NODE_ENV` | (empty) | Set to `production` in real deployments. Refuses to boot without `JWT_SECRET`. | Y | Y | Y |
 
@@ -38,9 +38,13 @@ Any variable in the tables below can also be provided via Docker secrets by suff
 | Variable | Default | Purpose | CT | LT | NT |
 |---|---|---|---|---|---|
 | `JWT_SECRET` | insecure dev fallback | Signs the auth cookie and Bearer tokens. Required when `NODE_ENV=production`. Long random string; never share across apps. | Y | Y | Y |
-| `TOKEN_ENC_KEY` | HKDF-derived from `JWT_SECRET` | AES-GCM key at rest for OIDC client secrets and (NT) wearable OAuth tokens. Set explicitly if you plan to rotate `JWT_SECRET`. | Y | Y | Y |
-| `RECOVERY_TOKEN` | unset | Enables `POST /api/auth/recover` from the login page. Passphrase compare is constant-time. Without this the endpoint is disabled. | Y | Y | Y |
+| `TOKEN_ENC_KEY` | HKDF-derived from `JWT_SECRET` | AES-GCM key at rest for OIDC client secrets, webhook secrets, (NT) wearable OAuth tokens and the tokens, keys and passwords people save in their settings ([Secrets saved in Settings](secrets.md#secrets-saved-in-settings)). Set explicitly if you plan to rotate `JWT_SECRET`. | Y | Y | Y |
+| `RECOVERY_TOKEN` | unset | Enables `POST /api/auth/recover` from the login page. Passphrase compare is constant-time. Without this the endpoint is disabled. From NoteTrace 1.2.0 and the other apps' next releases, Locked Out? can also reset [two-step sign-in](../auth/two-step.md#locked-out) for one account with it, when it's 16 characters or more. | Y | Y | Y |
+| `TWO_STEP_KEY` | generated `two-step.key` next to the database | Key that encrypts [two-step sign-in](../auth/two-step.md) secrets, separate from `JWT_SECRET`. Leave unset unless you keep secrets outside the data folder. From NoteTrace 1.2.0 and the other apps' next releases. | Y | Y | Y |
+| `OIDC_APP_LINK_TOKEN` | on | `off` refuses single sign-on from Android builds that take their session in the deep link (from before the one-time code); see [The Android app's sign-in](../auth/oidc.md#android). From NoteTrace 1.2.0 and the other apps' next releases. | Y | Y | Y |
 | `INSECURE_COOKIES` | `0` | Set `1` to send the sign-in cookie over plain HTTP too. The cookie is HTTPS-only by default, so at a plain `http://` address other than `localhost` (a LAN IP, an Unraid WebUI link) the browser drops it and signing in loops back to the sign-in page. NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later say so on the sign-in and setup screens; CookTrace from its next release. Use `1` only on a trusted LAN, and leave it `0` behind HTTPS. The Android app signs in with a token and isn't affected. See [Plain-HTTP LAN](../getting-started/lan-http.md). | Y | Y | Y |
+| `FRAME_ANCESTORS` | (unset) | Addresses allowed to show the app inside a frame, such as a dashboard that embeds it (`https://home.example.com`; several separated by spaces or commas; `https://*.example.com` for a whole domain). Origins only: a path is ignored. Unset, only the app itself may frame it, so no other site can frame it to trick a click (from NoteTrace 1.2.0 and the other apps' next releases). If you show an app inside Homarr, Organizr or Home Assistant, it shows blank after that update until you set this. A proxy that already sets its own `frame-ancestors` for the dashboard needs this too. |
+| `TZ` | `UTC` | The server's own time zone, such as `America/New_York`. Set it in the container's environment (compose `environment:`) and restart; setting it inside a running container doesn't reach the app, and the image needs no `tzdata`. It names backups and runs a backup schedule that has no time zone of its own, including one set by `BACKUP_TIME`. |
 | `MAX_SESSION_HOURS` | `8760` (1 year) | Cap on JWT and cookie lifetime. Per-user overrides may be lower. | Y | Y | Y |
 
 ## SMTP
@@ -82,12 +86,13 @@ The shorthand `OIDC_*` variables alias `OIDC_PROVIDER_1_*`. For multi-provider s
 | `OIDC_SCOPE` | `openid profile email` | Space-separated scopes. | Y | Y | Y |
 | `OIDC_REDIRECT_URIS` | unset | Comma-separated callback URLs: `https://<host>/api/auth/oidc/callback/<provider-id>` (the ID is in the startup log, usually `1`). The Android app uses the same one. See [The callback URL](../auth/oidc.md#the-callback-url). | Y | Y | Y |
 | `OIDC_TOKEN_AUTH_METHOD` | `client_secret_post` | Also `client_secret_basic` or `none`. | Y | Y | Y |
+| `OIDC_ID_TOKEN_SIGNED_RESPONSE_ALG` | RS256 if offered | Algorithm the IdP signs ID tokens with (`ES256`, `EdDSA`, ...). Unset: RS256 when the IdP offers it, otherwise the first one it lists. See [Signing algorithm](../auth/oidc.md#signing-algorithm). | Y | Y | Y |
 | `OIDC_ADMIN_GROUP_CLAIM` | unset | Claim name that lists groups, e.g. `groups`. | Y | Y | Y |
 | `OIDC_ADMIN_GROUP_VALUE` | unset | Members of this group become admins at each sign-in; everyone else becomes a regular user. | Y | Y | Y |
 | `OIDC_AUTO_LINK` | `1` | Link SSO identity to an existing account with the same verified email. | Y | Y | Y |
 | `OIDC_AUTO_REGISTER` | `0` | Create a new account on first SSO sign-in. | Y | Y | Y |
 | `OIDC_IS_ACTIVE` | `1` | Set `0` to disable the provider without removing the config. | Y | Y | Y |
-| `OIDC_ENABLE_EMAIL_PASSWORD_LOGIN` | unset | Set `0` for SSO-only mode (password login disabled server-wide); locks the admin toggle while set. CookTrace applies it only when a provider is also defined through env vars; NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later apply it either way. | Y | Y | Y |
+| `OIDC_ENABLE_EMAIL_PASSWORD_LOGIN` | unset | Set `0` for SSO-only mode (password login disabled server-wide); locks the admin toggle while set. NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later apply it either way, and CookTrace from its next release; earlier versions only when a provider is also defined through env vars. | Y | Y | Y |
 
 ## Backup
 
@@ -106,7 +111,7 @@ The shorthand `OIDC_*` variables alias `OIDC_PROVIDER_1_*`. For multi-provider s
 | `HTTPS_PROXY` | unset | Forward proxy for outbound HTTPS requests. Typically the same value as `HTTP_PROXY`. Lowercase `https_proxy` also accepted. |  Y  |  Y  |  Y  |
 | `NO_PROXY` | unset | Comma-separated list of hosts / domain suffixes / IPs that bypass the proxy. Example: `localhost,127.0.0.1,.internal,off-mirror.local`. Lowercase `no_proxy` also accepted. |  Y  |  Y  |  Y  |
 
-Setting any of the three at container start installs an undici `EnvHttpProxyAgent` as the global fetch dispatcher and monkey-patches `globalThis.fetch` to route through it, so every outbound request from the server obeys the proxy without per-call-site changes. When none are set, fetch behaves as before with no dep cost. Startup logs one line confirming which of the three are active.
+Setting any of the three at container start installs an undici `EnvHttpProxyAgent` as the global fetch dispatcher, so every outbound request from the server obeys the proxy without per-call-site changes. With none set, requests go straight out. Either way the server fetches with the undici package rather than the copy built into Node. Startup logs one line confirming which of the three are active.
 
 ### Value format
 
@@ -119,7 +124,7 @@ HTTP_PROXY=http://username:password@proxy.host:3128
 HTTPS_PROXY=http://username:password@proxy.host:3128
 ```
 
-URL-encode any `@`, `:`, `/`, or other reserved characters in the password (`p@ss` becomes `p%40ss`). Credentials in env vars land in container logs on some orchestrators; a proxy that accepts IP-allowlisting on the internal network avoids storing them.
+URL-encode any `@`, `:`, `/`, or other reserved characters in the password (`p@ss` becomes `p%40ss`). Credentials in env vars end up in container logs on some orchestrators; a proxy that accepts IP-allowlisting on the internal network avoids storing them.
 
 CT-specific note: the Enhanced URL Import mode spawns a Python `recipe-scrapers` subprocess for site-specific extractors. The subprocess inherits env vars, so the proxy settings are visible to it, but whether outbound calls from Python honor them depends on which HTTP client `recipe-scrapers` uses internally.
 

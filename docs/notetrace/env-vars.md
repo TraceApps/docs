@@ -1,6 +1,6 @@
 # Env vars (NoteTrace-specific)
 
-NoteTrace reads the same shared variables as the other Trace apps (`PORT`, `BASE_URL`, `JWT_SECRET`, `DB_PATH`, `UPLOADS_PATH`, `SMTP_*`, `OIDC_*`, `AI_*`, `INSECURE_COOKIES`, `LOG_LEVEL`, `RECOVERY_TOKEN`, `TOKEN_ENC_KEY`, `<NAME>_FILE` secrets, and the rest). Those live on the shared [environment reference](../self-hosting/env-vars.md). This page lists the values that are specific to NoteTrace or worth calling out for it.
+NoteTrace reads the same shared variables as the other Trace apps (`PORT`, `BASE_URL`, `JWT_SECRET`, `DB_PATH`, `UPLOADS_PATH`, `SMTP_*`, `OIDC_*`, `AI_*`, `INSECURE_COOKIES`, `FRAME_ANCESTORS`, `TZ`, `LOG_LEVEL`, `RECOVERY_TOKEN`, `TWO_STEP_KEY` (from 1.2.0), `TOKEN_ENC_KEY`, `<NAME>_FILE` secrets, and the rest). Those live on the shared [environment reference](../self-hosting/env-vars.md). This page lists the values that are specific to NoteTrace or worth calling out for it.
 
 ## Container
 
@@ -11,7 +11,7 @@ NoteTrace reads the same shared variables as the other Trace apps (`PORT`, `BASE
 | `UPLOADS_PATH` | `/data/uploads` | Uploaded images, voice notes, files, and server-side backups. Mount `/data/uploads` as a volume. |
 | `UPLOAD_MAX_MB` | `100` | The largest single upload (an image, a recording, or a file on a note), in MB. A bigger file is refused with a message saying so. Raise your reverse proxy's body limit to match (Nginx `client_max_body_size`). |
 | `BASE_URL` | (empty) | Subpath mount, for example `/notetrace`. |
-| `PUBLIC_URL` | (empty) | The full address people open the app at, subpath included (e.g. `https://notes.example.com`). Links in emails (password reset, invites, sharing) use it. Unset, they use an address an admin has opened the app at. |
+| `PUBLIC_URL` | (empty) | The full address people open the app at, subpath included (e.g. `https://notes.example.com`). Links in emails (password reset, invites, sharing) use it. Unset, they use an address an admin has opened the app at. From 1.2.0, it's also taken as the app's own address when it refuses changes sent from other sites' pages: set it when your reverse proxy passes neither the public `Host` nor `X-Forwarded-Host` (see [If changes are refused](../getting-started/reverse-proxy.md#cross-site-refused)). |
 | `UPDATE_CHECK` | (unset) | `off` (or `0`, `false`, `no`) stops the server asking GitHub about new releases for good, whatever **Settings, Updates** says, and locks that setting. Unset, the setting decides. |
 
 ## Integrations
@@ -46,6 +46,16 @@ The Docker image includes a small audio-only ffmpeg, used to convert voice recor
 | `BACKUP_SCHEDULE` | (unset) | `off`, `daily`, `weekly`, or `monthly`. Locks the Settings field when set. |
 | `BACKUP_TIME` | (unset) | Auto-backup time (`HH:MM`, container time zone). Locks the Settings field. |
 | `BACKUP_RETENTION` | (unset) | How many auto-backups to keep. |
+
+## Defaults for everyone
+
+From 1.2.0. What anyone who hasn't chosen their own starts with; each one set is locked in Settings > Users > [Defaults for Everyone](settings.md#defaults-for-everyone). Without them, each device's region decides. Values match without regard to case. An unknown value is ignored, with a warning in the log.
+
+| Env var | Values |
+| --- | --- |
+| `DEFAULT_LANGUAGE` | `en` |
+| `DEFAULT_DATE_FORMAT` | `ISO` \| `US` \| `EU` \| `natural` |
+| `DEFAULT_TIME_FORMAT` | `12h` \| `24h` |
 
 ## Path convenience (Docker Compose only)
 

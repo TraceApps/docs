@@ -34,13 +34,13 @@ This is the same reason the "reveal password" eye icon disappears once a passwor
 
 The Send Test button opens a small dialog that asks where to send the test. It defaults to your account's own email address, but you can type anything.
 
-The test is a real, branded HTML email (same wrapper as the password reset and invite templates), not a bare SMTP handshake. If it lands in the recipient's inbox, the whole delivery pipeline works, styling included. If you get a green banner but no email, check the recipient's spam folder before assuming SMTP is broken.
+The test is a real, branded HTML email (same wrapper as the password reset and invite templates), not a bare SMTP handshake. If it arrives in the recipient's inbox, the whole delivery pipeline works, styling included. If you get a green banner but no email, check the recipient's spam folder before assuming SMTP is broken.
 
 The dialog runs against the currently-typed form values, not the last-saved ones. So you can try `smtp.example.com` and hit Test without saving; if it fails, the save is safe to skip.
 
 ## Env-lock
 
-Set any of `SMTP_HOST / SMTP_PORT / SMTP_SECURE / SMTP_USER / SMTP_PASS / SMTP_FROM` in the environment (or via `*_FILE` Docker secrets), and the Settings form freezes with a lock banner. All fields become read-only until the env vars are removed and the server is restarted.
+Set `SMTP_HOST` in the environment (or via `SMTP_HOST_FILE`), along with whichever of `SMTP_PORT / SMTP_SECURE / SMTP_USER / SMTP_PASS / SMTP_FROM` you need, and the Settings form freezes with a lock banner. All fields become read-only until `SMTP_HOST` is removed and the server is restarted; the values it used stay in the form to edit. The other variables without `SMTP_HOST` don't lock the form, and an empty variable never replaces a saved value. Before NoteTrace 1.2.0 and the other apps' next releases, NutriTrace, CookTrace and NoteTrace locked on any of the variables and stayed locked after they were removed ([nutritrace#324](https://github.com/TraceApps/nutritrace/pull/324)).
 
 ```env
 SMTP_HOST=smtp.fastmail.com
@@ -68,8 +68,8 @@ Env vars take priority over anything already in `app_config`, and the seed runs 
 
 Password reset, invite and sharing emails link back to the app.
 
-- **NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later**: the address comes from `PUBLIC_URL` when it's set, and otherwise from an address an admin has opened the app at, never from the request that asked for the email (anyone can fake that one to point a reset link at their own site). Set `PUBLIC_URL` to the full address people use, for example `https://nutrition.example.com`, or `https://example.com/nutritrace` behind a subpath. Until it's set or an admin has opened the app once, password reset and sharing emails aren't sent; the server log says why. LiftTrace uses the same address in its invite, coaching and weekly summary emails.
-- **CookTrace** builds the link from the address the request came in on (`X-Forwarded-Host` behind a reverse proxy, otherwise `Host`), so make sure your proxy passes the public host name. It also reads `PUBLIC_URL` for the links in its weekly summary email. LiftTrace before 1.4.0 built its links the same way, without `PUBLIC_URL`.
+- **NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later, and CookTrace from its next release**: the address comes from `PUBLIC_URL` when it's set, and otherwise from an address an admin has opened the app at, never from the request that asked for the email (anyone can fake that one to point a reset link at their own site). Set `PUBLIC_URL` to the full address people use, for example `https://nutrition.example.com`, or `https://example.com/nutritrace` behind a subpath. Until it's set or an admin has opened the app once, password reset and sharing emails aren't sent; the server log says why. LiftTrace uses the same address in its invite, coaching and weekly summary emails, and CookTrace in its invite, recipe sharing and weekly summary emails. Links keep a `BASE_URL` subpath.
+- **CookTrace before its next release** builds the link from the address the request came in on (`X-Forwarded-Host` behind a reverse proxy, otherwise `Host`), so make sure your proxy passes the public host name. It also reads `PUBLIC_URL` for the links in its weekly summary email. LiftTrace before 1.4.0 built its links the same way, without `PUBLIC_URL`.
 
 ## Troubleshooting
 

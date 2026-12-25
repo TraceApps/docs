@@ -160,18 +160,46 @@ Your password is accepted, then you're back on the sign-in page. NutriTrace 1.4.
 
 To see where it goes wrong, sign in with the browser's developer tools open on the Network tab. The sign-in response should set the cookie named above, with `HttpOnly`, `Secure` and `SameSite=Lax`, and the next request should send it back. Firefox's console names a cookie it rejected.
 
+## If changes are refused (403, `cross_site`) { #cross-site-refused }
+
+From NoteTrace 1.2.0 and the other apps' next releases, the server refuses any change (a save, a delete, an upload) that the browser says came from a page on another address, so a page you open elsewhere can't make your browser change things on your server. Browsers say where a request came from; the server compares that with the address the request came in on, which it reads from `X-Forwarded-Host` and `X-Forwarded-Proto`, or from `Host`.
+
+So the proxy has to pass the public address on: the `Host` the browser sent (nginx `proxy_set_header Host $host;`, as in the examples above; Caddy and Traefik do it on their own), or `X-Forwarded-Host` (and over https, `X-Forwarded-Proto`). A proxy that passes neither, sending the upstream's name (such as `lifttrace:3002`) as `Host`, makes the app's own pages look like another site. That shows up over plain http, where browsers don't say whether a request is same-origin, and over https in older browsers that don't either (such as Safari before 16.4). Current browsers over https are let through either way.
+
+**How to recognize it:** pages load, but saving anything fails with **This change came from a page on another address, so it was refused. If this is the app's own address, set PUBLIC_URL to it on the server.** The response is a 403 with `"code": "cross_site"`, and the server log has one line per address, such as `[cross-site] refused POST /api/... from http://notes.lan (Sec-Fetch-Site: not sent). Logged once per address. If this is the app's own address, set PUBLIC_URL to it.`
+
+**Fix:** pass the public `Host` (or `X-Forwarded-Host`) through the proxy, or set `PUBLIC_URL` to the address you open the app at (scheme, host and port as the address bar shows them), then restart the container. The Android and watch apps, MCP, the API and scripts aren't affected.
+
+## When the server can't be reached { #server-unreachable }
+
+From NoteTrace 1.2.0 and the other apps' next releases, a signed-out browser or phone that can't read the server's sign-in state opens the sign-in page with a notice and **Retry**, instead of the app with nobody signed in:
+
+- **Can't reach your server right now. Check that it's running, then Retry.** The server, or the proxy in front of it, didn't answer, or answered with its own error page (a 502 while the container restarts). The page also retries when the browser comes back online.
+- **Your server answered with an error. Try again in a moment.** The app answered, but with an error.
+- **Your server answered, but the app can't read its answers: usually a reverse proxy in front of it removed the headers the app needs (CORS).** (in the Android app) See [The Android app and CORS](#android-cors).
+- **Something in front of your server is asking you to sign in. Sign in there, then reload this page.** (in a browser) A sign-in proxy's own session ended. In the Android app this reads **Something other than NoteTrace answered with a web page** (or CookTrace, LiftTrace, NutriTrace): see [The Android app behind a sign-in proxy](#android-behind-a-login).
+
+A server that takes the connection but never answers (a hotel or airport Wi-Fi sign-in page, a weak signal, a host gone quiet behind a VPN) counts as no connection after a few seconds, from NoteTrace 1.2.0 and the other apps' next releases. A browser with your account kept opens it after about 3 seconds, reads show what the app has kept after 4 (whole lists and stats after 10, for a small server with a big account; 1.5 once the server has gone quiet), and once the server has gone quiet, changes wait to be sent as they do offline. A change that is sent waits for the server as before. The quiet spell lasts 20 seconds at most and ends as soon as anything comes back from the server. Anything the server answers by asking another service or that carries a whole account (Trace, a link's preview, food databases, wellness providers, update checks, imports, exports, backups, uploads) waits as long as it takes, as before.
+
+A browser already signed in keeps opening its account offline, and a server without accounts (single-user) opens the app as before.
+
+Each app, from its next release, loads its page from the server whenever the server answers. A reload after an update brings the new version, and when the proxy's own session has ended, the installed app opens the proxy's sign-in page instead of the copy saved in the browser. That copy opens offline, when the server takes more than 3 seconds, or when the proxy answers with an error such as a 502. Each app also sends the proxy's cookie with its web app manifest, so it can be installed behind a sign-in proxy.
+
 ## Public links behind a login { #public-links-behind-a-login }
 
-If your proxy asks for its own login in front of the app (basic auth, Authelia, an Authentik proxy outpost, Cloudflare Access), it stops everyone who opens a NoteTrace public link too. To let people without that login open them, leave these paths open and keep everything else behind the login:
+If your proxy asks for its own login in front of the app (basic auth, Authelia, an Authentik proxy outpost, Cloudflare Access), it stops everyone who opens a public link too: a NoteTrace note link or a CookTrace recipe link. To let people without that login open them, leave these paths open and keep everything else behind the login:
 
-| Leave open | What it is |
+| App | Leave open |
 |---|---|
-| `/n/`, `/api/n/` | The link page and the note it shows (NoteTrace 1.1.0 and later) |
-| `/assets/`, `/fonts/`, `/icons/`, `/uploads/` | The page's own scripts, fonts and icons, and the pictures on the note |
+| NoteTrace (1.1.0 and later) | `/n/`, `/api/n/` |
+| CookTrace (from its next release) | `/r/`, `/api/r/` |
+| Both | `/assets/`, `/fonts/`, `/icons/`, `/uploads/` |
 
-These paths only read. Leaving `/uploads/` open makes every uploaded file reachable by its address, not only the pictures on shared notes: the app names them so they can't be guessed, but anyone who has an address can open it without the proxy's login. `/manifest.webmanifest` may be left open too; without it a stranger's browser only logs an error.
+The first two rows are the link page and the note or recipe it shows. The last row is the page's own scripts, fonts and icons, and the pictures on the note or recipe. These paths only read. Leaving `/uploads/` open makes every uploaded file reachable by its address, not only the pictures on shared notes: the app names them so they can't be guessed, but anyone who has an address can open it without the proxy's login. `/manifest.webmanifest` may be left open too; without it a stranger's browser only logs an error. Earlier CookTrace links look like `/#/r/...`, which a proxy can't tell apart from the rest of the app, so they need the app's page open as well.
 
-You open your own links with the proxy's login as usual (NoteTrace 1.1.2 and later; before that, its page says **Couldn't Load the Note** behind such a proxy).
+You open your own links with the proxy's login as usual (NoteTrace 1.1.2 and later, CookTrace from its next release; before 1.1.2, NoteTrace's page says **Couldn't Load the Note** behind such a proxy).
+
+If you use the Android or Wear OS app, leave all of `/api/` open, not only `/api/n/` or `/api/r/`: see [The Android app behind a sign-in proxy](#android-behind-a-login).
 
 === "nginx"
 
@@ -211,6 +239,72 @@ You open your own links with the proxy's login as usual (NoteTrace 1.1.2 and lat
           resources:
             - '^/(n|api/n|assets|fonts|icons|uploads)/.*$'
     ```
+
+For CookTrace, use `r|api/r` in place of `n|api/n`.
+
+## Showing an app inside a dashboard { #frame-ancestors }
+
+From NoteTrace 1.2.0 and the other apps' next releases, an app refuses to be shown inside a frame by another site, so no page can frame it to trick a click. If you show it inside a dashboard (Homarr, Organizr, Home Assistant), it shows blank after that update until you set `FRAME_ANCESTORS` to the dashboard's address, for example `FRAME_ANCESTORS=https://home.example.com`. Origins only; a path is ignored. If your proxy already sets its own `frame-ancestors` for the dashboard, the app needs `FRAME_ANCESTORS` too, since the browser follows both. See [Environment reference](../self-hosting/env-vars.md).
+
+## The Android app behind a sign-in proxy { #android-behind-a-login }
+
+A proxy that asks for its own login in front of the app (Authelia, an Authentik proxy outpost, VoidAuth, Cloudflare Access) stops the Android and Wear OS apps too: they can't sign in to the proxy, only to the app. Let `/api/` through to the app without the proxy's login and keep the rest behind it if you like. The app's own sign-in still protects everything under `/api/`, and SSO keeps working, since its callback (`/api/auth/oidc/`) is under `/api/` too.
+
+When the proxy answers instead of the app, the app says so (from NoteTrace 1.2.0 and the other apps' next releases): **Something other than NoteTrace answered with a web page** (or CookTrace, LiftTrace, NutriTrace), often a sign-in proxy, or an address that isn't your server's. Earlier versions showed only the username and password, with no SSO button, and signing in failed with `Unexpected token '<'`.
+
+=== "nginx"
+
+    With forward auth (`auth_request`, as Authelia, Authentik and VoidAuth use with nginx), add a location for the API that turns it off. `^~` makes it win over the other locations, the public-link one above included, since `/api/n/` is inside it.
+
+    ```nginx
+    # The app's API: no proxy login. NoteTrace's own sign-in protects it.
+    location ^~ /api/ {
+        auth_request off;
+        proxy_pass http://notetrace:3004;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    ```
+
+    With `auth_basic` in place of forward auth, use `auth_basic off;` instead. For the other apps, point `proxy_pass` at that app.
+
+=== "Authelia"
+
+    Put the rule above every other rule that matches the host:
+
+    ```yaml
+    access_control:
+      rules:
+        - domain: 'notes.example.com'
+          policy: 'bypass'
+          resources:
+            - '^/api/.*$'
+    ```
+
+## The Android app and CORS { #android-cors }
+
+The Android app's screens run in a WebView at an address of their own, so every request they send to your server is cross-origin, and the server answers with the CORS headers that allow it:
+
+| App | The Android app's address |
+|---|---|
+| NoteTrace | `https://app.notetrace.local` |
+| NutriTrace | `https://app.nutritrace.local` |
+| LiftTrace | `https://app.lifttrace.local` |
+| CookTrace | `https://app.cooktrace.local` |
+
+A proxy that removes `Access-Control-Allow-Origin` and `Access-Control-Allow-Credentials` from the server's answers, or answers the browser's `OPTIONS` preflight itself without them, breaks the app after sign-in: the first sign-in goes through Android's own HTTP, where CORS doesn't apply, and everything after it is refused. The web app talks to its own address and isn't affected, so it works in a browser on the same phone. The Wear OS app isn't affected either.
+
+From NoteTrace 1.2.0 and the other apps' next releases, the app checks this when you enter the server's address, in first-run setup and in Settings > Server Connection, and says **Your server answered, but the app can't read its answers: usually a reverse proxy in front of it removed the headers the app needs (CORS)** instead of going on. The sign-in page says it too, and an app already signed in says it once instead of looking offline. Earlier versions went back to the sign-in page after every sign-in (LiftTrace looked offline instead). The sign-in page also has **Use a different server**, which does what Disconnect in Settings > Server Connection does, so you can enter another address without clearing the app's data.
+
+A proxy passes the server's headers through unless it's set to change them. One that changes them by default:
+
+=== "Cosmos Cloud"
+
+    Cosmos's header hardening, on by default, removes the app's CORS headers and allows only the route's own hostname. Open the app's route (URLs > the route > Security) and set **Custom CORS Origin** to the Android app's address from the table, for example `https://app.notetrace.local`. That keeps the rest of the hardening. Turning on **Disable Header Hardening** also works.
 
 ## Deeper recipes
 

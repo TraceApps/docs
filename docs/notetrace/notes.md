@@ -4,7 +4,7 @@ How notes are stored and behave, for when the [feature tour](features.md) isn't 
 
 ## Text notes
 
-The body is stored as Markdown in `notes.body_md`. The editor is [TipTap](https://tiptap.dev/) with its Markdown extension, so what you see as bold, lists, headings, quotes, and code is saved as `**bold**`, `- item`, `# Heading`, `> quote`, and backticks. A single line break inside a paragraph is saved as a Markdown hard break (two trailing spaces), so notes pasted from plain text keep their lines.
+The body is stored as Markdown in `notes.body_md`. The editor is [TipTap](https://tiptap.dev/) with its Markdown extension, so what you see as bold, lists, headings, quotes, and code is saved as `**bold**`, `- item`, `# Heading`, `> quote`, and backticks. A single line break inside a paragraph is saved as a Markdown hard break (two trailing spaces), so notes pasted from plain text keep their lines. Tables are saved as Markdown tables (GitHub's `| a | b |` form), a `|` in a cell as `\|` and a line break in a cell as `<br>`; the editor keeps each cell to one paragraph and the first row as the header, because that's all a Markdown table can hold.
 
 Titles are separate from the body and optional. An untitled note shows its first lines on the card.
 
@@ -38,7 +38,7 @@ Images are stored per note in `note_attachments`, each with a stable id, like ch
 
 Voice notes are audio attachments in the same table, with their length (`duration_ms`), a waveform of 64 bar heights (`waveform`), and, once transcribed, the transcript's timestamped lines (`segments`, seconds from the start). A transcript of a voice note, or the text [Trace read from an image](trace.md#image-text), is saved on that attachment as `extracted_text` and included in search. All of it syncs with the attachment. Audio a browser can't play (Google Keep's 3GP and AMR) is converted to M4A by the server's built-in ffmpeg on upload. Uploads are stored under a file extension the server picks from the file's type, and served with headers that stop a browser treating one as a page. See [Voice notes](voice-notes.md).
 
-A drawing is an image attachment whose `drawing` column keeps its strokes as JSON: the sheet (`paper` or `dark`, and a grid), and each stroke's tool, colour, size, and points (with stylus pressure). The PNG in `url` is what every screen, export, and search sees; the strokes are only sent when the drawing is opened for editing (`GET /api/notes/:id/attachments/:uuid/drawing`), so a note list stays light, and they sync with the attachment. The server checks a drawing's shape before storing it and caps it at 5,000 strokes and 4 MB. Editing replaces the picture and the strokes together.
+A drawing is an image attachment whose `drawing` column keeps its strokes as JSON: the sheet (`paper` or `dark`, and a grid), and each stroke's tool, color, size, and points (with stylus pressure). The PNG in `url` is what every screen, export, and search sees; the strokes are only sent when the drawing is opened for editing (`GET /api/notes/:id/attachments/:uuid/drawing`), so a note list stays light, and they sync with the attachment. The server checks a drawing's shape before storing it and caps it at 5,000 strokes and 4 MB. Editing replaces the picture and the strokes together.
 
 Any other file (a PDF, a document, an archive, a video) is an attachment in the same table too, with the name it was added under (`name`, folders stripped), its size (`size_bytes`), and, for a PDF, a picture of its first page (`preview_url`, a JPEG uploaded alongside it). A PDF's text and a text file's contents are read on the device when the file is added and saved as `extracted_text`, so search finds them. The server keeps a document's own extension when it's a known, harmless kind (`.pdf`, `.docx`, `.zip`, and so on) and stores anything else, including HTML and SVG, as `.bin`. Only pictures, audio, and video are served to display in place; every other file is served as a download (`Content-Disposition: attachment`), and NoteTrace shows PDFs and text itself, from the file's bytes, with PDF.js (scripting off). A file's picture that's still on an Android phone in local mode waits for the next upload pass, and the file itself syncs without it. See [Files](features.md#files).
 
@@ -92,7 +92,7 @@ Snapshots are stored on the server in `note_versions`:
 |---|---|
 | Edit | The first change after 10 minutes without a snapshot, so one editing session is one restore point |
 | Restore | Before restoring an older version, and before switching between text and checklist |
-| Conflict | When a device pushes an edit older than the server's copy; the older edit is saved here instead of being lost |
+| Conflict | When a device pushes an edit older than the server's copy; the older edit is saved here instead of being lost. From 1.2.0, only when the note's title or text was changed in both places: changes to different parts of a note are both kept (see [How sync works](../mobile/sync.md#two-edits-of-the-same-thing-the-newer-edit-of-each-field)) |
 
 The newest 50 snapshots per note are kept. Android local mode keeps its own history on the device.
 

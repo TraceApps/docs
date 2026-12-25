@@ -30,7 +30,7 @@ A new client is restricted to its **Allowed User Groups**, and starts with none,
 
 ### 4. Verified emails
 
-Pocket ID sends `email_verified` from each user's verified status, which is off unless the user verified their email or your instance has **Emails verified by default** turned on. The app only links an SSO sign-in to an existing account in the app when the email is verified. For people who already have an account, either verify their email in Pocket ID, or have them link Pocket ID from their profile (**Linked Accounts**) after signing in with their password. Without either, their first SSO sign-in is refused with a message telling them to link it from their profile (NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later). CookTrace refuses it too, or with `OIDC_AUTO_REGISTER=1` gives it a second, empty account.
+Pocket ID sends `email_verified` from each user's verified status, which is off unless the user verified their email or your instance has **Emails verified by default** turned on. The app only links an SSO sign-in to an existing account in the app when the email is verified. For people who already have an account, either verify their email in Pocket ID, or have them link Pocket ID from their profile (**Linked Accounts**) after signing in with their password. Without either, their first SSO sign-in is refused with a message telling them to link it from their profile (NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later, and CookTrace from its next release). Earlier versions refuse it too, or with `OIDC_AUTO_REGISTER=1` give it a second, empty account.
 
 ### 5. Make sure users can sign in to Pocket ID
 
@@ -80,7 +80,7 @@ The log should show `[oidc-env] Loaded 1 OIDC provider from environment (IDs: 1)
 
 1. Open the app in a private window. The login page shows a **Sign In with Pocket ID** button.
 2. Click it. Pocket ID asks you to sign in. Authenticate.
-3. You land back inside the app, signed in.
+3. You're back in the app, signed in.
 4. In **Settings → Authentication**, the Pocket ID row appears with an **env** padlock badge (defined through env vars, so it can be viewed but not edited there).
 
 ## Troubleshooting

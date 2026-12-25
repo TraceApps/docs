@@ -57,7 +57,7 @@ Save. Then **Groups, Create group**: `cooktrace-admins`. Add your admin user to 
 
 ### 5. Verified emails
 
-Keycloak sends `email_verified` from each user's **Email verified** setting. The app only links an SSO sign-in to an existing account in the app when that setting is on, so for people who already have an account, turn it on (**Users → &lt;user&gt; → Email verified**), or have them link Keycloak from their profile (**Linked Accounts**) after signing in with their password. Without either, their first SSO sign-in is refused with a message telling them to link it from their profile (NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later). CookTrace refuses it too, or with `OIDC_AUTO_REGISTER=1` gives it a second, empty account.
+Keycloak sends `email_verified` from each user's **Email verified** setting. The app only links an SSO sign-in to an existing account in the app when that setting is on, so for people who already have an account, turn it on (**Users → &lt;user&gt; → Email verified**), or have them link Keycloak from their profile (**Linked Accounts**) after signing in with their password. Without either, their first SSO sign-in is refused with a message telling them to link it from their profile (NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later, and CookTrace from its next release). Earlier versions refuse it too, or with `OIDC_AUTO_REGISTER=1` give it a second, empty account.
 
 ## TraceApps side
 
@@ -97,7 +97,7 @@ The log should show `[oidc-env] Loaded 1 OIDC provider from environment (IDs: 1)
 ## Verify
 
 1. Load the app in a private window. A **Sign In with Keycloak** button appears next to the local login form.
-2. Click. Keycloak redirects to its login page, you sign in, and you land back inside the app, signed in.
+2. Click. Keycloak redirects to its login page, you sign in, and you're back in the app, signed in.
 3. In **Settings → Authentication** the provider row is present with an **env** padlock badge.
 4. If you set up the group mapper, an account in `cooktrace-admins` shows as an admin in **Settings → Users** after its next SSO sign-in.
 

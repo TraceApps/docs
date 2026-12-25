@@ -6,18 +6,18 @@ The NoteTrace Android app is the same app as the web version, plus a few things 
 
 Share text, a link, photos, or any file from any Android app (a browser, a chat, the gallery, a file manager, your email) and pick **NoteTrace** in the share sheet. NoteTrace opens a new note with the shared content in it: text goes in the body, a shared page title becomes the note's title, photos are added as images, audio (a recording from a voice recorder app, say) becomes a [voice note](voice-notes.md), and anything else, like a PDF or a document, is attached as a [file](features.md#files). Up to 20 at a time. It saves on its own; close it or keep typing.
 
-The installed web app (PWA) accepts shared text, links, and files the same way on platforms that support the Web Share Target API, such as Chrome on Android.
+The installed web app (PWA) accepts shared text, links, and files on platforms that support the Web Share Target API, such as Chrome on Android. There, and for a link that opens NoteTrace with text already filled in, the note opens as a draft: it's saved, and its files uploaded, once you tap **Keep** or change it (from 1.2.0). A web page can't tell a real share apart from one another site sends, so nothing saves without you.
 
 ## Home screen shortcuts
 
-Long-press the NoteTrace icon for **Voice Note**, **New Note**, and **New List**. Each opens the app straight into a new note; Voice Note starts recording. The installed web app offers the same shortcuts on Android. For more ways in from the home screen, see [Widgets](#widgets) and the [Quick Settings tile](#tile).
+Long-press the NoteTrace icon for **Voice Note**, **New Note**, and **New List**. Each opens the app straight into a new note; Voice Note starts recording. The installed web app offers the same shortcuts on Android; there, and for a voice note opened from a link, Voice Note waits for you to tap **Record** (from 1.2.0). For more ways in from the home screen, see [Widgets](#widgets) and the [Quick Settings tile](#tile).
 
 ## Widgets {#widgets}
 
 Long-press an empty spot on your home screen, choose **Widgets**, and find NoteTrace. There are two:
 
 - **Quick Note** (4 by 1): a **Capture a thought** bar with buttons for a list, a voice note, and a drawing. Each opens the app straight into a new one, and the voice note starts recording.
-- **Notes** (3 by 3, resizable): your pinned notes, then the ones you edited last, up to 25. Each shows its title, a few lines of text or the open items of a list, and a dot in the note's colour. Tap one to open it, **+** for a new note, or the microphone for a voice note.
+- **Notes** (3 by 3, resizable): your pinned notes, then the ones you edited last, up to 25. Each shows its title, a few lines of text or the open items of a list, and a dot in the note's color. Tap one to open it, **+** for a new note, or the microphone for a voice note.
 
 The Notes widget updates whenever notes change in the app, after a sync, and when you leave the app. It's filled by the app, so a new widget says to open NoteTrace once. With **App Lock** on, it shows no notes at all, only a line saying App Lock is on. Signing out clears it.
 
@@ -70,6 +70,10 @@ App Lock is separate from **biometric sign-in** on your profile page, which only
 - **Long-press** a card to select it, then tap more cards to act on them together from the bar at the bottom. Keep holding and move your finger to drag the card to a new spot.
 - **Pull down** at the top of the list to sync (connected to a server) or refresh the list.
 - The bottom tab bar has Notes, Tasks, Reminders, Archive, Trash, and Settings. Search is the magnifier in the page header. On an unfolded foldable the tab bar gives way to a strip of icons beside the page.
+
+## Back {#back}
+
+From 1.2.0, Back goes one step inside a tab, from any other tab to Notes, and from Notes it offers to exit ([cooktrace#99](https://github.com/TraceApps/cooktrace/issues/99)). The installed web app works the same way, except that it closes from Notes without asking; a browser tab keeps the browser's usual history.
 
 ## Foldables {#foldables}
 

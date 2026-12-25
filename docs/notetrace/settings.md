@@ -8,6 +8,14 @@ Settings is grouped into **Display**, **Integrations**, **App**, and **Admin**. 
 
 Top of the page: avatar, name, and role. Opens the profile page for display name, password, biometric sign-in (Android), and sign out.
 
+### Two-Step Sign-In
+
+In Settings > Profile, for accounts that sign in with a password (from 1.2.0). **Set Up Two-Step Sign-In** asks for your password, shows a QR code and key for an authenticator app, turns on after a right code, and shows ten recovery codes once. When on: **New Recovery Codes** and **Turn Off** (each needs your password and a code). Single sign-on accounts are told their provider handles it. Kept on the server, not on the device. See [Two-step sign-in](../auth/two-step.md). Linking a sign-in provider under Linked Accounts asks for your password, and the code, first, and a changed email waits for the same check (**Confirm Your New Email**); see [Linking a provider yourself](../auth/oidc.md#linking).
+
+### Sign Out Everywhere
+
+In Settings > Profile, under Security. **Sign Out Everywhere** (from 1.2.0) signs your account out on every other browser, phone and watch after asking; this one stays signed in. Changing your password does the same. API tokens keep working. See [Signing other devices out](../auth/sessions.md#sign-out-everywhere).
+
 ## Display
 
 ### Appearance (per-user)
@@ -41,6 +49,8 @@ How notes behave, rather than how the app looks.
 - **Date Format**: `YYYY-MM-DD`, `MM/DD/YYYY`, `DD/MM/YYYY`, or natural.
 - **Time Format**: 12-hour or 24-hour. Also used by reminder times.
 
+Until you pick them (from 1.2.0), these start from the server's [defaults for everyone](#defaults-for-everyone) when an admin set any, and otherwise from your browser's or phone's region: a British browser starts with day-first dates and the 24-hour clock. Opening this page saves nothing: only what you change is yours, and stays when the defaults change.
+
 ## Integrations
 
 ### Trace AI (per-user)
@@ -58,11 +68,15 @@ See [Trace in NoteTrace](trace.md).
 
 Link a CookTrace server with its address and an API token with the **shopping** scope, or unlink it. Linked, **Shopping** appears in the menu. Needs a NoteTrace server, so it's unavailable in Android local mode. See [CookTrace shopping list](cooktrace.md).
 
+### API Tokens (per-user)
+
+Your own personal access tokens (prefix `note_pat_`) for scripts, other apps, and the MCP endpoint, on a server with user accounts. Each account sees and revokes only its own tokens. Admins can give a token the MCP scopes; see [Model Context Protocol (MCP)](mcp.md). From 1.2.0, any account can make a **notes:create** token, which lets another app add notes and tasks to that account through the [public REST API](public-api.md), and nothing else; until then, API Tokens is under Admin and only for admins. Creating a token asks for your password, and your two-step code when that's on (an account that only signs in through single sign-on: a sign-in in the last 15 minutes), and when it should expire: in 30 days, 90 days (the default), 1 year, or No Expiry. From 1.2.0; see [API tokens](../auth/sessions.md#api-tokens).
+
 ## App
 
 ### Server Connection (Android)
 
-Switch between local mode and a server, and see sync status. See [Local vs server-connected mode](../mobile/modes.md).
+Switch between local mode and a server, and see sync status. To connect, type the server's address: its SSO buttons appear, along with username and password when the server allows them. SSO here needs a NoteTrace 1.1.0 or later server. If the app can't load the server's sign-in options it says so, with **Retry**. See [Local vs server-connected mode](../mobile/modes.md) and, behind a sign-in proxy, [The Android app behind a sign-in proxy](../getting-started/reverse-proxy.md#android-behind-a-login).
 
 ### App Lock (Android, per-device)
 
@@ -101,15 +115,15 @@ Server and sync status, for troubleshooting.
 
 ### Users
 
-Invite people, change roles, reset passwords, and remove accounts. Accounts are also who you can [share notes](sharing.md) with. See [Local users, invites, roles](../auth/local-users.md).
+Invite people, change roles, reset passwords, and remove accounts. **Reset Two-Step Sign-In** for someone who has it on (your own password needed), and **Require Two-Step Sign-In for Everyone**, which takes everyone who signs in with a password through setup at their next sign-in (see [Two-step sign-in](../auth/two-step.md#require-it-for-everyone)). Accounts are also who you can [share notes](sharing.md) with. See [Local users, invites, roles](../auth/local-users.md).
+
+#### Defaults for Everyone
+
+From 1.2.0. What anyone who hasn't chosen their own starts with: **Language**, **Date Format** and **Time Format**. **Each Device** (the default) leaves it to each browser's or phone's region. A person's own choice in Regional always wins, and nothing is written into their settings, so changing a default here reaches everyone who still hasn't chosen. A default set by a `DEFAULT_*` [environment variable](env-vars.md#defaults-for-everyone) shows here, locked.
 
 ### Authentication
 
 Password policy, session length, and OIDC providers. See [OIDC / SSO overview](../auth/oidc.md).
-
-### API Tokens
-
-Personal access tokens (prefix `note_pat_`) for scripts and the MCP endpoint. See [Model Context Protocol (MCP)](mcp.md).
 
 ### Webhooks
 
@@ -118,6 +132,10 @@ Signed outgoing webhooks for `note.created`, `checklist.completed`, and `reminde
 ### Email
 
 SMTP for password resets and invites. See [Email / SMTP](../integrations/smtp.md).
+
+## Support
+
+Ways to support NoteTrace, which is free and never unlocks anything for support: sponsoring, **Star on GitHub**, **Report a Bug**, and **Help Translate**, which opens NoteTrace on [Weblate](https://hosted.weblate.org/projects/notetrace/) (see [Translations](../contribute/translations.md)).
 
 ## About
 

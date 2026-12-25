@@ -22,7 +22,7 @@ By default the app issues its sign-in cookie with the `Secure` attribute set, wh
 
 This is the browser doing exactly what it's supposed to. The default is `Secure` because that's the safe choice for anything reachable from outside a trusted network.
 
-The Android app signs in with a token, not this cookie, so `INSECURE_COOKIES` makes no difference to it. For the app over plain HTTP, see [HTTPS on the LAN](../self-hosting/lan-https.md#path-4-sideload-the-debug-apk).
+The Android apps sign in with a token, not this cookie, so `INSECURE_COOKIES` makes no difference to them. For the apps over plain HTTP, see [The Android apps](#the-android-apps).
 
 ## The escape hatch: `INSECURE_COOKIES=1`
 
@@ -68,6 +68,26 @@ Then `docker compose up -d` to recreate the container. `INSECURE_COOKIES=1` in `
 
 !!! danger "Only for trusted LAN, never for internet-exposed installs"
     `INSECURE_COOKIES=1` strips the single browser-side defense that keeps your session token off open WiFi. Use it only when the app is reachable exclusively from a network you control (your home LAN, a Tailscale mesh, a VPN). Never on anything that resolves from the public internet, even briefly. If you're behind a reverse proxy terminating TLS, leave it at `0`: the proxy presents HTTPS to the browser and the cookie works normally.
+
+## The Android apps
+
+**NutriTrace, LiftTrace and CookTrace 1.5.0 and later, and NoteTrace 1.2.0 and later,** connect to a server on your own network over plain HTTP. Enter the `http://` address in the app, read **Connect Without Encryption?**, and choose **Connect Anyway**. The answer is kept for that server, and Settings, Server Connection shows **Not Encrypted** under the address. It works with:
+
+- a private IPv4 address: `10.x.x.x`, `172.16.x.x` to `172.31.x.x`, `192.168.x.x`;
+- a Tailscale address (`100.64.x.x` to `100.127.x.x`), loopback `127.x.x.x` or link-local `169.254.x.x`;
+- an IPv6 unique local (`fc00::/7`), link-local (`fe80::/10`) or `::1` address;
+- a one-word name, such as `http://nutritrace:3001` or `http://lifttrace:3002`;
+- a name ending in `.local`, `.home.arpa`, `.internal` or `.lan`.
+
+Any other `http://` address, a public domain or IP, is refused before the app sends anything. A one-word name is looked up on your network first, but a few one-word names are also public top-level domains (`ai`, `io`, `dev` and others), and one of those may resolve to a public server: give the server a name that isn't one, or a name ending in `.lan` or `.home.arpa`. Anyone on the same network can read and change plain-HTTP traffic, including your password, so use it only on your home network or over a VPN (Tailscale and WireGuard already encrypt the tunnel).
+
+Only the connection to your server can use plain HTTP. Everything else the app reaches itself still needs HTTPS: Open Food Facts, USDA and recipe sites, update checks, AI providers, internet radio stations, pictures from elsewhere, and ntfy, Gotify or Apprise when the phone sends a push. Coming from a debug build that connected over plain HTTP, the app asks before it contacts the server again, and a saved `http://` server that isn't on your own network is refused.
+
+Pictures, audio and video from your server show whether you entered it by IP address or by name. Android's web view won't load them from a plain-HTTP IP address on its own, so from NoteTrace 1.2.0 and the other apps' next releases the app fetches them for it, from your confirmed server only. Earlier versions showed no pictures, avatars or videos from a server entered by IP (pictures already saved on the phone for offline use still showed); enter the server by name instead, such as `http://nas.local:3004`, or update.
+
+The Wear OS apps (LiftTrace, CookTrace and NoteTrace) use plain HTTP only to the server the phone confirmed. The phone tells the watch the next time the app opens on it, after you choose **Connect Anyway**.
+
+Earlier versions of LiftTrace, CookTrace and NoteTrace need HTTPS on Android: see [HTTPS on the LAN](../self-hosting/lan-https.md).
 
 ## The proper fix
 

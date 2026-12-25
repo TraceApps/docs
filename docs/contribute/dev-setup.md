@@ -4,7 +4,7 @@ The four apps share a stack, so this page covers all of them. Where the setup di
 
 ## Prerequisites
 
-- **Node 20** (the Docker base image is `node:20-alpine` for CookTrace, LiftTrace and NoteTrace, `node:20-slim` for NutriTrace). Older Node majors will occasionally build but are not tested. nvm is the easy path:
+- **Node 20** (the Docker base image is `node:20-alpine` for CookTrace and LiftTrace, `node:20-slim` for NutriTrace), or **Node 24** for NoteTrace 1.2.0 and later (`node:24-alpine`). Older Node majors will occasionally build but are not tested. nvm is the easy path:
 
     ```bash
     nvm install 20
@@ -124,7 +124,7 @@ adb connect <phone-lan-ip>:<port>
 adb -s <phone-lan-ip>:<port> install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Debug builds are exempt from Android's cleartext-traffic ban, so they can talk to a plain `http://` server on your LAN. Release builds cannot; see [HTTPS on the LAN](../self-hosting/lan-https.md) for the fix.
+From NoteTrace 1.2.0, debug and release builds follow the same rule: plain `http://` only to a server on your own network, after a warning ([LAN HTTP setup](../getting-started/lan-http.md#the-android-apps)). In the others, debug builds are exempt from Android's cleartext-traffic ban, so they can talk to a plain `http://` server on your LAN. Release builds cannot; see [HTTPS on the LAN](../self-hosting/lan-https.md) for the fix.
 
 ## Commit and PR conventions
 

@@ -101,7 +101,7 @@ Pick the tab for the app you're installing. Each snippet is a complete, working 
         restart: unless-stopped
     ```
 
-    Container listens on `3001`, exposed on host port `3001` (same number for convenience). Open `http://localhost:3001` after the container is up. NutriTrace's image is `node:20-slim` (Debian) rather than Alpine because DuckDB's node bindings need glibc.
+    Container listens on `3001`, exposed on host port `3001` (same number for convenience). Open `http://localhost:3001` after the container is up. NutriTrace's image is `node:24-slim` (Debian) rather than Alpine because DuckDB's node bindings need glibc.
 
 !!! info "Host-port defaults are staggered"
     Defaults are chosen so every app can run on the same host without editing, and all avoid the very common `:3000`: NutriTrace on `3001`, LiftTrace on `3002`, CookTrace on `3003`, NoteTrace on `3004`. If any clash with something else on your host, change the left-hand port value in the mapping (e.g. `"3010:3003"` for CookTrace) or put everything behind a reverse proxy.
@@ -163,7 +163,7 @@ None of the images include a built-in healthcheck. If you want one, add it yours
       retries: 3
 ```
 
-Adjust the port for the app: NutriTrace `3001`, LiftTrace `3002`, CookTrace `3003`, NoteTrace `3004`. The `/api/health` endpoint returns `200 OK` with a short JSON body once the app finishes booting.
+Adjust the port for the app: NutriTrace `3001`, LiftTrace `3002`, CookTrace `3003`, NoteTrace `3004`. The `/api/health` endpoint returns `200 OK` with a short JSON body once the app finishes booting. CookTrace (from its next release) answers before its first account exists too, with `setup_required: true`, so the healthcheck passes from the first start, and its Android app says to open the server in a browser and create that account first.
 
 ## First-boot verification
 
@@ -175,7 +175,7 @@ docker compose logs -f
 
 You should see the app announce its listen port, run migrations, then go quiet. Open the app in a browser at the host port from the table above. First screen is the setup wizard, covered in [First-run wizard](first-run.md).
 
-If signing in over plain HTTP sends you back to the sign-in page (NutriTrace 1.4.0 and NoteTrace 1.1.0 and later say **Signing in won't work on this address**), jump to [Plain-HTTP LAN (INSECURE_COOKIES)](lan-http.md). That's the single most common first-time issue.
+If signing in over plain HTTP sends you back to the sign-in page (NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later, and CookTrace from its next release, say **Signing in won't work on this address**), jump to [Plain-HTTP LAN (INSECURE_COOKIES)](lan-http.md). That's the single most common first-time issue.
 
 ## Related
 

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-A running list of the failure modes that actually catch self-hosters out. Organised as a Q&A. If your symptom is not here, turn on `LOG_LEVEL=debug` in the container and check the server logs first; verbose logs surface most of these cases explicitly.
+A running list of the failure modes that actually catch self-hosters out. Organized as a Q&A. If your symptom is not here, turn on `LOG_LEVEL=debug` in the container and check the server logs first; verbose logs surface most of these cases explicitly.
 
 ## Login and cookies
 
@@ -20,16 +20,25 @@ A running list of the failure modes that actually catch self-hosters out. Organi
 
 ### Android release APK will not connect to my LAN server
 
-**Symptom:** The web PWA loads fine from your laptop, but the release-signed Android APK refuses to connect. The error looks like a network timeout or an SSL handshake failure.
+**Symptom:** The web PWA loads fine from your laptop, but the release-signed Android APK refuses to connect. The error looks like a network timeout or an SSL handshake failure. NutriTrace, LiftTrace and CookTrace 1.5.0 and later, and NoteTrace 1.2.0 and later, instead show **HTTPS Needed**, or ask **Connect Without Encryption?**
 
-**Cause:** Android's release-build network security config bans cleartext (`http://`) traffic outright. This is enforced by the OS, not the app.
+**Cause:** Earlier release builds ban cleartext (`http://`) traffic outright, through Android's network security config, enforced by the OS. From those versions the apps allow plain HTTP only to a server on your own network (a private or Tailscale address, a one-word name, or a name ending in `.local`, `.home.arpa`, `.internal` or `.lan`), after a warning, and refuses any other `http://` address.
 
-**Fix:** Use HTTPS. The four supported paths:
+**Fix:** On your own network, update the app, enter the `http://` address and choose **Connect Anyway**: see [LAN HTTP setup](../getting-started/lan-http.md#the-android-apps). Otherwise, use HTTPS:
 
 - Real domain plus Let's Encrypt (via Caddy, Traefik, or nginx with certbot).
 - Cloudflare Tunnel or Tailscale Funnel (both give you a public cert without opening ports).
 - A self-signed CA installed on the Android device's trust store.
-- Build the debug APK yourself with `npm run android:debug` in the app repo; the debug variant is allowed to talk to `http://` origins.
+
+Debug builds you make yourself follow the same rule as release builds from those versions. See [Android debug builds](../contribute/dev-setup.md#android-debug-builds).
+
+### No pictures in the Android app over plain HTTP { #android-http-pictures }
+
+**Symptom:** The Android app is connected to your server over plain HTTP by IP address (such as `http://192.168.1.20:3004`), signing in and syncing work, but the app's logo, avatars, pictures and videos don't show, apart from pictures already saved on the phone for offline use.
+
+**Cause:** Android's web view never loads pictures, audio or video from a plain-HTTP IP address into the app, whatever the app allows. A server entered by name (`http://nas.local:3004`) isn't affected.
+
+**Fix:** Update the app: from NoteTrace 1.2.0 and the other apps' next releases it fetches them from your confirmed server itself. Until then, enter the server by name in Settings, Server Connection, or use HTTPS. See [LAN HTTP setup](../getting-started/lan-http.md#the-android-apps).
 
 Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunnel and Tailscale](../self-hosting/tunnels.md).
 
@@ -43,6 +52,16 @@ Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunn
 
 **Fix:** Restart the container to trigger the remap, then open **Settings > Trace AI** and either pick a fresh model from the dropdown or clear the saved setting. If you want to override with a model that is not on the built-in list, use the `__custom__` option (`AI_MODEL_CUSTOM` on CookTrace) and type the ID by hand. See [Model list and Gemini retirement remap](../trace/models.md).
 
+## Saving
+
+### Saving anything fails with a 403 (`cross_site`) { #cross-site-403 }
+
+**Symptom:** From NoteTrace 1.2.0 and the other apps' next releases, pages load but every save, delete or upload in the browser fails with **This change came from a page on another address, so it was refused. If this is the app's own address, set PUBLIC_URL to it on the server.** The server log says `[cross-site] refused POST ... from <address>`.
+
+**Cause:** The server refuses changes that come from a page on another address. It couldn't tell that the address you opened is its own, because the reverse proxy passes neither the public `Host` nor `X-Forwarded-Host`. This shows over plain http, and over https in older browsers such as Safari before 16.4.
+
+**Fix:** Set `PUBLIC_URL` to the address you open the app at, or have the proxy pass the public `Host` (nginx `proxy_set_header Host $host;`). See [If changes are refused](../getting-started/reverse-proxy.md#cross-site-refused).
+
 ## Backups
 
 ### Full-backup restore fails behind a reverse proxy
@@ -54,7 +73,7 @@ Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunn
 
     **Fix:** Two caps to check:
 
-    - **Cloudflare free tier** proxies bodies at up to 100 MB. Restore uploads larger than that will not fit. Bypass Cloudflare for the restore (Tailscale, a direct LAN address, or temporarily "grey-cloud" the DNS record), or pay for a plan with a higher cap.
+    - **Cloudflare free tier** proxies bodies at up to 100 MB. Restore uploads larger than that will not fit. Bypass Cloudflare for the restore (Tailscale, a direct LAN address, or temporarily "gray-cloud" the DNS record), or pay for a plan with a higher cap.
     - **nginx** defaults `client_max_body_size` to 1 MB. Bump it explicitly in your server block: `client_max_body_size 2048m;` or whatever comfortably exceeds your backup size. Caddy and Traefik have generous defaults but check your specific configuration.
 
     See [Backups and restore](../self-hosting/backups.md) and [Reverse-proxy recipes](../self-hosting/proxy-recipes.md) for full snippets.
@@ -65,7 +84,7 @@ Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunn
 
 **Symptom:** You sign in at your IdP fine, it redirects back, and the app shows a blank white page. The container log shows requests like `GET /api/oidc/callback` or `GET /api/oidc/assets/...`.
 
-**Cause:** The callback URL is wrong. The IdP sent you back to a path the app doesn't handle. CookTrace handles only the path below; NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later also accept it without the number, and at `/api/oidc/callback`.
+**Cause:** The callback URL is wrong. The IdP sent you back to a path the app doesn't handle. NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later, and CookTrace from its next release, also accept it without the number, and at `/api/oidc/callback`; earlier versions handle only the path below.
 
 **Fix:** Use `https://<your-host>/api/auth/oidc/callback/<provider-id>` (the ID is in the startup log line `[oidc-env] Loaded 1 OIDC provider from environment (IDs: 1)`, usually `1`), in both your IdP and `OIDC_REDIRECT_URIS`, then `docker compose up -d`. See [The callback URL](../auth/oidc.md#the-callback-url).
 
@@ -79,19 +98,19 @@ Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunn
 
 ### OIDC login works but the user has no admin rights
 
-**Symptom:** Users authenticate through your IdP fine, get logged in, but land as regular users even though they are in the group that is supposed to grant admin.
+**Symptom:** Users authenticate through your IdP fine, get logged in, but end up as regular users even though they are in the group that is supposed to grant admin.
 
 **Cause:** The group claim in the ID token doesn't match what the app is looking for. Two things have to line up: the claim name (`OIDC_ADMIN_GROUP_CLAIM`) and the value inside it (`OIDC_ADMIN_GROUP_VALUE`). There is no default; both must be set. The claim also has to be in the **ID token**: the app doesn't read the userinfo endpoint.
 
 **Fix:** Decode the ID token your IdP issues (the IdP's admin console usually has a preview, or paste it into a JWT decoder) and confirm the exact claim name and value. Update the two env vars to match, run `docker compose up -d`, and have the user sign out and back in. The role is set at each sign-in, so an existing session won't pick up the change until the next one. Per-IdP walkthroughs live under [OIDC recipes](../auth/oidc.md#provider-recipes).
 
-### SSO stops working after rotating JWT_SECRET
+### SSO or a saved token stops working after rotating JWT_SECRET
 
-**Symptom:** After changing `JWT_SECRET`, everyone is signed out (expected), and SSO sign-in fails for providers you added in **Settings → Authentication**.
+**Symptom:** After changing `JWT_SECRET`, everyone is signed out (expected), and SSO sign-in fails for providers you added in **Settings → Authentication**. Notifications, the NutriTrace link, Trace or a food source can stop working too, because the token, key or password saved for it reads as empty.
 
-**Cause:** Unless `TOKEN_ENC_KEY` is set, the key that encrypts stored OIDC client secrets is derived from `JWT_SECRET`. A new `JWT_SECRET` means the stored secrets can no longer be decrypted. Providers defined through env vars are unaffected: their secret is re-read from the environment at every start.
+**Cause:** Unless `TOKEN_ENC_KEY` is set, the key that encrypts stored OIDC client secrets and the [secrets saved in Settings](../self-hosting/secrets.md#secrets-saved-in-settings) is derived from `JWT_SECRET`. A new `JWT_SECRET` means the stored secrets can no longer be decrypted. Providers defined through env vars are unaffected: their secret is re-read from the environment at every start.
 
-**Fix:** Re-enter the client secret of each provider in **Settings → Authentication**. To be able to rotate `JWT_SECRET` later without this, set `TOKEN_ENC_KEY` to a stable value and re-enter the secrets once more (setting it changes the key too); after that, `JWT_SECRET` can change freely. See [Session lifetime and password policy](../auth/sessions.md).
+**Fix:** Re-enter the client secret of each provider in **Settings → Authentication**, and have each person enter their saved tokens, keys and passwords again. To be able to rotate `JWT_SECRET` later without this, set `TOKEN_ENC_KEY` to a stable value and re-enter the secrets once more (setting it changes the key too); after that, `JWT_SECRET` can change freely. See [Session lifetime and password policy](../auth/sessions.md).
 
 ## NutriTrace-specific
 

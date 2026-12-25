@@ -4,7 +4,7 @@ Three cloud providers are wired in: Anthropic Claude, OpenAI, and Google Gemini.
 
 The setup flow is the same for all three: `Settings → Trace AI`, pick the provider, paste the key, pick a model, Save. For the env-locked variant (one config for everyone), see [Setting up Trace](setup.md).
 
-The model lists were checked against each vendor's model and deprecation pages on 2026-10-11. NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later have the lists below; CookTrace gets them in its next release (until then its Claude default is `claude-haiku-4-5-20251001` and its Gemini default is `gemini-3.6-flash`). A model you already chose keeps working: one that isn't in the picker any more shows as a custom model.
+The model lists were checked against each vendor's model and deprecation pages on 2026-12-25. NoteTrace 1.2.0 and later has the lists below. NutriTrace 1.4.0 and LiftTrace 1.4.0 and later have the same defaults with the models before these (Claude Sonnet 5.5, Opus 5.5 and Fable 5.1, and GPT-4o and GPT-4o mini as well); CookTrace gets them in its next release (until then its Claude default is `claude-haiku-4-5-20251001` and its Gemini default is `gemini-3.6-flash`). A model you already chose keeps working: one that isn't in the picker any more shows as a custom model.
 
 ## Anthropic Claude
 
@@ -12,7 +12,7 @@ Get a key from the [Anthropic Console](https://console.anthropic.com/settings/ke
 
 Default model: `claude-haiku-5-5` (fast, cheapest, strong tool use).
 
-Picker also includes `claude-sonnet-5-5` (balanced), `claude-opus-5-5` (smarter) and `claude-fable-5-1` (most capable), plus the previous `claude-sonnet-5`, `claude-opus-5`, `claude-fable-5` and `claude-opus-4-8`. Sonnet is the sweet spot for most people once cost stops being the top concern.
+Picker also includes `claude-sonnet-5-6` (balanced), `claude-opus-5-6` (smarter) and `claude-fable-5-2` (most capable), plus the previous `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-fable-5-1`. Opus 5.6 and Fable 5.2 need an Anthropic organization that allows 30-day data retention; one set to keep nothing gets an error, and can pick `claude-opus-5-5`. Sonnet is the sweet spot for most people once cost stops being the top concern.
 
 Env config:
 
@@ -30,7 +30,7 @@ Get a key from the [OpenAI platform dashboard](https://platform.openai.com/api-k
 
 Default model: `gpt-5.6-luna` (fast, cheap).
 
-Picker also includes `gpt-6-luna` (fast, cheapest), `gpt-5.6-terra` (balanced) and `gpt-5.6-sol` (most capable), plus the previous `gpt-4o-mini` and `gpt-4o`. GPT-6.1 Sol and GPT-6 Astra aren't listed: Trace calls tools through Chat Completions, which those two don't support. A saved `gpt-5.6` is sent as `gpt-5.6-sol`, the model it stands for.
+Picker also includes `gpt-6-luna` (fast, cheapest), `gpt-5.6-terra` (balanced) and `gpt-5.6-sol` (most capable). The GPT-6 models above Luna aren't listed: Trace calls tools through Chat Completions, which OpenAI doesn't offer in full for them. A saved `gpt-5.6` is sent as `gpt-5.6-sol`, the model it stands for. OpenAI shuts GPT-4o and GPT-4o mini down on January 14, 2027; from NoteTrace 1.2.0 a saved one is sent as `gpt-6-luna`, the replacement OpenAI names.
 
 Env config:
 
@@ -48,7 +48,7 @@ Get a key from [Google AI Studio](https://aistudio.google.com/app/apikey). There
 
 Default model: `gemini-3.8-flash` (fast).
 
-Picker also includes `gemini-3.1-flash-lite` (cheapest), `gemini-3.5-flash-lite` (cheap) and `gemini-3.1-pro-preview` (most capable), plus the previous `gemini-3.6-flash`. Gemini 2.5 is open only to Google accounts that used it before, so it's no longer listed; a saved 2.5 model keeps working. A saved `gemini-3.1-pro` (an ID that never existed) is sent as `gemini-3.1-pro-preview`, and models Google has shut down are sent as the default. See [Model list and retirement remap](models.md).
+Picker also includes `gemini-3.1-flash-lite` (cheapest), `gemini-3.5-flash-lite` (cheap) and `gemini-3.1-pro-preview` (most capable), plus the previous `gemini-3.6-flash`. Gemini 2.5 is open only to Google accounts that used it before, so it's no longer listed; a saved 2.5 model keeps working. A saved `gemini-3.1-pro` (an ID that never existed) is sent as `gemini-3.1-pro-preview`, and models Google has shut down are sent as the default. Gemini 4 isn't listed; with **Custom** you can try its model IDs. See [Model list and retirement remap](models.md).
 
 Env config:
 

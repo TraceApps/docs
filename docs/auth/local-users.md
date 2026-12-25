@@ -12,7 +12,7 @@ Practically that means the person who opens the app the first time after install
 
 Every app runs multi-user by default. If you're the only user, you can turn multi-user off from Settings, Users, Disable user management. That endpoint (`DELETE /api/auth/management`) wipes the `users` table and stores `single_user_mode=1` in `app_config` so the setup wizard doesn't trigger on reload. The app then runs as if it were single-tenant: no login screen, everything on one shared dataset. Re-enable it by registering a new account through Settings, which clears the setting automatically.
 
-Single-user mode is a UX choice, not a security posture. The app still binds on the network. Put it behind a reverse proxy with real auth (or don't expose it) if the host is reachable.
+Single-user mode is a UX choice, not a security posture. The app still binds on the network, and anyone who can reach it uses it as you. From NoteTrace 1.2.0 and the other apps' next releases the server refuses changes sent from other sites' pages, so a page you open elsewhere can no longer make your browser change things on your server (restore its own backup over yours, for example). That doesn't stop someone who can reach the server themselves: turn accounts on, or put it behind a reverse proxy with real auth (or don't expose it), if anyone else can reach the host.
 
 ## Turning user management on later
 
@@ -73,6 +73,10 @@ Two independent buckets guard the login endpoint, both with a rolling 15-minute 
 
 The same limiter also protects `POST /api/auth/forgot-password` and `POST /api/auth/recover`.
 
+## Signing someone out
+
+From NoteTrace 1.2.0 and the other apps' next releases, an admin setting someone's password in Settings > Users signs that person out on every device, and a person changing their own password, or choosing **Sign Out Everywhere** in Settings > Profile, signs out every other device they use. An admin's own password is changed in Settings > Profile, which asks for the current one; Settings > Users refuses it, so a session alone can't set it. See [Signing other devices out](sessions.md#sign-out-everywhere).
+
 ## Invites
 
 From the admin's Settings, Users pane, click **Invite user**. Two paths:
@@ -87,19 +91,23 @@ Pending invites appear in a list you can revoke individually. Accepting an invit
 
 ## Locked out: `RECOVERY_TOKEN`
 
+!!! tip "Locked out by two-step sign-in?"
+    In every Trace app (NoteTrace from 1.2.0, the others from their next releases), a lost authenticator app doesn't need any of this: use a recovery code, ask an admin, or reset two-step sign-in for one account with `RECOVERY_TOKEN` or `npm run reset-2fa`. See [Two-step sign-in, Locked out](two-step.md#locked-out).
+
 If you forget the sole admin password and don't have SMTP configured, there's a way back in without touching the database. Set `RECOVERY_TOKEN` to a long random string in the container's environment, restart, then call `POST /api/auth/recover` with `{ "token": "<value>" }`. The server clears the `users` table, drops back into single-user mode, and lets you register fresh through the wizard.
 
 ```env
 RECOVERY_TOKEN=$(openssl rand -base64 32)
 ```
 
-!!! warning "This wipes every user account"
-    `POST /api/auth/recover` deletes all rows in `users`. Your food/workout/recipe data survives (it stays attached to the row ids the first fresh account will inherit as admin, same as first-run behavior), but everyone else has to be re-invited afterwards.
+!!! danger "This deletes every account and everything saved in them"
+    `POST /api/auth/recover` deletes every account, and with them all of their data: food diary, foods and recipes, workouts, notes, whatever the app holds. It is not a way to recover data. Copy your data folder somewhere safe before using it. A forgotten password is better fixed with an emailed reset link, or by another admin from **Settings > Users**; see also [SSO-only mode and recovery](sso-only.md#last-resort-recovery_token).
 
 Rotate `RECOVERY_TOKEN` back out of the environment after use, or leave it set to a value you keep in a password manager. A missing or empty `RECOVERY_TOKEN` returns `503 Recovery not available` so a curious guest can't try their luck.
 
 ## Related
 
+- [Two-step sign-in](two-step.md)
 - [OIDC / SSO overview](oidc.md)
 - [Session lifetime and password policy](sessions.md)
 - [SSO-only mode and recovery](sso-only.md)

@@ -71,7 +71,7 @@ Local model choice is a real trade-off; the app doesn't hide it. A rough guide:
 If Trace's tools misbehave on a small local model, look at `feedback_ai_unreliable_tool_routing` in the CookTrace / LiftTrace / NutriTrace repos: the pattern is to pre-compute the value in `buildContext()` and inject it as a labeled system-prompt line rather than counting on the model to route a tool call correctly.
 
 !!! warning "Slow first response"
-    Ollama loads the model into VRAM on the first request after startup or after a period of inactivity. That first Trace turn can take 20-60 seconds while the weights are read from disk. Subsequent turns are fast until the model is unloaded again. This is Ollama behaviour, not a Trace bug.
+    Ollama loads the model into VRAM on the first request after startup or after a period of inactivity. That first Trace turn can take 20-60 seconds while the weights are read from disk. Subsequent turns are fast until the model is unloaded again. This is Ollama behavior, not a Trace bug.
 
 ## Testing the connection
 
@@ -79,7 +79,7 @@ In LiftTrace 1.4.0 and later (the other apps from their next release), **Test Co
 
 ## Models without tool support
 
-Some local models can't call tools, and the runner answers with an error such as `tool use is not supported`. NoteTrace 1.1.0 and LiftTrace 1.4.0 and later then ask again without tools and say once that the model can't use them: Trace still answers, but can't look anything up or log anything. NutriTrace and CookTrace do the same from their next release; until then every chat with such a model fails. For Trace's full set, pick a model with tool support (in Ollama's library, one tagged **tools**).
+Some local models can't call tools, and the runner answers with an error such as `tool use is not supported`. NoteTrace 1.1.0 and LiftTrace 1.4.0 and later then ask again without tools and say once that the model can't use them: Trace still answers, but can't look anything up or log anything. NutriTrace and CookTrace do the same from their next release; until then every chat with such a model fails. For Trace's full set, pick a model with tool support (in Ollama's library, one tagged **tools**). A model that writes a tool call into its reply as text instead of making it runs nothing; Trace takes that out of the reply and says so (see [What a reply shows](setup.md#reply-steps)).
 
 ## When Trace gets no answer
 
@@ -91,9 +91,15 @@ With a per-user setup, the browser calls your provider itself, so the provider h
 
 Setting Trace up on the server instead (`AI_PROVIDER`, `AI_BASE_URL`, `AI_MODEL`) avoids all three: the server calls the provider, not the browser.
 
+## Long replies and reasoning models
+
+A reasoning model (Qwen3, DeepSeek-R1 and others) thinks before it answers, and the thinking counts toward the reply's length. Trace used to ask for at most 4,096 tokens, which a long rewrite or a lot of thinking could use up, leaving no answer. From NoteTrace 1.2.0 and the other apps' next releases, Trace asks for up to 16,384 tokens, with every provider ([notetrace#23](https://github.com/TraceApps/notetrace/issues/23)). A server or model that won't take that many, such as vLLM before 0.32 serving a small context, is asked again with 4,096 automatically.
+
+A reply that still stops at its limit, or one with reasoning but no answer, is never used: Trace says so instead of saving half a rewrite or running half a tool call. If that keeps happening, ask for less at once, turn the model's reasoning down, or give the server a larger context.
+
 ## Streaming and timeouts
 
-Trace does not use streaming: it waits for the full response, then renders. Every request asks for a single answer (`stream: false`), so an endpoint that streams unless told not to works too (NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later; CookTrace from its next release). If your local model is very slow (or generating a very long reply), the browser fetch times out at the provider level rather than Trace's. Bump `AI_BASE_URL` to a runner with faster inference, or pick a smaller model.
+Trace does not use streaming: it waits for the full response, then renders. Every request asks for a single answer (`stream: false`), so an endpoint that streams unless told not to works too (NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later; CookTrace from its next release). If your local model is very slow (or generating a very long reply), the browser fetch times out at the provider level rather than Trace's. When Trace is set by environment variables, the server waits up to 5 minutes for a reply (from NoteTrace 1.2.0 and the other apps' next releases). Bump `AI_BASE_URL` to a runner with faster inference, or pick a smaller model.
 
 ## Related
 
