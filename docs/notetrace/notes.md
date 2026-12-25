@@ -16,6 +16,10 @@ Switching a checklist to text writes one line per item, with checked items wrapp
 
 Checked items collect under a bar that counts them, which also carries **Uncheck All** and **Delete Checked**: a shopping list is the same list next week, so putting the whole thing back, or clearing out what is done, is one tap rather than one per item. Each offers a single undo that puts back exactly what went, deleted items returning where they were and still ticked. Both send the same writes a single tick or delete sends, one per item, so they work with no connection and merge the same way. Unchecking never moves a repeating item on; only ticking one off does that. Uncheck All is on the [watch](wear.md) too, under the list of what is done; deleting stays on the phone and the web, where an undo is easy to reach.
 
+**Paste a list** and each line becomes its own item, without its bullet or number, and `- [x]` and struck-through lines come in checked. It works in any item and in the **List item** row at the bottom, for up to 500 lines, and one undo takes the whole paste back out.
+
+**Sort A to Z**, in **More Options** (the three dots), puts the whole list in alphabetical order, with numbers by value (2 before 10) and empty items last. Checked items are sorted too, so one you uncheck later is already in its place. Undo puts the earlier order back. Both work offline, and neither is offered on a list you can't edit.
+
 When every item on a checklist is checked, the `checklist.completed` [webhook](webhooks.md) fires.
 
 ## Due dates and Tasks {#due}
