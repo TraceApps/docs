@@ -41,7 +41,7 @@ Which to pick:
 
 Both directions are available from Settings.
 
-- **Local to server:** Settings > Server Connection: enter the server's address, then sign in with a password or one of the server's SSO buttons (SSO here from each app's next release; earlier versions offered only a password). Sync Options appears if the phone holds data, the same either way.
+- **Local to server:** Settings > Server Connection: enter the server's address, then sign in with a password or one of the server's SSO buttons (SSO here from NoteTrace 1.2.0 and the other apps' next releases; earlier versions offered only a password). Sync Options appears if the phone holds data, the same either way.
 - **Server to local:** Settings > Server Connection > **Disconnect & Use Locally**. The local SQLite mirror stays on the device, and the app switches to the on-device code path. LiftTrace first sends changes still waiting (see below); the others upload nothing. Nothing is deleted.
 
 !!! note "LiftTrace 1.4.0 and later"

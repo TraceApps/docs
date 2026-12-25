@@ -32,7 +32,7 @@ Once user management is active, an admin can lower the session duration for the 
 
 ## Signing other devices out { #sign-out-everywhere }
 
-From the next release, every account has a session number, and every session carries the number it was signed in with. The server checks it on every request (the browser's cookie, the app's `Authorization: Bearer` token and LiftTrace's image addresses alike), so a session with an older number stops working at once. The number goes up when:
+From NoteTrace 1.2.0 and the other apps' next releases, every account has a session number, and every session carries the number it was signed in with. The server checks it on every request (the browser's cookie, the app's `Authorization: Bearer` token and LiftTrace's image addresses alike), so a session with an older number stops working at once. The number goes up when:
 
 - the password changes: in Settings > Profile, with an emailed reset link, or by an admin in Settings > Users;
 - two-step sign-in is turned on or off, or reset (by an admin, with `RECOVERY_TOKEN`, or with `npm run reset-2fa`);
@@ -46,11 +46,11 @@ API tokens and MCP tokens are separate credentials: none of this signs them out.
 
 ## API tokens { #api-tokens }
 
-From the next release, creating an API token (Settings > API Tokens) takes a fresh check, the same one as linking a sign-in provider: the account's password, and its two-step code (or a recovery code) when that's on. An account that only signs in through single sign-on has nothing to type, so it needs a sign-in within the last 15 minutes: sign out and sign in again first. A session given again by Sign Out Everywhere or a password change keeps the time of its real sign-in, so it never counts as a fresh one.
+From NoteTrace 1.2.0 and the other apps' next releases, creating an API token (Settings > API Tokens) takes a fresh check, the same one as linking a sign-in provider: the account's password, and its two-step code (or a recovery code) when that's on. An account that only signs in through single sign-on has nothing to type, so it needs a sign-in within the last 15 minutes: sign out and sign in again first. A session given again by Sign Out Everywhere or a password change keeps the time of its real sign-in, so it never counts as a fresh one.
 
 Each new token gets an expiry: **In 30 Days**, **In 90 Days** (the default), **In 1 Year**, or **No Expiry**. An expired token gets `401 auth_invalid`, like a revoked one. Tokens made before this keep working as they were.
 
-For scripts, `POST /api/tokens` (from the next release; `/api/admin/api-tokens` still works) takes `name`, `scopes`, `password`, `code` (when two-step sign-in is on) and `expires_in_days` (1 to 3650, or `null` for no expiry).
+For scripts, `POST /api/tokens` (from NoteTrace 1.2.0 and the other apps' next releases; `/api/admin/api-tokens` still works) takes `name`, `scopes`, `password`, `code` (when two-step sign-in is on) and `expires_in_days` (1 to 3650, or `null` for no expiry).
 
 ## Password policy
 

@@ -38,7 +38,7 @@ Debug builds you make yourself follow the same rule as release builds from those
 
 **Cause:** Android's web view never loads pictures, audio or video from a plain-HTTP IP address into the app, whatever the app allows. A server entered by name (`http://nas.local:3004`) isn't affected.
 
-**Fix:** Update the app: from each app's next release it fetches them from your confirmed server itself. Until then, enter the server by name in Settings, Server Connection, or use HTTPS. See [LAN HTTP setup](../getting-started/lan-http.md#the-android-apps).
+**Fix:** Update the app: from NoteTrace 1.2.0 and the other apps' next releases it fetches them from your confirmed server itself. Until then, enter the server by name in Settings, Server Connection, or use HTTPS. See [LAN HTTP setup](../getting-started/lan-http.md#the-android-apps).
 
 Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunnel and Tailscale](../self-hosting/tunnels.md).
 
@@ -56,7 +56,7 @@ Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunn
 
 ### Saving anything fails with a 403 (`cross_site`) { #cross-site-403 }
 
-**Symptom:** From each app's next release, pages load but every save, delete or upload in the browser fails with **This change came from a page on another address, so it was refused. If this is the app's own address, set PUBLIC_URL to it on the server.** The server log says `[cross-site] refused POST ... from <address>`.
+**Symptom:** From NoteTrace 1.2.0 and the other apps' next releases, pages load but every save, delete or upload in the browser fails with **This change came from a page on another address, so it was refused. If this is the app's own address, set PUBLIC_URL to it on the server.** The server log says `[cross-site] refused POST ... from <address>`.
 
 **Cause:** The server refuses changes that come from a page on another address. It couldn't tell that the address you opened is its own, because the reverse proxy passes neither the public `Host` nor `X-Forwarded-Host`. This shows over plain http, and over https in older browsers such as Safari before 16.4.
 

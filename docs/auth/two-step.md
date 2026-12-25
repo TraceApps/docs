@@ -1,6 +1,6 @@
 # Two-step sign-in
 
-Two-step sign-in asks for a code from an authenticator app after your password. NutriTrace, LiftTrace, CookTrace and NoteTrace have it from their next releases, and it works the same way in each.
+Two-step sign-in asks for a code from an authenticator app after your password. NoteTrace has it from 1.2.0, and NutriTrace, LiftTrace and CookTrace from their next releases, and it works the same way in each.
 
 It's for accounts that sign in with a password. If you sign in with single sign-on (OIDC), your identity provider handles two-step sign-in, and the app says so in Settings > Profile. API tokens, MCP tokens, the Android app's Use Locally mode (which has no accounts) and Require for Everyone (which waits for the next sign-in) sign nobody out. Turning it on or off yourself, and every reset, signs the account out on every other device: see [below](#other-devices).
 
@@ -18,7 +18,7 @@ The card then shows **On**, when it was turned on, and how many recovery codes a
 
 ### Your other devices { #other-devices }
 
-From the next release, turning two-step sign-in on or off signs your account out on every other browser, phone and watch, so a session someone copied before can't carry on without the code. The device you did it on stays signed in. The others go to the sign-in page, which says they were signed out; sign in there with your password and code. A watch signs in again with your phone. Every reset (by an admin, `RECOVERY_TOKEN` or `npm run reset-2fa`) does the same. See [Signing other devices out](sessions.md#sign-out-everywhere).
+From NoteTrace 1.2.0 and the other apps' next releases, turning two-step sign-in on or off signs your account out on every other browser, phone and watch, so a session someone copied before can't carry on without the code. The device you did it on stays signed in. The others go to the sign-in page, which says they were signed out; sign in there with your password and code. A watch signs in again with your phone. Every reset (by an admin, `RECOVERY_TOKEN` or `npm run reset-2fa`) does the same. See [Signing other devices out](sessions.md#sign-out-everywhere).
 
 ## Signing in
 

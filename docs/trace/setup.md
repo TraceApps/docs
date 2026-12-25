@@ -63,7 +63,7 @@ Every `/api/ai/chat` request goes through a per-user limiter: 60 requests a minu
 
 ## What a reply shows {#reply-steps}
 
-From each app's next release, every reply that looked something up or changed something lists the steps it took right under it, such as "Changed pantry items · 12", with a red mark on a step that failed (hover it for the reason) and how many items in a batch didn't go through ([cooktrace#115](https://github.com/TraceApps/cooktrace/issues/115)). The list is shown with the reply only, not kept in the saved chat history.
+From NoteTrace 1.2.0 and the other apps' next releases, every reply that looked something up or changed something lists the steps it took right under it, such as "Changed pantry items · 12", with a red mark on a step that failed (hover it for the reason) and how many items in a batch didn't go through ([cooktrace#115](https://github.com/TraceApps/cooktrace/issues/115)). The list is shown with the reply only, not kept in the saved chat history.
 
 Some models, often small local ones, write a tool call out as text (`get_pantry()`, a JSON block, a `<tool_call>` tag) instead of calling it, and nothing runs. Trace takes such a call out of the reply and says so under it. A reply that was nothing but that says nothing was done: try again, or pick a model that supports tools (see [Models without tool support](local-llm.md#models-without-tool-support)).
 

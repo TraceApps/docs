@@ -20,7 +20,7 @@ There is nothing to type on the watch, and no separate account. Signing out on t
 
 Installed from the Releases page, the watch app keeps itself on the same release as the phone. When the phone app updates, it tells the watch the next time it opens, and the watch downloads that release's watch app from GitHub.
 
-- **The first time,** the watch has to allow NoteTrace to install apps, once. From the next release, opening NoteTrace on the watch shows **Allow Updates**: tap the check mark, then **Install unknown apps**, scroll down and tap **OK**, and go back: the update installs. On an earlier release, Android shows its own screen instead, and on a Pixel Watch its **Settings** button only opens Settings. Go to **Settings > Apps & notifications > App info > NoteTrace > Advanced > Install unknown apps**, tap **OK**, then open NoteTrace again.
+- **The first time,** the watch has to allow NoteTrace to install apps, once. From 1.2.0, opening NoteTrace on the watch shows **Allow Updates**: tap the check mark, then **Install unknown apps**, scroll down and tap **OK**, and go back: the update installs. On an earlier release, Android shows its own screen instead, and on a Pixel Watch its **Settings** button only opens Settings. Go to **Settings > Apps & notifications > App info > NoteTrace > Advanced > Install unknown apps**, tap **OK**, then open NoteTrace again.
 - **After that,** updates install by themselves while the watch is on its charger, so an update never closes the app while you are using it.
 - **On a watch without that setting,** each update is offered when you open NoteTrace. Cancel it and it's offered again later in the day.
 - **Only forward.** The watch moves to a newer release, never back: if you put an older phone app back, the watch stays where it is until the phone passes it.
@@ -69,7 +69,7 @@ The watch keeps the last lists it loaded, so it opens and works in a shop with n
 - speaking a note, an item, or something to buy
 - finishing a reminder
 
-Each of those says so as you do it ("Note saved", "Reminder set", "Added"), and adds "waiting for a connection" when there's nothing to send it over. The screen says "Offline" or "2 waiting" while that's true, and shows the reason in red if the server refuses. Ticks collapse, so tapping twice sends once, while spoken things never collapse: saying two items gives you two items. From the next release, a tick or reminder done offline counts from when you did it, so an item unticked later on your phone stays unticked.
+Each of those says so as you do it ("Note saved", "Reminder set", "Added"), and adds "waiting for a connection" when there's nothing to send it over. The screen says "Offline" or "2 waiting" while that's true, and shows the reason in red if the server refuses. Ticks collapse, so tapping twice sends once, while spoken things never collapse: saying two items gives you two items. From 1.2.0, a tick or reminder done offline counts from when you did it, so an item unticked later on your phone stays unticked.
 
 The tile and the complication read the same saved copy, so they show something sensible with no connection and no battery cost.
 

@@ -18,6 +18,8 @@ const AI_MODEL_RENAMES = {
   'gemini-3.1-pro': 'gemini-3.1-pro-preview',
   'gemini-3-pro-preview': 'gemini-3.1-pro-preview',
   'gpt-5.6': 'gpt-5.6-sol',
+  'gpt-4o': 'gpt-6-luna',       // from NoteTrace 1.2.0
+  'gpt-4o-mini': 'gpt-6-luna',  // from NoteTrace 1.2.0
 };
 
 // Models Google has shut down: sent as the default instead.
@@ -46,7 +48,7 @@ Two ways.
 
 **In the UI**: `Settings → Trace AI → Model → Custom…`. A free-text input appears. Type any model ID your provider accepts. It's stored verbatim in `user_settings.aiModel` (per-user mode) or `app_config.ai_model` (env-locked, if the admin picked it that way).
 
-**In env**: set `AI_MODEL` to any string the provider accepts. There is no `AI_MODEL_CUSTOM` variable; the sentinel `__custom__` is only meaningful inside the Svelte picker. When you set `AI_MODEL=claude-sonnet-5-5` (or any other real ID), that's what the server uses.
+**In env**: set `AI_MODEL` to any string the provider accepts. There is no `AI_MODEL_CUSTOM` variable; the sentinel `__custom__` is only meaningful inside the Svelte picker. When you set `AI_MODEL=claude-sonnet-5-6` (or any other real ID), that's what the server uses.
 
 If you override to a Gemini ID that's later added to `GEMINI_RETIRED`, the remap will silently start applying. Claude has no retirement set, and OpenAI only the renames above.
 

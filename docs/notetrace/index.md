@@ -6,6 +6,8 @@ The idea is Keep's speed with the pieces Keep leaves out: open it and start typi
 
 ![NoteTrace notes grid with pinned notes, checklists, reminders, and labels](../assets/img/notetrace/01-notes.png)
 
+**[Try the demo](https://traceapps.github.io/notetrace/)**: it runs in your browser with sample notes, no install or account needed. Sharing, sync, Trace and server settings aren't included.
+
 ## Compared to other note apps
 
 NoteTrace isn't trying to be a knowledge base. It's for the notes you jot down and check the same week.

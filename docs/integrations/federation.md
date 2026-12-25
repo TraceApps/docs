@@ -25,7 +25,7 @@ Scopes today (across both apps):
 - `read:recipes` (CT). Read a user's recipes catalog. NutriTrace needs this to pull CT recipes into its Foods search.
 - `write:workouts` (NT). Log workouts into a user's wellness history. LiftTrace needs this.
 - `write:activity`, `write:body-measurements` (NT). External trackers and headless integrations.
-- `read:body-measurements` (NT, from the next release). Read a user's weight and body-composition readings, each source kept separate.
+- `read:body-measurements` (NT, from NoteTrace 1.2.0 and the other apps' next releases). Read a user's weight and body-composition readings, each source kept separate.
 - `shopping` (CT). List, add to, check off, and clear a user's shopping list. NoteTrace needs this for its Shopping page and Send to CookTrace.
 
 Tokens are per-user (not per-instance): the token identifies which account the calls act on. If two family members share one instance and both want federation, they each mint their own token.
@@ -40,7 +40,7 @@ Federation always starts on the app that owns the data by minting a token, then 
 
 **On the client side** (the app pulling or pushing): open Settings, find the section for the other app (**NutriTrace federation** on CookTrace/LiftTrace, **CookTrace** under Food Sources on NutriTrace, **CookTrace** under Integrations on NoteTrace), paste the instance URL and token, click Save. The client hits `/api/v1/me` on the target and echoes back the username on success, or a specific error if the URL is wrong, the token is invalid, or the scopes are missing.
 
-Creating a token on either app asks for the password (and two-step code, when that's on) and when it should expire, from the next release. See [API tokens](../auth/sessions.md#api-tokens).
+Creating a token on either app asks for the password (and two-step code, when that's on) and when it should expire, from NoteTrace 1.2.0 and the other apps' next releases. See [API tokens](../auth/sessions.md#api-tokens).
 
 ## Transport, revocation, rotation
 
