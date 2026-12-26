@@ -60,6 +60,8 @@ On a [shared note](sharing.md), labels are personal: each person sees only the l
 
 A slash in a name nests a label: `Home/Garage` and `Home/Kitchen` show under `Home` in the sidebar and in the label picker, each group folds, and opening `Home` shows notes from `Home` and every label under it. Nesting is only in the name, so it survives export, import, and sync unchanged.
 
+To keep a label's notes off the Notes page, tap the eye beside it in **Edit Labels** (**Hide from Notes**). It covers pinned notes and the labels nested under it, and it follows you to every device. A note with several labels is hidden if any one of them is. Hidden notes still show under their label, in search, and in Reminders and Tasks; the Android notes widget leaves them out too. A line on the Notes page says how many are hidden, and tapping it shows them until you leave the page.
+
 **Settings, Notes, Label Order** sets how labels are listed in the sidebar, the icon rail, the label picker, and search filters, on every device:
 
 - **A to Z** (the default): new labels fall into place.
