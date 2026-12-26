@@ -22,7 +22,7 @@ From the next release. What anyone who hasn't chosen their own starts with; each
 
 | Var | Values |
 |---|---|
-| `DEFAULT_LANGUAGE` | `en` \| `es` \| `it` \| `ru` \| `zh-Hans` |
+| `DEFAULT_LANGUAGE` | `en` \| `es` \| `fr` \| `it` \| `ru` \| `zh-Hans` |
 | `DEFAULT_DATE_FORMAT` | `US` \| `EU` \| `ISO` |
 | `DEFAULT_TIME_FORMAT` | `12h` \| `24h` |
 
