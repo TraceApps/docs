@@ -84,7 +84,7 @@ Meal-slot detection uses your configured meal names from **Settings â†’ Diary â†
 
 ## Scan Label (photo)
 
-Different flow, same LLM pipe. In the food editor, the **Scan Label** button on the Nutrition card lets you photograph a nutrition-facts panel. The image goes to your configured AI provider (base64 over the AI chat endpoint, 12 MB body limit) and every field it extracts (calories, macros, micros, serving size) is filled in one tap.
+Different flow, same LLM pipe. In the food editor, the **Scan Label** button on the Nutrition card lets you photograph a nutrition-facts panel, or pick a photo you already have. The image goes to your configured AI provider (base64 over the AI chat endpoint, 12 MB body limit) and every field it extracts (calories, macros, micros, serving size) is filled in one tap.
 
 Requires a vision-capable model. Claude and OpenAI's vision-tier models work; Gemini's vision models work; for OpenAI-compatible endpoints, use a multimodal model (Llama vision variants, Qwen-VL, and so on).
 

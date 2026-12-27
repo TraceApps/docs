@@ -66,6 +66,10 @@ The details sheet's Nutrition rows are editable directly in Edit mode. Pick a se
 
 For **Recompute From Pantry** to cross the volume-to-mass boundary (a recipe's tsp, tbsp or cups of an item you weigh in grams), each item can carry a **Density** in grams per cup. Set it in the item's sheet in Edit mode, below Serving Size: type it from the package or a kitchen scale, or tap **Look It Up** to fill it from the built-in table of common ingredients (from the next release; before, the sheet had no field for it). A recipe that skips an ingredient for its missing density offers "Set N g/cup" when the table knows the ingredient, and **Set Density** otherwise, which opens the item's sheet at that field.
 
+### Scan Label
+
+With the AI Assistant on and a model that can read pictures, **Scan Label** above the nutrition fields fills them in from a photo of a nutrition label, along with the name, brand and serving size. On a phone or tablet, choose **Camera** to photograph the label or **Gallery** to use a picture you already have, such as a screenshot. A computer opens the file picker right away. Check the values before you save.
+
 ## Barcode scanning
 
 The scanner is native (ML Kit) on Android via `@capacitor-mlkit/barcode-scanning`. In the browser it uses ZXing; if a code won't read, pick html5-qrcode or Quagga2 from the engine picker in the scanner itself, and the browser remembers the choice. Under Settings > Food Sources > Barcode Scanner:

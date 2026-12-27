@@ -21,9 +21,9 @@ Barcodes not in OFF are also fine to keep private: save the food, skip the share
 
 ## Scan Label (AI OCR)
 
-Barcodes only help for packaged products with a scannable code. For everything else (a restaurant menu card, a piece of home baking with a printed nutrition sticker, a foreign product where the barcode is not in OFF), **Scan Label** takes a photo of the actual Nutrition Facts panel and asks your configured AI provider to extract every value.
+Barcodes only help for packaged products with a scannable code. For everything else (a restaurant menu card, a piece of home baking with a printed nutrition sticker, a foreign product where the barcode is not in OFF), **Scan Label** reads a photo of the actual Nutrition Facts panel and asks your configured AI provider to extract every value.
 
-The button lives on the **Nutrition card** inside the food editor. Tap it, snap the label, wait a second or two. Calories, protein, carbs, fat, saturated fat, fiber, sugar, sodium, cholesterol, potassium, calcium, iron, and the other micros NutriTrace tracks all fill in, along with **serving size**. Review, adjust if the OCR misread anything, save.
+The button lives on the **Nutrition card** inside the food editor. Tap it and choose **Camera** to photograph the label or **Gallery** to use a picture you already have, such as a screenshot (a computer opens the file picker right away). Then wait a second or two. Calories, protein, carbs, fat, saturated fat, fiber, sugar, sodium, cholesterol, potassium, calcium, iron, and the other micros NutriTrace tracks all fill in, along with **serving size**. Review, adjust if the OCR misread anything, save.
 
 ### What providers work
 
@@ -38,7 +38,7 @@ If your configured model does not support vision, the Scan Label button hides. S
 
 ### Cost and privacy notes
 
-One scan is one API call. Costs are trivial on the cloud tiers (fractions of a cent per label on Claude / OpenAI / Gemini). On a local model with vision, the cost is your electricity. The photo is sent as-is to the provider you configured; it is not stored server-side beyond the chat history record. If you would prefer no cloud roundtrip at all, run a local vision model through the OpenAI-compatible slot.
+One scan is one API call. Costs are trivial on the cloud tiers (fractions of a cent per label on Claude / OpenAI / Gemini). On a local model with vision, the cost is your electricity. The photo goes to the provider you configured, made smaller first if it is very large; it is not stored server-side beyond the chat history record. If you would prefer no cloud roundtrip at all, run a local vision model through the OpenAI-compatible slot.
 
 ## Related
 

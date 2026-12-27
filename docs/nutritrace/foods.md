@@ -49,7 +49,7 @@ Camera-based scanner that looks products up in Open Food Facts: native `@capacit
 
 ## Scan Label (AI OCR)
 
-When AI Assistant is enabled and configured with a vision-capable model, a **Scan Label** button appears on the Nutrition card in the food editor. Tap it, snap a photo of the actual nutrition label (Nutrition Facts panel or its regional equivalent), and the whole panel is sent to your configured AI provider. Every field it extracts (calories, macros, micros, serving size) is filled in one tap.
+When AI Assistant is enabled and configured with a vision-capable model, a **Scan Label** button appears on the Nutrition card in the food editor. Tap it, then take a photo of the actual nutrition label or pick one you already have (Nutrition Facts panel or its regional equivalent), and the whole panel is sent to your configured AI provider. Every field it extracts (calories, macros, micros, serving size) is filled in one tap.
 
 Photo goes over the AI chat pipe as base64 (12 MB body limit, `server/index.js:76`). Works with Claude, OpenAI, Gemini, and any OpenAI-compatible endpoint that supports vision (Ollama with a multimodal model, vLLM, and so on). See [Trace in NutriTrace](trace.md).
 
