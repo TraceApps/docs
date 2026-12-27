@@ -48,6 +48,7 @@ Until you pick them (from the next release), the language and the date and time 
 - **Show calorie estimate** overlays estimated kcal per session.
 - **Auto-fill last weights** prefill new sets from the last completed working set.
 - **Completion summary** show the 1080x1350 share card on workout finish.
+- **Finish Workout Automatically** (from the next release, on by default) ends the workout when you tick the last set. Turn it off if you add exercises as you go: the workout, its timer and its summary then wait for **Finish Workout**. The watch always ends it on the last set.
 - **Auto-collapse completed exercises**, **Auto-name workouts**, **Reorder method** drag handle or arrow buttons, **Confirm before removing**.
 - **Auto-generate warm-up sets** insert a ramp for each working set. Generator in `src/lib/workout.js`.
 - **Track RPE per set** show the RPE column on every set row.
@@ -112,10 +113,11 @@ Inline block near the top of Settings on the native app. Shows Connected, URL, L
 
 ### Backup and restore
 
-- **Full backup** create, download, restore, delete, upload-restore (server mode only, admin).
+- **Full backup** create, download, restore, delete, upload-restore (with a server, admin). From the next release, restoring on another server that already has an exercise library matches your exercises to it, so workouts keep the right ones.
+- **Create Backup** and **Restore from File** (from the next release, Android app without a server). A backup is one `.json` file in `Documents/lifttrace-backups`, next to the scheduled ones, and the share sheet opens so you can keep a copy off the phone. It has your workouts, programs, exercises, body stats, cardio, settings and pictures, but no API keys or passwords, so enter those again on a new phone. A restore replaces what's on the phone. On Android 10 and older, allow access to files the first time Android asks.
 - **Auto-backup schedule** off / daily / weekly / monthly plus time and retention count (all modes). From the next release the server schedule's time is on the clock of the browser that set it, with its time zone shown; see [Scheduled backups](../self-hosting/scheduled-backups.md).
 - **Clear all settings** wipes preferences (destructive).
-- **Clear all data** wipes workouts and body stats (destructive).
+- **Clear All Data** deletes your workouts, cardio sessions, programs, body stats, excused days and chat history. Your settings and exercises stay. It can't be undone.
 
 ### Import Workouts
 

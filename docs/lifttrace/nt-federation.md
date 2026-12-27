@@ -6,7 +6,7 @@ For the high-level story and the token model shared across the apps, see [Federa
 
 ## What LiftTrace sends
 
-On workout completion (finishing the last set and marking the session done), LiftTrace posts one summary object per workout:
+On workout completion (when the workout finishes, on its last set or with **Finish Workout**), LiftTrace posts one summary object per workout:
 
 - **Date** (`YYYY-MM-DD`).
 - **Workout name** (free text, e.g. "Push day").
