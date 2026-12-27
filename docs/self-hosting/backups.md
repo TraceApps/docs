@@ -54,7 +54,7 @@ Per-user, not admin-only. CookTrace, NoteTrace and NutriTrace can save a JSON fi
 - **CookTrace**: recipes with their versions and comments, pantry, cook diary, shopping, cookbooks, categories, units, Trace chat, settings. No pictures, passwords or keys. Up to v1.4.1 a server's export held only settings, so make a new one from 1.5.0 on ([details](../cooktrace/import.md#portable-json-export-and-import)).
 - **LiftTrace**: has no JSON export. Use a Full Backup, or on a phone without a server, Create Backup.
 - **NoteTrace**: your own notes with their checklists, labels, reminders and versions, Trace chat, settings. No pictures, files, tokens or keys. Up to v1.2.0 a server's export held only settings, so make a new one after updating ([details](../notetrace/import-export.md#portable-json)).
-- **NutriTrace**: food diary, foods, meals, wellness, body-composition history, streaks.
+- **NutriTrace**: food diary with body measurements, foods, meals, recipes, activities, fasts, settings. No pictures or wellness data, and from the next release no keys or passwords ([details](../nutritrace/settings.md#backup-and-restore)).
 
 The JSON is documented and stable enough to migrate between instances or to a fresh install. It is **not** a system backup: OIDC providers, SMTP config, admin roles, and other users' data are excluded by design. Treat it as an escape hatch for a single user's data rather than a disaster-recovery mechanism.
 
