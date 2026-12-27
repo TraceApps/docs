@@ -66,7 +66,7 @@ Local model choice is a real trade-off; the app doesn't hide it. A rough guide:
 
 - **7-8B parameters** (Llama 3.1 8B, Qwen 2.5 7B, Mistral 7B): fine for chat, natural-language logging, summaries. Runs on a modern laptop CPU in a pinch, and comfortably on an 8 GB GPU. Tool-use quality is inconsistent; Trace's tool loop will sometimes give up or repeat itself.
 - **13-14B** (Qwen 2.5 14B, Phi 4): the practical minimum for reliable tool use across Trace's schemas. Needs a 12 GB+ GPU for a good experience.
-- **32B+** (Qwen 2.5 32B, Llama 3.3 70B via a smaller quant): tool-use quality starts to approach GPT-4o-mini. Realistically wants a 24 GB GPU or a serious workstation.
+- **32B+** (Qwen 2.5 32B, Llama 3.3 70B via a smaller quant): tool-use quality starts to approach the small cloud models. Realistically wants a 24 GB GPU or a serious workstation.
 
 If Trace's tools misbehave on a small local model, look at `feedback_ai_unreliable_tool_routing` in the CookTrace / LiftTrace / NutriTrace repos: the pattern is to pre-compute the value in `buildContext()` and inject it as a labeled system-prompt line rather than counting on the model to route a tool call correctly.
 

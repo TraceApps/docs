@@ -4,7 +4,7 @@ Google retires Gemini models on a rolling schedule. An `AI_MODEL` value that was
 
 ## How the remap works
 
-Each app keeps the same three structures in two places, the app (`src/lib/aiChat.js`) and the server (`server/routes/ai.js`), and a test keeps the copies identical. NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later:
+Each app keeps the same three structures in two places, the app (`src/lib/aiChat.js`) and the server (`server/routes/ai.js`), and a test keeps the copies identical. NutriTrace 1.4.0, NoteTrace 1.1.0 and LiftTrace 1.4.0 and later, and CookTrace from 1.5.0 (its server copy is `server/lib/ai-models.js`):
 
 ```js
 const AI_DEFAULT_MODELS = {
@@ -18,8 +18,8 @@ const AI_MODEL_RENAMES = {
   'gemini-3.1-pro': 'gemini-3.1-pro-preview',
   'gemini-3-pro-preview': 'gemini-3.1-pro-preview',
   'gpt-5.6': 'gpt-5.6-sol',
-  'gpt-4o': 'gpt-6-luna',       // from NoteTrace 1.2.0
-  'gpt-4o-mini': 'gpt-6-luna',  // from NoteTrace 1.2.0
+  'gpt-4o': 'gpt-6-luna',       // from NoteTrace 1.2.0, the others 1.5.0
+  'gpt-4o-mini': 'gpt-6-luna',  // from NoteTrace 1.2.0, the others 1.5.0
 };
 
 // Models Google has shut down: sent as the default instead.
@@ -28,11 +28,11 @@ const GEMINI_RETIRED = new Set([ /* see the list below */ ]);
 
 A saved config pointing at `gemini-2.0-flash` silently runs against `gemini-3.8-flash` instead, and one pointing at `gpt-5.6` runs against `gpt-5.6-sol`. Nothing changes in your `app_config` row or `AI_MODEL` env var; the swap happens per request. It applies on every path: a personal key calling the provider from the browser or the app, and the server's own proxy, relay and voice-note transcription when Trace is set by env vars. OpenAI-compatible endpoints (`oai-compat`) are never remapped: they name their own models. In **Settings, Trace**, a renamed model shows under its new name.
 
-CookTrace gets the same lists in its next release; until then it remaps only the four Gemini IDs from the 1.5 and 2.0 generations, as LiftTrace did before 1.4.0.
+CookTrace has the same lists from 1.5.0; before that it remaps only the four Gemini IDs from the 1.5 and 2.0 generations, as LiftTrace did before 1.4.0.
 
 ## Currently retired Gemini IDs
 
-Shut down per [Google's deprecations page](https://ai.google.dev/gemini-api/docs/deprecations), as of 2026-10-11:
+Shut down per [Google's deprecations page](https://aistudio.google.com/docs/deprecations), as of 2026-12-27:
 
 - `gemini-1.5-flash`, `gemini-1.5-pro`
 - `gemini-2.0-flash`, `gemini-2.0-flash-001`, `gemini-2.0-flash-lite`, `gemini-2.0-flash-lite-001`, `gemini-2.0-flash-lite-preview`, `gemini-2.0-flash-lite-preview-02-05`
@@ -54,7 +54,7 @@ If you override to a Gemini ID that's later added to `GEMINI_RETIRED`, the remap
 
 ## Current defaults per provider
 
-| Provider | NutriTrace 1.4.0, NoteTrace 1.1.0, LiftTrace 1.4.0 and later | CookTrace (until its next release) |
+| Provider | NutriTrace 1.4.0, NoteTrace 1.1.0, LiftTrace 1.4.0, CookTrace 1.5.0 and later | CookTrace 1.4.1 and earlier |
 | -------- | ------------------------------------------- | ----------------------------------------------- |
 | Claude   | `claude-haiku-5-5`                          | `claude-haiku-4-5-20251001`                     |
 | OpenAI   | `gpt-5.6-luna`                              | `gpt-5.6-luna`                                  |

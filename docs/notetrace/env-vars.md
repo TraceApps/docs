@@ -27,7 +27,7 @@ NoteTrace reads the same shared variables as the other Trace apps (`PORT`, `BASE
 
 | Env var | Default | Purpose |
 | --- | --- | --- |
-| `AI_TRANSCRIBE_MODEL` | provider default | Speech-to-text model for [voice notes](voice-notes.md#transcripts) when Trace is set by env vars: `gpt-4o-mini-transcribe` on OpenAI, `whisper-1` on an OpenAI-compatible server. Gemini uses `AI_MODEL`. Whisper-style models give timestamped transcripts. |
+| `AI_TRANSCRIBE_MODEL` | provider default | Speech-to-text model for [voice notes](voice-notes.md#transcripts) when Trace is set by env vars: `gpt-transcribe` on OpenAI (`gpt-4o-mini-transcribe` before NoteTrace 1.3.0), `whisper-1` on an OpenAI-compatible server. Gemini uses `AI_MODEL`. Whisper-style models give timestamped transcripts. |
 
 ## Audio
 

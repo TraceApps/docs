@@ -64,10 +64,12 @@ When the provider gives times, the transcript is a list of timestamped lines. Ta
 
 | Provider | Transcription | Timestamps |
 |---|---|---|
-| OpenAI | `gpt-4o-mini-transcribe` by default | With `whisper-1` set as the **Transcription Model** (the `gpt-4o` models return text only) |
+| OpenAI | `gpt-transcribe` by default | With `whisper-1` set as the **Transcription Model**, until February 26, 2027 (`gpt-transcribe` returns text only) |
 | Gemini | Your chosen Gemini model | Yes |
 | OpenAI-compatible (Speaches, LocalAI, and other Whisper servers) | `whisper-1` by default | Yes, when the server supports `verbose_json` |
 | Claude | No; Claude can't transcribe audio | |
+
+OpenAI shuts down `whisper-1` and its `gpt-4o` speech models on February 26, 2027. From NoteTrace 1.3.0, `gpt-transcribe` is the default on OpenAI and a saved `gpt-4o` one is sent as it; `whisper-1` stays if you chose it until that day, then is sent as `gpt-transcribe` too. NoteTrace 1.2.0 and earlier use `gpt-4o-mini-transcribe` by default: update before that day, or set the Transcription Model to `gpt-transcribe`. Your own Whisper server isn't affected. For timestamps after that day, use Gemini or your own Whisper server.
 
 ### Long recordings
 

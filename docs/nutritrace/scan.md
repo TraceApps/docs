@@ -30,7 +30,7 @@ The button lives on the **Nutrition card** inside the food editor. Tap it and ch
 Scan Label sends a base64 image over the AI chat endpoint (`POST /api/ai/chat`), which is capped at 12 MB per request (`server/index.js:76`). The provider has to support vision:
 
 - **Claude**: any of the vision-capable models.
-- **OpenAI**: `gpt-4o` and successors.
+- **OpenAI**: `gpt-5.6-luna` (the default), `gpt-6-luna` and other models that take pictures.
 - **Gemini**: any of Google's multimodal models.
 - **OpenAI-compatible endpoints**: any multimodal model your endpoint serves (Ollama with Llama-vision variants, Qwen-VL through vLLM, LM Studio with a vision model loaded, and so on).
 

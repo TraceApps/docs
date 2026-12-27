@@ -70,11 +70,11 @@ Chat turns persist per-user in the `ai_chat_history` table. The last 100 turns l
 Trace works with:
 
 - **Anthropic Claude** (default provider on new installs).
-- **OpenAI** (GPT-5.6 and GPT-4o models, custom).
+- **OpenAI** (GPT-5.6 models and GPT-6 Luna, custom).
 - **Google Gemini** (shut-down IDs switch to the default at request time).
 - **OpenAI Compatible** for Ollama, LM Studio, LocalAI, vLLM, llama.cpp, DeepSeek, Groq, Together AI, and OpenRouter.
 
-The models each one lists, and the defaults, are on [Trace models](../trace/models.md); CookTrace's next release brings the same lists as the other apps.
+The models each one lists, and the defaults, are on [Trace models](../trace/models.md); CookTrace has the same lists as the other apps from 1.5.0.
 
 Choose your provider under Settings > AI Assistant. The **Custom model** sentinel (`__custom__`) lets you type any model ID for Claude, OpenAI, or Gemini when the preset list gets stale. When the operator locks the AI config via `AI_*` env vars, the UI fields disable and Trace's requests go through the server (`POST /api/ai/relay`), which adds the key and model, so the browser never sees the key. Trace's tools still run in the app, as with your own key. See [Trace setup](../trace/setup.md) for the full walkthrough.
 

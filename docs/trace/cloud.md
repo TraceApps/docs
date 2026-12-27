@@ -4,7 +4,7 @@ Three cloud providers are wired in: Anthropic Claude, OpenAI, and Google Gemini.
 
 The setup flow is the same for all three: `Settings → Trace AI`, pick the provider, paste the key, pick a model, Save. For the env-locked variant (one config for everyone), see [Setting up Trace](setup.md).
 
-The model lists were checked against each vendor's model and deprecation pages on 2026-12-25. NoteTrace 1.2.0 and later has the lists below. NutriTrace 1.4.0 and LiftTrace 1.4.0 and later have the same defaults with the models before these (Claude Sonnet 5.5, Opus 5.5 and Fable 5.1, and GPT-4o and GPT-4o mini as well); CookTrace gets them in its next release (until then its Claude default is `claude-haiku-4-5-20251001` and its Gemini default is `gemini-3.6-flash`). A model you already chose keeps working: one that isn't in the picker any more shows as a custom model.
+The model lists were checked against each vendor's model and deprecation pages on 2026-12-27. NoteTrace 1.2.0 and NutriTrace, LiftTrace and CookTrace 1.5.0 and later have the lists below. NutriTrace 1.4.0 and LiftTrace 1.4.0 have the same defaults with the models before these (Claude Sonnet 5.5, Opus 5.5 and Fable 5.1, and GPT-4o and GPT-4o mini as well); CookTrace 1.4.1 and earlier have older ones (the Claude default is `claude-haiku-4-5-20251001` and its Gemini default is `gemini-3.6-flash`). A model you already chose keeps working: one that isn't in the picker any more shows as a custom model.
 
 ## Anthropic Claude
 
@@ -30,7 +30,7 @@ Get a key from the [OpenAI platform dashboard](https://platform.openai.com/api-k
 
 Default model: `gpt-5.6-luna` (fast, cheap).
 
-Picker also includes `gpt-6-luna` (fast, cheapest), `gpt-5.6-terra` (balanced) and `gpt-5.6-sol` (most capable). The GPT-6 models above Luna aren't listed: Trace calls tools through Chat Completions, which OpenAI doesn't offer in full for them. A saved `gpt-5.6` is sent as `gpt-5.6-sol`, the model it stands for. OpenAI shuts GPT-4o and GPT-4o mini down on January 14, 2027; from NoteTrace 1.2.0 a saved one is sent as `gpt-6-luna`, the replacement OpenAI names.
+Picker also includes `gpt-6-luna` (fast, cheapest), `gpt-5.6-terra` (balanced) and `gpt-5.6-sol` (most capable). The GPT-6 models above Luna aren't listed: Trace calls tools through Chat Completions, which OpenAI doesn't offer in full for them. A saved `gpt-5.6` is sent as `gpt-5.6-sol`, the model it stands for. OpenAI shuts GPT-4o and GPT-4o mini down on January 14, 2027; from NoteTrace 1.2.0 and NutriTrace, LiftTrace and CookTrace 1.5.0 a saved one is sent as `gpt-6-luna`, the replacement OpenAI names.
 
 Env config:
 

@@ -49,7 +49,7 @@ Transcription needs a provider that accepts audio:
 
 | Provider | Transcription | Timestamps |
 |---|---|---|
-| OpenAI | Yes (`gpt-4o-mini-transcribe` by default) | With `whisper-1` as the Transcription Model |
+| OpenAI | Yes (`gpt-transcribe` by default) | With `whisper-1` as the Transcription Model, [until February 26, 2027](voice-notes.md#transcripts) |
 | Gemini | Yes (your chosen Gemini model) | Yes |
 | OpenAI-compatible | Yes, when the server has a Whisper-style `/v1/audio/transcriptions` endpoint (`whisper-1` by default), such as Speaches or LocalAI | When the server supports `verbose_json` |
 | Claude | No; Claude can't transcribe audio | |

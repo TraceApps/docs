@@ -34,7 +34,7 @@ The provider dropdown is the same in every Trace app:
 | Provider      | `AI_PROVIDER` value | Notes                                                                                       |
 | ------------- | ------------------- | ------------------------------------------------------------------------------------------- |
 | Claude        | `claude`            | Anthropic API. Best tool-use quality.                                                       |
-| OpenAI        | `openai`            | GPT-4o family.                                                                              |
+| OpenAI        | `openai`            | GPT-5.6 models and GPT-6 Luna.                                                              |
 | Gemini        | `gemini`            | Google AI Studio API.                                                                       |
 | OpenAI-compat | `oai-compat`        | Ollama, LM Studio, vLLM, LocalAI, DeepSeek, Groq, anything speaking the OpenAI `/v1/chat/completions` shape. |
 
