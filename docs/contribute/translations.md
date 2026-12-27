@@ -38,7 +38,7 @@ Current locale coverage (2026-10-16):
 
 | App | Locales in tree |
 |-----|-----------------|
-| CookTrace  | `en`, `es`, `fr`, `it`, `sv` |
+| CookTrace  | `en`, `es`, `fr`, `it`, `sv`, `ru` |
 | LiftTrace  | `en`, `es`, `it`, `ru`, `zh-Hans` |
 | NoteTrace  | `en` |
 | NutriTrace | `cs`, `de`, `en`, `es`, `fr`, `nb`, `pl`, `pt_BR`, `ru`, `zh_Hans` |
