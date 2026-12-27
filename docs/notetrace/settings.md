@@ -97,7 +97,7 @@ Google Keep, Evernote, Memos, Blinko, and Markdown import, and Markdown export. 
 
 ### Backup
 
-Full backups, scheduled auto-backups (admin), restore from a zip, and the portable JSON export. On Android local mode, a local backup zip. See [Backups and restore](../self-hosting/backups.md).
+Full backups, scheduled auto-backups (admin), restore from a zip, and the [portable JSON export](import-export.md#portable-json). On Android local mode, a local backup zip. See [Backups and restore](../self-hosting/backups.md).
 
 A full backup holds everything the server keeps: accounts and their settings, notes with their checklist items, labels, attachments, version history and sharing, Trace chats, OIDC providers and links, pending invitations, API tokens, webhooks, and the uploads folder (images, voice notes, drawings, and files). Left out on purpose: sign-ins in progress, password reset tokens, the notification log, and the link preview cache, all of which are short-lived or refill themselves.
 

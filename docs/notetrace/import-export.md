@@ -146,3 +146,17 @@ updated: "2026-09-12T14:30:00Z"
 Notes shared with you also carry `shared_by`. On Android the zip opens the share sheet so you can save it to Files or send it somewhere; in a browser it downloads.
 
 The Markdown export is for portability. For a complete copy of your server, including accounts, settings, sharing, and version history, use a [full backup](../self-hosting/backups.md).
+
+## Portable JSON {#portable-json}
+
+Under **Settings, Backup & Restore**, for moving your own notes to another account, another server, or a phone without a server.
+
+- **Export JSON** saves your notes in one file, with their checklists, labels, colors, reminders and earlier versions, archived notes and the trash too, plus your Trace chat and settings. Notes other people share with you, public links, tokens and keys (an AI key, a push token) stay out of it. So do pictures, voice notes and other files; only a file made by the Android app without a server holds them.
+- **Import JSON** adds a file to what you have. Nothing is erased or changed: a note already here stays as it is, also if you've edited it since, so importing the same file twice adds nothing the second time. A note you deleted for good comes back; one in your Trash stays there, and the result says so. A note you both renamed and edited after importing it into another account can come in again beside it.
+
+Settings in the file replace yours, except note templates, which are added to the ones you have, and your own note order and choice of watch notes, which aren't in the file. A service address in the file (Gotify, ntfy, a custom AI provider) is left out while a token or key of yours is saved for that service.
+
+A picture or file is kept only if it's still on the server you import on. The result says how many were left out. What was said in a voice note comes along as text, if it was transcribed. To bring a phone's pictures and files to a server, connect the phone to the server instead of importing its file there. A file can be up to 64 MB; a reverse proxy in front may allow less.
+
+!!! warning "Exports made with v1.2.0 or earlier"
+    On a server, Export JSON saved only your settings up to v1.2.0: the file has no notes in it, and Import JSON says so. Export again after updating. A file the Android app made without a server does hold your notes, and can also hold tokens and keys, so don't pass those on.

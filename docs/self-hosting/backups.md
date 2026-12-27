@@ -49,10 +49,11 @@ Setting any of the three env-locks the tile in Settings, so admins can no longer
 
 ## Layer 3: portable JSON export
 
-Per-user, not admin-only. Every app has Settings, Data Export where you can download a JSON snapshot of your own diary, workouts, recipes, and settings. The exact scope depends on the app:
+Per-user, not admin-only. CookTrace, NoteTrace and NutriTrace can save a JSON file of your own data under Settings, Backup & Restore. What's in it depends on the app:
 
-- **CookTrace**: recipes, pantry, cook diary, shopping, cookbooks.
-- **LiftTrace**: workouts, programs, PRs, body stats.
+- **CookTrace**: recipes with their versions and comments, pantry, cook diary, shopping, cookbooks, categories, units, Trace chat, settings. No pictures, passwords or keys. Up to v1.4.1 a server's export held only settings, so make a new one from 1.5.0 on ([details](../cooktrace/import.md#portable-json-export-and-import)).
+- **LiftTrace**: has no JSON export. Use a Full Backup, or on a phone without a server, Create Backup.
+- **NoteTrace**: your own notes with their checklists, labels, reminders and versions, Trace chat, settings. No pictures, files, tokens or keys. Up to v1.2.0 a server's export held only settings, so make a new one after updating ([details](../notetrace/import-export.md#portable-json)).
 - **NutriTrace**: food diary, foods, meals, wellness, body-composition history, streaks.
 
 The JSON is documented and stable enough to migrate between instances or to a fresh install. It is **not** a system backup: OIDC providers, SMTP config, admin roles, and other users' data are excluded by design. Treat it as an escape hatch for a single user's data rather than a disaster-recovery mechanism.

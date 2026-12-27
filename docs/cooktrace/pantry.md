@@ -89,7 +89,7 @@ Long-press the app icon and choose **Scan to Pantry** to open the Pantry with th
 
 ## Open Food Facts
 
-Free, no key. Enable under Settings > Food Sources > Open Food Facts. Optional fields:
+Free, no key. Enable under Settings > Food Sources > Open Food Facts. Search by product, by brand, or both together: "silk almond milk" finds Silk's (from the next release; before it, a brand in the search found little). Optional fields:
 
 - **Search Language** and **Search Country** for locale-appropriate results. Any language other than English also matches English names, so a product named only in English still shows up. From the next release the language list includes Ukrainian and the country lists include Ukraine; before it, Open Food Facts ignored the Search Language and name searches were always in English. If Open Food Facts refuses the country filter, the search runs again without it and a line above the results says they're from every country. A search that Open Food Facts, USDA or NutriTrace doesn't answer says it couldn't search, rather than showing no results.
 - **Upload Country** for the "Share to OFF" flow.

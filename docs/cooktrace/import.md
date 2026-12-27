@@ -114,8 +114,13 @@ Separate from recipe import, `SettingsImportFromNT.svelte` (under Settings > Nut
 
 Under Settings > Backup & Restore:
 
-- **Export JSON** dumps everything the API can round-trip (recipes, pantry, categories, tags, cookbooks, settings), no images. Payload cap 25 MB on `POST /api/data/import`.
-- **Import JSON** merges into the current account (does not wipe).
+- **Export JSON** saves everything of yours in one file: recipes with their versions and comments, categories, pantry, custom units, cookbooks, diary, shopping list, Trace chat and settings. Pictures aren't in it, and neither are passwords, tokens and keys (an AI key, a push token) or public recipe links.
+- **Import JSON** adds a file to what you have. Nothing is erased or changed: what's already there is left as it is, also if you've edited it since, so importing the same file twice adds nothing the second time. Something you deleted since comes back. Settings in the file replace yours.
+
+It works between servers, between accounts, and between a server and the Android app's Use Locally mode, both ways. A picture on the web still shows after an import; one on the old server shows only if you import on that same server. A phone's own file holds its pictures, but a server doesn't take them from it: connect the phone to the server to bring them. Comments you left on someone else's recipe aren't imported, and a service address in the file (Gotify, ntfy, NutriTrace, a custom AI provider) is left out while a token or key of yours is saved for that service. A file can be up to 64 MB; a reverse proxy in front may allow less.
+
+!!! warning "Exports made before v1.5.0"
+    On a server, Export JSON saved only your settings up to v1.4.1: the file has no recipes, pantry or diary in it, and Import JSON says so. Export again after updating.
 
 For whole-instance moves (including images), use **Full Backup** instead. That path zips DB and uploads together and is admin-only. See the [backups guide](../self-hosting/backups.md).
 
