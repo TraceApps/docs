@@ -101,7 +101,9 @@ Full backups, scheduled auto-backups (admin), restore from a zip, and the [porta
 
 A full backup holds everything the server keeps: accounts and their settings, notes with their checklist items, labels, attachments, version history and sharing, Trace chats, OIDC providers and links, pending invitations, API tokens, webhooks, and the uploads folder (images, voice notes, drawings, and files). Left out on purpose: sign-ins in progress, password reset tokens, the notification log, and the link preview cache, all of which are short-lived or refill themselves.
 
-The Android local backup (local mode) holds the same note data from the device: notes, checklist items, labels, attachments, version history, settings, and Trace chats, plus the files themselves. Sync bookkeeping stays on the device.
+The Android local backup (local mode) holds the same note data from the device: notes, checklist items, labels, attachments, version history, settings, and Trace chats, plus the files themselves. API keys, passwords and tokens are left out, and sync bookkeeping stays on the device. See [On a phone without a server](../self-hosting/backups.md#on-a-phone-without-a-server).
+
+**Clear All Data** deletes your notes, labels and Trace chat, and keeps settings and credentials. **Clear All Settings** resets preferences, credentials and API keys, and keeps your notes.
 
 ### Updates
 

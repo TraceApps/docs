@@ -113,9 +113,9 @@ Deep dives: [Apprise](../integrations/apprise.md), [Gotify](../integrations/goti
 - **Full Backup** (admin only, server mode): Create Backup, Upload & Restore, table of existing backups with Download / Restore / Delete.
 - **Scheduled Backup** (env-lockable): Cadence Off/Daily/Weekly/Monthly, Time of Day (on the clock of the browser that set it, with its time zone shown under it and the next run beside it, from the next release), Retention Count.
 - **Portable JSON Export**: Export JSON (all of your data, without pictures, passwords or keys), Import JSON (adds to what you have). See [Portable JSON export and import](import.md#portable-json-export-and-import).
-- **Local Full Backup** (Android local mode only): self-contained zip with base64-inlined images for phone-to-phone transfer.
+- **Export Backup ZIP** and **Restore From ZIP** (Android, without a server, from 1.5.0): everything on the phone in one file, pictures and settings included, without keys or passwords. A restore replaces what's on the phone. See [On a phone without a server](../self-hosting/backups.md#on-a-phone-without-a-server).
 - **Local Backup Schedule** (Android): device-side, persisted in `localStorage`.
-- **Danger Zone**: Clear all data, Clear all settings.
+- **Danger Zone**: **Clear All Data** deletes your recipes with their history and comments, pantry items, cook diary, shopping list, cookbooks and Trace chat; settings, credentials, categories, units and Kitchens stay. **Clear All Settings** resets preferences, credentials and API keys, and keeps your data.
 
 Deep dive: [Backups](../self-hosting/backups.md), [Scheduled backups](../self-hosting/scheduled-backups.md).
 
