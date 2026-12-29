@@ -69,7 +69,7 @@ The name is what links to the pantry. With **Link Ingredients to Pantry** on, ea
 
 The `PhotoImportDialog` (also accessible via the `create_recipe` tool that Trace calls) takes a picture of a printed recipe, a handwritten card, or a phone screenshot and returns a filled-in recipe you can review before saving. Trace does the OCR and structuring in one pass, so you need a configured AI provider.
 
-The system prompt is tuned to preserve ingredient groupings ("Dough" vs "Sauce"), pick up per-step timing, and keep quantities as-written rather than rounding.
+The system prompt is tuned to preserve ingredient groupings ("Dough" vs "Sauce"), pick up per-step timing, and keep quantities as-written rather than rounding. The recipe stays in its own language. That goes for file, PDF, cookbook and Smart web page imports too (from the next release).
 
 ## Bulk zip import
 
