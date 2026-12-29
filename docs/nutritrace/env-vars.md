@@ -33,7 +33,7 @@ Setting any of these locks the corresponding UI field for all users. UI shows a 
 | `AI_PROVIDER` | `claude` / `openai` / `gemini` / `oai-compat`. |
 | `AI_API_KEY` | Provider API key. Required for `claude`, `openai` and `gemini`; optional for `oai-compat`, for a server that needs none (Ollama, LM Studio). |
 | `AI_MODEL` | Model id. **Required** when `AI_PROVIDER=oai-compat`; optional otherwise (defaults to the provider's current recommended model). |
-| `AI_BASE_URL` | Endpoint URL. **Required** when `AI_PROVIDER=oai-compat` (Ollama, LM Studio, LocalAI, vLLM, llama.cpp, DeepSeek, Groq, Together, Mistral, OpenRouter, and so on). From the next release it works with or without `/v1` on the end, or as the whole `/v1/chat/completions` address. |
+| `AI_BASE_URL` | Endpoint URL. **Required** when `AI_PROVIDER=oai-compat` (Ollama, LM Studio, LocalAI, vLLM, llama.cpp, DeepSeek, Groq, Together, Mistral, OpenRouter, and so on). From 1.5.0 it works with or without `/v1` on the end, or as the whole `/v1/chat/completions` address. |
 
 When any AI env var is set, the server proxies AI calls; the API key never touches the browser. Without env-lock, the browser calls the provider directly with the user's own key.
 
@@ -46,8 +46,8 @@ Read in `server/lib/off-local.js`.
 | `OFF_LOCAL_DB` | In-container path to the Parquet or DuckDB file (e.g. `/data/off-mirror/off.parquet`). Presence enables the mirror. |
 | `OFF_LOCAL_ONLY` | `1` (or `true`) = air-gap; refuse the public OFF API entirely. Empty, `0`, `false`, `no` or `off` is off. |
 | `OFF_LOCAL_URL` | Override the download source. Defaults to the Hugging Face `food.parquet`. |
-| `OFF_LOCAL_COUNTRIES` | From the next release. Keep only the products sold in these countries when the mirror downloads (a regional mirror): Open Food Facts country names or tags, comma-separated, such as `United States` or `en:united-states,en:canada`. For one country the file is about a tenth of the size and searches are much faster. Empty keeps the whole world. |
-| `OFF_LOCAL_FILTER_MEMORY` | From the next release. Memory cap for the regional filter step, such as `1GB`. Default `2GB`; the rest spills to disk beside the mirror. |
+| `OFF_LOCAL_COUNTRIES` | From 1.5.0. Keep only the products sold in these countries when the mirror downloads (a regional mirror): Open Food Facts country names or tags, comma-separated, such as `United States` or `en:united-states,en:canada`. For one country the file is about a tenth of the size and searches are much faster. Empty keeps the whole world. |
+| `OFF_LOCAL_FILTER_MEMORY` | From 1.5.0. Memory cap for the regional filter step, such as `1GB`. Default `2GB`; the rest spills to disk beside the mirror. |
 | `OFF_LOCAL_DB_HOST_PATH` | Compose-only var used as the host side of the bind-mount default (`${OFF_LOCAL_DB_HOST_PATH:-./off-mirror}:/data/off-mirror`). |
 
 See [Open Food Facts](off.md) for the full walkthrough (~7-8 GB download, refresh schedule, ODbL banner).
@@ -78,7 +78,7 @@ Update checks are off on a fresh install until someone says yes: the setup wizar
 
 ## Defaults for everyone
 
-From the next release. What anyone who hasn't chosen their own starts with; each one set is locked in Settings > Users > [Defaults for Everyone](settings.md#defaults-for-everyone). Without them, each device's region decides. Values match without regard to case, and a language with a region (`fr-CA`) is its language. An unknown value is ignored, with a warning in the log. There are no defaults for the body units: goals are numbers in each account's unit.
+From 1.5.0. What anyone who hasn't chosen their own starts with; each one set is locked in Settings > Users > [Defaults for Everyone](settings.md#defaults-for-everyone). Without them, each device's region decides. Values match without regard to case, and a language with a region (`fr-CA`) is its language. An unknown value is ignored, with a warning in the log. There are no defaults for the body units: goals are numbers in each account's unit.
 
 | Var | Values |
 |---|---|
@@ -103,7 +103,7 @@ Setting any of these puts the container in "env-configured backup" mode; the adm
 
 ## What is NOT NutriTrace-specific
 
-For reference, these are the shared cross-Trace-app env vars covered on the [Environment reference](../self-hosting/env-vars.md) page and not repeated here: `DB_PATH`, `UPLOADS_PATH`, `PORT`, `BASE_URL`, `PUBLIC_URL` (also the app's own address when, from the next release, the server refuses changes sent from other sites' pages; see [If changes are refused](../getting-started/reverse-proxy.md#cross-site-refused)), `LOG_LEVEL`, `NODE_ENV`, `JWT_SECRET`, `TOKEN_ENC_KEY`, `RECOVERY_TOKEN`, `INSECURE_COOKIES`, `FRAME_ANCESTORS`, `MAX_SESSION_HOURS`, `SMTP_*`, `OIDC_*`.
+For reference, these are the shared cross-Trace-app env vars covered on the [Environment reference](../self-hosting/env-vars.md) page and not repeated here: `DB_PATH`, `UPLOADS_PATH`, `PORT`, `BASE_URL`, `PUBLIC_URL` (also the app's own address when, from 1.5.0, the server refuses changes sent from other sites' pages; see [If changes are refused](../getting-started/reverse-proxy.md#cross-site-refused)), `LOG_LEVEL`, `NODE_ENV`, `JWT_SECRET`, `TOKEN_ENC_KEY`, `RECOVERY_TOKEN`, `INSECURE_COOKIES`, `FRAME_ANCESTORS`, `MAX_SESSION_HOURS`, `SMTP_*`, `OIDC_*`.
 
 ## Related
 

@@ -33,7 +33,7 @@ Earlier versions saved a food added from USDA with a serving size other than 100
 
 ### Household units
 
-From the next release, a generic USDA food (Foundation, SR Legacy or Survey) comes with the household sizes FoodData Central lists for it, such as 1 large or 1 cup, each with its weight in grams, so you can log it by the piece or cup instead of by weight. They're added to the food's units when you add it from the Foods picker. For a food you already saved, **Refresh from USDA** adds the units it doesn't have yet; a unit it already has keeps its weight, in case you corrected it ([#313](https://github.com/TraceApps/nutritrace/pull/313)).
+From 1.5.0, a generic USDA food (Foundation, SR Legacy or Survey) comes with the household sizes FoodData Central lists for it, such as 1 large or 1 cup, each with its weight in grams, so you can log it by the piece or cup instead of by weight. They're added to the food's units when you add it from the Foods picker. For a food you already saved, **Refresh from USDA** adds the units it doesn't have yet; a unit it already has keeps its weight, in case you corrected it ([#313](https://github.com/TraceApps/nutritrace/pull/313)).
 
 ### Calories
 
@@ -85,7 +85,7 @@ Saved, it's a food in your NutriTrace Foods like any other. It isn't kept in syn
 
 ## CookTrace
 
-[CookTrace](https://cooktrace-media.github.io/cooktrace/) is the recipes sibling in the TraceApps family. If you keep recipes there, NutriTrace can pull them into the Foods picker's **Recipes** tab as a source chip, mirroring the Mealie flow: pick, open in NT's Recipe editor pre-filled, save into your NT recipes catalog. Picked from the Diary's **+**, a recipe is logged right away instead (from the next release).
+[CookTrace](https://cooktrace-media.github.io/cooktrace/) is the recipes sibling in the TraceApps family. If you keep recipes there, NutriTrace can pull them into the Foods picker's **Recipes** tab as a source chip, mirroring the Mealie flow: pick, open in NT's Recipe editor pre-filled, save into your NT recipes catalog. Picked from the Diary's **+**, a recipe is logged right away instead (from 1.5.0).
 
 ### Prerequisite: a running CookTrace instance with a token
 
@@ -109,12 +109,12 @@ When you pick a CookTrace recipe on the Foods screen, NutriTrace opens the Recip
 - **Name, servings, image** copied from CT.
 - **Ingredients** as one editor row per CT ingredient, with the per-ingredient nutrition snapshot CookTrace stores when the ingredient is linked to a pantry item. Ingredients without a pantry link come in as loose rows for you to link on the NT side.
 
-    From the next release, with an updated CookTrace, each ingredient comes with the values for its amount in the recipe (250 g of flour counts as 250 g, not as its 100 g pantry serving). A pinch or a dash is converted too when the item has a density in CookTrace. An amount CookTrace can't convert, such as a pinch of an item with no density, comes in at its pantry serving with a note: **CookTrace couldn't convert a pinch. Edit the amount.** Editing the amount clears the note. A recipe imported before this shows **CookTrace has newer content** when you open it; tap **Refresh** to correct its values. An older CookTrace imports as before.
+    From 1.5.0, with an updated CookTrace, each ingredient comes with the values for its amount in the recipe (250 g of flour counts as 250 g, not as its 100 g pantry serving). A pinch or a dash is converted too when the item has a density in CookTrace. An amount CookTrace can't convert, such as a pinch of an item with no density, comes in at its pantry serving with a note: **CookTrace couldn't convert a pinch. Edit the amount.** Editing the amount clears the note. A recipe imported before this shows **CookTrace has newer content** when you open it; tap **Refresh** to correct its values. An older CookTrace imports as before.
 - **Rollup totals** from CT's most recent Recompute. The recipe keeps them while its ingredients are the ones CookTrace worked them out for; change an amount, or add, remove or swap an ingredient, and it counts its own ingredients instead. A recipe never Recomputed on CookTrace comes without totals and counts its ingredients from the start.
 
-Save the recipe and it appears in NT's Recipes catalog with a **From CookTrace** badge and a back-link to the original recipe on CookTrace. Re-pulling and saving again updates the same row rather than duplicating, so edits on CookTrace flow through with one pick + save. In the Android app that works from the next release; before, it made a second copy.
+Save the recipe and it appears in NT's Recipes catalog with a **From CookTrace** badge and a back-link to the original recipe on CookTrace. Re-pulling and saving again updates the same row rather than duplicating, so edits on CookTrace flow through with one pick + save. In the Android app that works from 1.5.0; before, it made a second copy.
 
-**Adding one to the diary.** From the next release, picking a CookTrace recipe after tapping **+** on a meal in the Diary logs it, without opening the editor. If you've imported it before, your own copy is logged as it is, with any changes you made; if not, it's saved to your recipes first. A search in **All** lists a recipe you've imported once, as your copy. To bring newer content over from CookTrace, open your copy and tap **Refresh**.
+**Adding one to the diary.** From 1.5.0, picking a CookTrace recipe after tapping **+** on a meal in the Diary logs it, without opening the editor. If you've imported it before, your own copy is logged as it is, with any changes you made; if not, it's saved to your recipes first. A search in **All** lists a recipe you've imported once, as your copy. To bring newer content over from CookTrace, open your copy and tap **Refresh**.
 
 See [Pull a CookTrace recipe into NutriTrace](../cooktrace/nt-federation.md#pull-a-cooktrace-recipe-into-nutritrace-ct-is-the-server) for the CookTrace-side setup and the full field-by-field wire contract.
 

@@ -108,7 +108,7 @@ NoteTrace's editor actions (Tidy Up, Expand, Summarize, Make a Checklist, Custom
 
 ## NutriTrace
 
-Sixteen tools covering diary reads, wellness reads, and structured writes. The `propose_*` tools are review paths, from a photo or in text; they display a card the user must confirm before anything writes.
+Eighteen tools covering diary reads, wellness reads, and structured writes. The `propose_*` tools are review paths, from a photo or in text; they display a card the user must confirm before anything writes.
 
 | Tool | Purpose | Args | Returns |
 |------|---------|------|---------|

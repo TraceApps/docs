@@ -36,7 +36,7 @@ Setting any of the three env-locks the tile in Settings, so admins can no longer
 **Restore.** Settings, Backup and Restore, Upload backup. Multer caps uploads at `BACKUP_UPLOAD_MAX_MB` (default `512`). Larger archives should be dropped straight into `BACKUPS_PATH` on the host and restored via the pick-existing-backup path in the UI, which sidesteps the multer cap.
 
 !!! warning "Restore is destructive"
-    Uploading a backup ZIP replaces the current database and uploads tree in-place. Take a Layer 1 copy first, then restore. There is no undo. From CookTrace 1.5.0 and NoteTrace 1.3.0, a file that isn't that app's Full Backup is refused, and a restore that fails leaves everything as it was.
+    Uploading a backup ZIP replaces the current database and uploads tree in-place. Take a Layer 1 copy first, then restore. There is no undo. From NutriTrace 1.5.0, CookTrace 1.5.0 and NoteTrace 1.3.0, a file that isn't that app's Full Backup is refused, and a restore that fails leaves everything as it was.
 
 !!! warning "CookTrace and NoteTrace without `UPLOADS_PATH`"
     Up to CookTrace 1.4.1 and NoteTrace 1.2.0, a Full Backup left out pictures and files on a server where `UPLOADS_PATH` isn't set. The sample compose files set it, and those backups are fine. If yours doesn't, make a new backup after updating.
@@ -66,7 +66,7 @@ Per-user, not admin-only. CookTrace, NoteTrace and NutriTrace can save a JSON fi
 - **CookTrace**: recipes with their versions and comments, pantry, cook diary, shopping, cookbooks, categories, units, Trace chat, settings. No pictures, passwords or keys. Up to v1.4.1 a server's export held only settings, so make a new one from 1.5.0 on ([details](../cooktrace/import.md#portable-json-export-and-import)).
 - **LiftTrace**: has no JSON export. Use a Full Backup, or on a phone without a server, Create Backup.
 - **NoteTrace**: your own notes with their checklists, labels, reminders and versions, Trace chat, settings. No pictures, files, tokens or keys. Up to v1.2.0 a server's export held only settings, so make a new one after updating ([details](../notetrace/import-export.md#portable-json)).
-- **NutriTrace**: food diary with body measurements, foods, meals, recipes, activities, fasts, settings. No pictures or wellness data, and from the next release no keys or passwords ([details](../nutritrace/settings.md#backup-and-restore)).
+- **NutriTrace**: food diary with body measurements, foods, meals, recipes, activities, fasts, settings. No pictures or wellness data, and from 1.5.0 no keys or passwords ([details](../nutritrace/settings.md#backup-and-restore)).
 
 The JSON is documented and stable enough to migrate between instances or to a fresh install. It is **not** a system backup: OIDC providers, SMTP config, admin roles, and other users' data are excluded by design. Treat it as an escape hatch for a single user's data rather than a disaster-recovery mechanism.
 

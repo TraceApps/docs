@@ -15,7 +15,7 @@ Restart the server after changing them.
 
 ## Authentication
 
-Create a token under **Settings, API Tokens** and send it as a bearer token. It needs a server with user accounts (a token needs an account to own it), and from the next release any signed-in user can make their own; earlier versions show API Tokens to admins only. Creating a token asks for your password, and your two-step code when that's on, and when it should expire. See [API tokens](../auth/sessions.md#api-tokens).
+Create a token under **Settings, API Tokens** and send it as a bearer token. It needs a server with user accounts (a token needs an account to own it), and from 1.5.0 any signed-in user can make their own; earlier versions show API Tokens to admins only. Creating a token asks for your password, and your two-step code when that's on, and when it should expire. See [API tokens](../auth/sessions.md#api-tokens).
 
 ```
 Authorization: Bearer nt_pat_...
@@ -29,7 +29,7 @@ Need `mcp:read`. Dates are `YYYY-MM-DD`.
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/api/v1/diary/:date` | One day's logged food items, and from the next release the day's completion marks: see [Day completion](#day-completion). |
+| GET | `/api/v1/diary/:date` | One day's logged food items, and from 1.5.0 the day's completion marks: see [Day completion](#day-completion). |
 | GET | `/api/v1/diary/:date/totals` | Summed nutrition (calories, macros, any micronutrients present) plus total water for the day. |
 | GET | `/api/v1/goals` | Your current macro, micronutrient and water goals. A goal with `sharedGoal: false` has one target per weekday in `days`, starting on Sunday, and its `max`/`min` is the week's highest; `goals_by_weekday` gives those by named day and `today.targets` gives today's targets in your time zone. Add `?date=YYYY-MM-DD` for the goals in effect on one day, or `?start=...&end=...` for a range; see [Goals on a past day](#goal-history). |
 | GET | `/api/v1/meals/search?query=&limit=&include_recipes=` | Search your saved meals by name, or list them all when `query` is left out. Recipes are left out unless `include_recipes=true`. |
@@ -71,7 +71,7 @@ The same dates work in the MCP `get_goals` tool and in Trace.
 
 ## Day completion { #day-completion }
 
-From the next release, `GET /api/v1/diary/:date` (and the MCP `list_diary_entries` tool) also returns the marks made with **Show Day Completion** (Settings, Diary), next to `date`, `items` and `count`. They're set in the app, not through this API.
+From 1.5.0, `GET /api/v1/diary/:date` (and the MCP `list_diary_entries` tool) also returns the marks made with **Show Day Completion** (Settings, Diary), next to `date`, `items` and `count`. They're set in the app, not through this API.
 
 | Field | Meaning |
 |---|---|

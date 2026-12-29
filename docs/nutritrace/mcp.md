@@ -8,13 +8,13 @@ Off by default. Opt in with one env var + one API token.
 
 ## Available tools
 
-Twenty-two tools across three phases. Setup for each phase below; full arg/return reference in the [MCP tool catalog](../reference/mcp-tools.md).
+Twenty-eight tools across three phases. Setup for each phase below; full arg/return reference in the [MCP tool catalog](../reference/mcp-tools.md).
 
 ### Read (Phase 1)
 
 Fourteen tools, read-only, always available when MCP is on: `get_goals`, `get_profile`, `get_steps`, `get_body_composition`, `get_daily_totals`, `get_daily_totals_range`, `list_diary_entries`, `list_diary_entries_range`, `search_foods`, `search_external_foods`, `get_recent_foods`, `search_meals`, `get_recent_meals`, `get_meal_details`. The `_range` tools, `get_steps`, `get_body_composition` and the two recent tools accept `start`/`end` dates for questions like "what was my average protein last month?" `get_body_composition` returns body-composition and scale observations with an optional exact source filter; observations from different sources remain separate. `get_goals` takes a `date` or a `start`/`end` range for the goals in effect on past days ([Goals on a past day](public-api.md#goal-history)). `get_profile` returns your date of birth and gender, so any AI client you connect with an `mcp:read` token can read them.
 
-From the next release, `list_diary_entries` also returns the day's completion marks from Show Day Completion (Settings > Diary): `completed_at` (when the day was marked complete, in UTC, or `null` while it's open), `completed_meals` (the meal slots marked complete) and `completion_enabled` (the setting as saved on the server, or `null` when the server has no saved value, which means unknown rather than off). The public REST route `GET /api/v1/diary/:date` returns the same fields ([#317](https://github.com/TraceApps/nutritrace/pull/317)).
+From 1.5.0, `list_diary_entries` also returns the day's completion marks from Show Day Completion (Settings > Diary): `completed_at` (when the day was marked complete, in UTC, or `null` while it's open), `completed_meals` (the meal slots marked complete) and `completion_enabled` (the setting as saved on the server, or `null` when the server has no saved value, which means unknown rather than off). The public REST route `GET /api/v1/diary/:date` returns the same fields ([#317](https://github.com/TraceApps/nutritrace/pull/317)).
 
 ### Write (Phase 2)
 
@@ -22,7 +22,7 @@ Six additive log tools: `log_food`, `log_external_food`, `log_water`, `log_meal`
 
 ### Foods from Open Food Facts and USDA
 
-From the next release. `search_foods` searches only your own foods. For a product you haven't saved yet ("I had 200 g of Arla Skyr Vanilla"), an agent can call `search_external_foods`, which searches Open Food Facts and USDA FoodData Central by name or barcode, and then `log_external_food` with the result's `ref` (`off:<barcode>` or `usda:<fdcId>`).
+From 1.5.0. `search_foods` searches only your own foods. For a product you haven't saved yet ("I had 200 g of Arla Skyr Vanilla"), an agent can call `search_external_foods`, which searches Open Food Facts and USDA FoodData Central by name or barcode, and then `log_external_food` with the result's `ref` (`off:<barcode>` or `usda:<fdcId>`).
 
 - **Same results as the app.** The search runs the app's own code: the same order, the same numbers per portion, and your own settings from Settings > Food Sources (Open Food Facts language, country and Import Portion As). USDA is searched only when it's turned on there with your API key; without one, the agent gets a clear message instead.
 - **Saved once, then reused.** Diary entries always point at one of your foods, so `log_external_food` first looks for the product in your foods: one an earlier log saved, or one you saved in the app (an Open Food Facts product by its barcode, a USDA one by its FoodData Central id). Only when there is none does it read the product from its source and save it to your foods, the way the app does, photo included. It never makes a second food for the same product, and a food you already have is used as it is, so past days don't change if the source does.
@@ -56,14 +56,14 @@ Redeploy. The endpoint at `/api/mcp` starts responding to authenticated MCP clie
 
 ## Mint an MCP token
 
-Sign in on a **multi-user** instance (API tokens need a real account to own them). From the next release, any signed-in user makes their own tokens; earlier versions show the section to admins only. Then:
+Sign in on a **multi-user** instance (API tokens need a real account to own them). From 1.5.0, any signed-in user makes their own tokens; earlier versions show the section to admins only. Then:
 
 1. Open **Settings → API Tokens**
 2. **New token** → name it (e.g. "claude-desktop")
 3. Check the `mcp:read` scope, and pick when it expires
 4. Create, and confirm with your password (and two-step code, when that's on)
 
-Creating a token takes a fresh check from the next release: see [API tokens](../auth/sessions.md#api-tokens). The raw token (`nt_pat_...`) is shown once. Copy it now; the server only keeps a SHA-256 hash after this.
+Creating a token takes a fresh check from 1.5.0: see [API tokens](../auth/sessions.md#api-tokens). The raw token (`nt_pat_...`) is shown once. Copy it now; the server only keeps a SHA-256 hash after this.
 
 ## Wire up Claude Desktop
 

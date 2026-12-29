@@ -21,7 +21,7 @@ Setup lives on each app's own MCP page: [NutriTrace](../nutritrace/mcp.md), [Lif
 
 ## NutriTrace
 
-Twenty-two tools across three phases.
+Twenty-eight tools across three phases.
 
 ### Read tools (`mcp:read`)
 
@@ -55,6 +55,7 @@ Additive; nothing is edited or deleted (`log_external_food` may add one food to 
 | `log_water` | Add a water log entry (milliliters) | `amount_ml*`, `date`, `time` | `logged` echo + `total_ml_on_day` |
 | `log_meal` | Log every item of a saved meal | `meal_id*`, `date`, `meal` | Item count + `total_items_on_day`. Recipes explicitly excluded (`is_recipe=1`). |
 | `log_body_stat` | Set weight / body-fat / lengths on a day | `stats*` (object), `date` | Cleaned stats plus `current_stats`. Rejects untagged legacy body_stats (user must save once via the app to attach unit tags). |
+| `log_diary_batch` | Log up to 100 foods, meals and recipes across any days in one call | `entries*` (1 to 100; each has `food_id` or `meal_id`, plus `date`, `meal`, `quantity`, `portion`, `unit`, `servings`, `notes`) | `logged` list, `items_added`, `days`. Every entry is checked first; if any is invalid, nothing is written. |
 
 ### Destructive tools (`mcp:destroy` + `confirm: true`)
 
@@ -65,6 +66,11 @@ Belt-and-suspenders safety: the client already prompts per action (Claude Deskto
 | `delete_diary_entry` | Remove one item from a diary day | `entry_index*` (0-based, from `list_diary_entries`), `date`, `confirm*` | The removed entry (so the agent can offer to re-log it as undo) |
 | `edit_diary_entry` | Patch one item's `quantity`, `portion`, `meal`, or `notes` | `entry_index*`, `date`, `patch*`, `confirm*` | `before` and `after` shapes. Portion change rescales nutrition. Refuses on recipe-splits and legacy flat-nutrition items. |
 | `create_food` | Add a new food to the catalog | `name*`, `portion*`, `unit*`, `nutrition*`, `brand`, `category`, `barcode`, `notes`, `confirm*` | New food id + normalized fields. Rejects duplicates (case-insensitive name+brand). Caps per-nutriment values at 100000 to keep hallucinated numbers out of the catalog. |
+| `create_meal` | Save a meal or recipe from foods in the catalog | `name*`, `items*`, `is_recipe`, `servings`, `total_amount`, `notes`, `confirm*` | The new meal with its id, items and nutrition |
+| `update_meal` | Change a saved meal or recipe | `meal_id*`, `name`, `notes`, `servings`, `total_amount`, `items` (replace all), `add_items`, `remove_item_indexes`, `confirm*` | The meal after the change |
+| `delete_meal` | Remove a saved meal or recipe | `meal_id*`, `confirm*` | The removed meal (so the agent can offer to save it again). Diary entries keep their own copy. |
+| `update_food` | Change a food in the catalog | `food_id*`, `name`, `brand`, `portion`, `unit`, `nutrition`, `categories`, `barcode`, `notes`, `confirm*` | The food after the change. A new portion needs nutrition for that portion. |
+| `delete_food` | Remove a food from the catalog | `food_id*`, `confirm*` | The removed food (so the agent can offer to add it again). Diary entries keep their own copy. |
 
 ### NutriTrace scoping guarantees
 
@@ -207,7 +213,7 @@ Deliberately not in the current MCP surface:
 
 - `edit_cook_diary_entry`. `log_cook` and `delete_cook_diary_entry` cover the log and `update_plan` changes a plan; the app edits a logged cook.
 - Smart cookbooks' filters, sharing cookbooks, creating, renaming or deleting categories, and anything to do with Kitchens. Done in the app.
-- `delete_pantry_item`. Deliberately excluded, same reasoning NutriTrace uses for not exposing `delete_food`: pantry items are linked from recipes. `delete_recipe` and `delete_cookbook` are the library deletes, for agents that manage the recipe collection.
+- `delete_pantry_item`. Deliberately excluded: pantry items are linked from recipes. `delete_recipe` and `delete_cookbook` are the library deletes, for agents that manage the recipe collection.
 - MCP prompts capability (guided workflows). Planned; no ETA.
 
 ## NoteTrace

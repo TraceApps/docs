@@ -93,14 +93,14 @@ The bar at the top of the Diary shows the day's calorie total, remaining calorie
 - `Totals mode`: consumed vs remaining.
 - `Macro legend`: off / percent / grams / both.
 - `Show all nutrients`: expand micros in the summary sheet.
-- `Daily Targets`: recommended amounts in the summary sheet (from the next release, see [Daily Targets](#daily-targets)).
+- `Daily Targets`: recommended amounts in the summary sheet (from 1.5.0, see [Daily Targets](#daily-targets)).
 - `Show brand / timestamp / thumbnail` on each row.
 
 Tap the bar to open the **Nutrition Summary sheet**: every tracked nutrient in your configured order (Settings → Nutrients), plus a per-meal breakdown. Custom nutrients defined in Settings show up here alongside the built-ins.
 
 ### Daily Targets
 
-From the next release, **Settings → Diary → Daily Targets** (off by default) adds a recommended daily amount next to each total in the Nutrition Summary sheet, such as `Sodium 900 / ≤ 2,300 mg` or `Vitamin C 12 / ≥ 90 mg`. Nutrients with a target always show, even at 0. The bar and the Overview card are not changed.
+From 1.5.0, **Settings → Diary → Daily Targets** (off by default) adds a recommended daily amount next to each total in the Nutrition Summary sheet, such as `Sodium 900 / ≤ 2,300 mg` or `Vitamin C 12 / ≥ 90 mg`. Nutrients with a target always show, even at 0. The bar and the Overview card are not changed.
 
 - **At least (≥):** fiber, vitamins and minerals, from the Dietary Reference Intakes for your sex and age (adults 19 and over), and protein.
 - **At most (≤):** sodium (2,300 mg), cholesterol (300 mg), saturated fat and added sugar (each under 10% of your calorie goal). The total turns red once it's past the limit.
@@ -148,7 +148,7 @@ Off by default. Turn on under **Settings → Diary → Show Day Completion** to 
 - **Date picker** shows a green corner dot on the calendar cell for marked days.
 - **Statistics** (right rail): "Marked complete: N of M days" with a percentage, over the currently viewed range. A row of tiny green dots below the x-axis marks which days in the range were closed.
 - **Weekly summary** push and email both include a "Marked complete: X of 7 days" line when at least one day was marked in the window.
-- **Bedtime notification** (Android) carries a **Close today** quick action that marks the day complete without opening the app. Skipped when today is already closed so the action isn't offered redundantly. From the next release the mark reaches the server and your other devices like a tap in the app, also when you were offline at the time.
+- **Bedtime notification** (Android) carries a **Close today** quick action that marks the day complete without opening the app. Skipped when today is already closed so the action isn't offered redundantly. From 1.5.0 the mark reaches the server and your other devices like a tap in the app, also when you were offline at the time.
 - **Per-meal checks**: each meal card gets a small tap-to-toggle check next to the meal name. Green when marked, muted when not.
 - **Auto-mark day** when every meal slot has been marked complete. Saves a second tap when you're checking off meals one by one.
 - **Empty-slot confirm** at day-close: if any meal slot is empty AND not explicitly marked as skipped, a dialog names them ("These meals have no items and haven't been marked as skipped: Breakfast, Snacks") and confirming records the intentional skip so tomorrow's equivalent pattern doesn't re-prompt. Fasters skipping breakfast every day mark it complete once, and it stays cleared.

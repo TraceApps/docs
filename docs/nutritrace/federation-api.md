@@ -12,7 +12,7 @@ Every `/api/v1/*` request needs a Bearer token:
 Authorization: Bearer nt_pat_<43 chars>
 ```
 
-Tokens are personal access tokens minted in Settings > **API Tokens**; from the next release any signed-in user can make their own, not only admins. The raw value has an `nt_pat_` prefix so leaked tokens are easy to spot in logs and credential scanners; NT hashes with SHA-256 at rest and shows you the raw value exactly once on creation. Creating a token asks for your password, and your two-step code when that's on (an account that only signs in through single sign-on: a sign-in in the last 15 minutes), and when it should expire: in 30 days, 90 days (the default), 1 year, or No Expiry. From the next release; see [API tokens](../auth/sessions.md#api-tokens).
+Tokens are personal access tokens minted in Settings > **API Tokens**; from 1.5.0 any signed-in user can make their own, not only admins. The raw value has an `nt_pat_` prefix so leaked tokens are easy to spot in logs and credential scanners; NT hashes with SHA-256 at rest and shows you the raw value exactly once on creation. Creating a token asks for your password, and your two-step code when that's on (an account that only signs in through single sign-on: a sign-in in the last 15 minutes), and when it should expire: in 30 days, 90 days (the default), 1 year, or No Expiry. From 1.5.0; see [API tokens](../auth/sessions.md#api-tokens).
 
 Errors carry a stable `code` field:
 
@@ -33,7 +33,7 @@ Multiple scopes today, gated per-endpoint. Tokens can hold any combination.
 | `write:workouts` | Post workouts into the token owner's wellness history (Settings → Wellness → Workout History) | LiftTrace |
 | `write:activity` | Log manual activity entries into the diary Activity section | External trackers, headless integrations |
 | `write:body-measurements` | Push scale readings into the diary's body-stats | Home Assistant, Node-RED, Gadgetbridge |
-| `read:body-measurements` | Read the token owner's weight and body-composition readings (from the next release) | Dashboards, other apps |
+| `read:body-measurements` | Read the token owner's weight and body-composition readings (from 1.5.0) | Dashboards, other apps |
 
 Adding unknown scopes at token-creation time is silently dropped (forward-compat for clients written against a future NT). A token with no valid scopes is rejected.
 
@@ -203,7 +203,7 @@ Returns:
 
 ### `GET /api/v1/body-measurements`
 
-**Requires scope:** `read:body-measurements` (from the next release). The Public API doesn't need to be on.
+**Requires scope:** `read:body-measurements` (from 1.5.0). The Public API doesn't need to be on.
 
 Reads the token owner's weight and body-composition readings. Optional query parameters: `start`, `end` (inclusive `YYYY-MM-DD`) and `source`. With neither date, it returns the last 90 days ending today; with one, the other side stays open.
 
