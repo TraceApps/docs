@@ -137,7 +137,13 @@ Shortcuts show on Android launchers that support app shortcuts (Android 7.1 and 
 
 ## Rest timer
 
-Countdown from a configurable per-set duration (Settings > Workout > Rest Duration), with per-set overrides on the set row. Auto-start on set completion is a separate toggle. Vibrate and tone are separate toggles so you can silence one without the other.
+Counts down between sets. How long comes from the first of these that is set:
+
+1. **Rest (s)** on the exercise in the [program](programs.md) you loaded the workout from.
+2. **Rest Time** for that exercise (from the next release): open its ⋮ menu in the Diary and pick a length, or **Default** to go back. It stays with the exercise in every workout, on the watch too. In a superset it's the rest between rounds, kept for the exercise that starts the round. It isn't in the menu when the program sets the rest, or when Rest Timer, Auto-Start on Set or Alert When Done is off.
+3. **Rest Duration** in Settings > Workout, for everything else.
+
+Auto-start on set completion is a separate toggle. Vibrate and tone are separate toggles so you can silence one without the other.
 
 Beeps schedule via `setTimeout`, not a tick loop, so background throttling does not drop the cue. On Android the timer survives backgrounding through a native alarm (`RestTimerCuePlugin.java`) that posts a notification-channel cue at the target time.
 
