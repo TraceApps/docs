@@ -56,7 +56,7 @@ Custom units are addable per user under Manage > Units. Built-in units can be di
 
 Cook Mode is a distraction-free view with larger type, sticky ingredients, and the timer rail inline. It requests the **Screen Wake Lock** so the display stays on, and re-acquires the lock on `visibilitychange` when you tab back in.
 
-Ingredient and step checkboxes persist to `localStorage` as `ct:checks:<recipeId>:ing|step` and are **intentionally device-local**. Different devices at different stations (phone at the counter, tablet above the stove) keep independent progress.
+The checkboxes for ingredients and kitchen gear appear when you start cooking and go away when you end it. They and the steps you mark done persist to `localStorage` as `ct:checks:<recipeId>:ing|step` and are **intentionally device-local**. Different devices at different stations (phone at the counter, tablet above the stove) keep independent progress.
 
 ### Timers
 
