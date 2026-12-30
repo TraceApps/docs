@@ -12,7 +12,7 @@ Every `/api/v1/*` request needs a Bearer token:
 Authorization: Bearer nt_pat_<43 chars>
 ```
 
-Tokens are personal access tokens minted in Settings > **API Tokens** (admin). The raw value has an `nt_pat_` prefix so leaked tokens are easy to spot in logs and credential scanners; NT hashes with SHA-256 at rest and shows you the raw value exactly once on creation.
+Tokens are personal access tokens minted in Settings > **API Tokens**; from 1.5.0 any signed-in user can make their own, not only admins. The raw value has an `nt_pat_` prefix so leaked tokens are easy to spot in logs and credential scanners; NT hashes with SHA-256 at rest and shows you the raw value exactly once on creation. Creating a token asks for your password, and your two-step code when that's on (an account that only signs in through single sign-on: a sign-in in the last 15 minutes), and when it should expire: in 30 days, 90 days (the default), 1 year, or No Expiry. From 1.5.0; see [API tokens](../auth/sessions.md#api-tokens).
 
 Errors carry a stable `code` field:
 
@@ -33,6 +33,7 @@ Multiple scopes today, gated per-endpoint. Tokens can hold any combination.
 | `write:workouts` | Post workouts into the token owner's wellness history (Settings → Wellness → Workout History) | LiftTrace |
 | `write:activity` | Log manual activity entries into the diary Activity section | External trackers, headless integrations |
 | `write:body-measurements` | Push scale readings into the diary's body-stats | Home Assistant, Node-RED, Gadgetbridge |
+| `read:body-measurements` | Read the token owner's weight and body-composition readings (from 1.5.0) | Dashboards, other apps |
 
 Adding unknown scopes at token-creation time is silently dropped (forward-compat for clients written against a future NT). A token with no valid scopes is rejected.
 
@@ -64,7 +65,7 @@ List foods in the token owner's library. Requires `read:foods`.
 Query params:
 
 - `q`. Case-insensitive substring match against name and brand.
-- `category`. Exact-match category filter.
+- `category`. Exact-match category filter: a food with several categories matches any of them.
 - `limit`. 1..500, default 100.
 - `offset`. Pagination cursor.
 
@@ -83,6 +84,7 @@ Returns:
       "name": "Chickpeas, canned",
       "brand": "Store brand",
       "category": "Legumes",
+      "categories": ["Legumes", "Pantry"],
       "barcode": "0123456789012",
       "portion": 100,
       "unit": "g",
@@ -199,12 +201,36 @@ Returns:
 
 `updated: true` means the row was matched by `external_id` and updated in place; `false` means a new entry was inserted.
 
+### `GET /api/v1/body-measurements`
+
+**Requires scope:** `read:body-measurements` (from 1.5.0). The Public API doesn't need to be on.
+
+Reads the token owner's weight and body-composition readings. Optional query parameters: `start`, `end` (inclusive `YYYY-MM-DD`) and `source`. With neither date, it returns the last 90 days ending today; with one, the other side stays open.
+
+Each reading keeps its own `source`. Without `source`, readings from different sources on the same date come back separately, so don't assume one per date; nothing is merged or averaged. A metric that wasn't recorded is left out, not sent as `null`. With nothing in range, `measurements` is `[]` and `count` is `0`.
+
+```json
+{
+  "start": "2026-07-25",
+  "end": "2026-07-25",
+  "measurements": [
+    {
+      "date": "2026-07-25",
+      "source": "health_connect",
+      "metrics": { "weight_kg": 68.4, "body_fat_pct": 15.2 }
+    }
+  ],
+  "count": 1
+}
+```
+
 ## Rate limits
 
 Per-token sliding window, `API_RATE_LIMIT_PER_MIN` (default 60) requests per minute. On exceed the endpoint returns `429 rate_limited` with a `Retry-After` header (seconds). Bump the env var if you have a chatty integration.
 
 ## Related
 
+- [Public REST API](public-api.md): the routes for your own scripts (diary, goals, meals, steps, body composition, profile)
 - [Federation (cross-app links)](../integrations/federation.md)
 - [NutriTrace federation (CookTrace side)](../cooktrace/nt-federation.md)
 - [NutriTrace federation (LiftTrace side)](../lifttrace/nt-federation.md)

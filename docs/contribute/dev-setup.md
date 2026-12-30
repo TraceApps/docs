@@ -4,20 +4,20 @@ The four apps share a stack, so this page covers all of them. Where the setup di
 
 ## Prerequisites
 
-- **Node 20** (the Docker base image is `node:20-alpine` for CookTrace and LiftTrace, `node:20-slim` for NutriTrace), or **Node 24** for NoteTrace 1.2.0 and later (`node:24-alpine`). Older Node majors will occasionally build but are not tested. nvm is the easy path:
+- **Node 24** (the Docker base image is `node:24-alpine` for LiftTrace and NoteTrace, `node:24-slim` for CookTrace and NutriTrace). Node 20 is past end of life and other majors are not tested. nvm is the easy path:
 
     ```bash
-    nvm install 20
-    nvm use 20
+    nvm install 24
+    nvm use 24
     ```
 
 - **Git**, plus a GitHub account if you plan to open a PR.
-- **Python 3** on your host if you want CookTrace's recipe-scrapers tier to run outside Docker. Not required for the other apps.
+- **Python 3, make and a C++ compiler** (`build-essential` on Debian and Ubuntu, Xcode Command Line Tools on macOS, Visual Studio Build Tools on Windows) for every app: `npm install` in `server/` runs node-gyp for better-sqlite3. CookTrace also uses Python 3 for its recipe-scrapers tier outside Docker.
 - **JDK 17 + Android Studio** only if you plan to build the Android app. Not needed for backend or PWA work.
 
 ## Clone the app you want to work on
 
-Each app lives in its own repo under [TraceApps on GitHub](https://github.com/TraceApps). Clone the one you want, then check out the `dev` branch (everything lands on `dev` first; `main` is squash-merged release commits only).
+Each app lives in its own repo under [TraceApps on GitHub](https://github.com/TraceApps). Clone the one you want, then check out the `dev` branch (everything goes to `dev` first; `main` is squash-merged release commits only).
 
 === "CookTrace"
 
@@ -111,11 +111,20 @@ Open the backend port from the table above (`http://localhost:3001` for NutriTra
 
 **NoteTrace** uses ffmpeg to convert voice recordings imported from Google Keep (3GP/AMR) and to split long recordings for transcription. The Docker image builds a small audio-only ffmpeg in. Locally, install ffmpeg (with ffprobe) or point `FFMPEG_PATH` and `FFPROBE_PATH` at them. Without it, those two features are unavailable and everything else works.
 
-**NutriTrace** uses `node:20-slim` (Debian) rather than Alpine because DuckDB (the Open Food Facts / OFF local mirror) needs glibc. Local dev on Alpine or musl-libc distros will hit `Error loading shared library ld-linux-x86-64.so.2` when the OFF mirror layer tries to load. On glibc-based Linux, macOS, and Windows this is a non-issue.
+**NutriTrace** and **CookTrace** use `node:24-slim` (Debian) rather than Alpine because DuckDB (the Open Food Facts / OFF local mirror) needs glibc. Local dev on Alpine or musl-libc distros will hit `Error loading shared library ld-linux-x86-64.so.2` when the OFF mirror layer tries to load. On glibc-based Linux, macOS, and Windows this is a non-issue.
 
 ## Android debug builds
 
-Every app has an `android:debug` (LiftTrace) or `android:apk:debug` (CookTrace, NutriTrace) script that produces an unsigned APK at `android/app/build/outputs/apk/debug/app-debug.apk`.
+Each app builds a debug APK at `android/app/build/outputs/apk/debug/app-debug.apk`:
+
+| App | Command |
+|---|---|
+| CookTrace | `npm run android:apk:debug` |
+| LiftTrace | `npm run android:debug` |
+| NoteTrace | `npm run android:apk:debug` |
+| NutriTrace | `npm run android:build`, then `cd android && ./gradlew assembleDebug` |
+
+The debug APK is signed with the shared release keystore when `android/keystore.properties` is present (so it upgrades a release install in place), and with Android's own debug key otherwise.
 
 Wireless ADB is the smoothest handset workflow. Enable **Developer options > Wireless debugging** on the phone, pair it once (the rotating port shows in the phone's Wireless debugging panel), then:
 
@@ -124,13 +133,13 @@ adb connect <phone-lan-ip>:<port>
 adb -s <phone-lan-ip>:<port> install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-From NoteTrace 1.2.0, debug and release builds follow the same rule: plain `http://` only to a server on your own network, after a warning ([LAN HTTP setup](../getting-started/lan-http.md#the-android-apps)). In the others, debug builds are exempt from Android's cleartext-traffic ban, so they can talk to a plain `http://` server on your LAN. Release builds cannot; see [HTTPS on the LAN](../self-hosting/lan-https.md) for the fix.
+Debug and release builds apply the same rule to plain `http://`, from NutriTrace, LiftTrace and CookTrace 1.5.0 and NoteTrace 1.2.0: plain HTTP only to a server on your own network, after a warning ([LAN HTTP setup](../getting-started/lan-http.md#the-android-apps)). A server elsewhere needs HTTPS; see [HTTPS on the LAN](../self-hosting/lan-https.md).
 
 ## Commit and PR conventions
 
-- **Target the `dev` branch, not `main`.** Every TraceApp uses the same workflow: work lands on `dev` first, gets exercised there (dev-latest APKs are cut from `dev`), and is bundled into `main` at release time via a squash-merge PR. PRs opened against `main` will be asked to retarget.
+- **Target the `dev` branch, not `main`.** Every TraceApp uses the same workflow: work goes to `dev` first, gets exercised there (dev-latest APKs are cut from `dev`), and is bundled into `main` at release time via a squash-merge PR. PRs opened against `main` will be asked to retarget.
 - Short one-line commit messages. Body only for architectural notes.
-- Do not add `Fixes #NN` or `Closes #NN` trailers without asking; the maintainer prefers to close issues by hand after a release lands.
+- Do not add `Fixes #NN` or `Closes #NN` trailers without asking; the maintainer prefers to close issues by hand after a release is out.
 - No DCO, no CLA.
 - If your change touches user-facing strings, add them to `src/i18n/en.json` in the same commit. See [Translations (i18n)](translations.md).
 - If your change adds a Settings-panel field, add matching keywords to `SECTION_KEYWORDS` in `src/routes/Settings.svelte` so the in-Settings search finds it.

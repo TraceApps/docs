@@ -6,13 +6,13 @@ A walkthrough of the flows most users actually do every day. Each section jumps 
 
 ![NutriTrace daily food diary with macro bar and per-meal breakdown](../assets/img/nutritrace/01-diary.png)
 
-Open the **Diary** (the default landing page). The date sits at the top with prev/next arrows and a jump-to-today button. Below it, one card per meal slot: Breakfast, Lunch, Dinner, Snacks by default, or whatever custom names you set in Settings.
+Open the **Diary** (the default start page). The date sits at the top with prev/next arrows and a jump-to-today button. Below it, one card per meal slot: Breakfast, Lunch, Dinner, Snacks by default, or whatever custom names you set in Settings.
 
 Tap **+ Add** on any meal to open the picker. The picker lists your Foods, Meals, and Recipes with a search box, favorites at the top (if you have that sort enabled), and source filter chips: Local / OFF (Open Food Facts) / USDA / Mealie / From Others. Long-press a chip to combine sources (multi-source view). Type a partial name and fuzzy search will match with edit distance 1 for words of four or more characters.
 
-Pick a food. The quantity sheet opens with a live nutrition preview: calories, protein, carbs, and fat update as you change the amount, the unit, or the number of servings. Any food note ("1 serving = 150 g cooked", for example) surfaces here. Confirm, and the item lands in the meal.
+Pick a food. The quantity sheet opens with a live nutrition preview: calories, protein, carbs, and fat update as you change the amount, the unit, or the number of servings. Any food note ("1 serving = 150 g cooked", for example) surfaces here. Confirm, and the item is added to the meal.
 
-Long-press an item (mobile) or right-click (desktop) for edit / move / copy / delete. Per-meal, the `⋮` menu covers meal-level actions: copy or move every item to another meal, copy the meal to another date, save the meal to your library, or clear it. **Split Recipe** takes a logged recipe and breaks it into its component ingredients in place; each child stays individually editable and the totals stay correct.
+Long-press an item (mobile) or right-click (desktop) for edit / move / copy / delete. **Select Multiple** picks several items, from any meals, to move, copy or delete together. Moves and copies can go to another day (with Yesterday, Today and Tomorrow buttons), and a copy can repeat for up to the next 14 days, handy for planning meals ahead. Per-meal, the `⋮` menu covers meal-level actions: move every item to another meal, copy the meal to another day and meal, save the meal to your library, or clear it. **Split Recipe** takes a logged recipe and breaks it into its component ingredients in place; each child stays individually editable and the totals stay correct.
 
 Full detail: [Diary & meal logging](diary.md).
 
@@ -25,7 +25,7 @@ The macro summary lives at the top of the Diary page. It shows your day's calori
 ![NutriTrace Statistics with calorie trend, average, and goal overlays](../assets/img/nutritrace/04-statistics.png)
 
 
-Switch to **Statistics**. Pick a nutrient, body stat, workout metric, wellness metric, or IF stat from the chip row. The chart underneath renders as bar or line (configurable), with optional overlays for the goal, the trailing average, and a trend line. Date range is a picker at the top; the chart supports zero-baseline toggle, include-today toggle, and show-empty-days toggle.
+Switch to **Statistics**. Pick a nutrient, body stat, workout metric, wellness metric, or IF stat from the chip row. With a wearable connected, the wellness metrics include **Calories Burned**, the total your watch reports for each day (from 1.5.0), so you can compare it with the calories you ate. The chart underneath renders as bar or line (configurable), with optional overlays for the goal, the trailing average, and a trend line. Date range is a picker at the top; the chart supports zero-baseline toggle, include-today toggle, and show-empty-days toggle.
 
 The chip row is drag-reorderable, and any chip you hide via long-press stays hidden until you show it again. Chart.js is loaded as a separate async chunk so the page stays responsive even with a lot of series.
 
@@ -104,7 +104,7 @@ These need your server or the internet, and say so plainly rather than failing q
 | Admin: users, invites, server settings | A message that it needs a connection |
 | Signing in, or signing up a new account | The sign-in screen needs your server |
 
-The menu button shows an amber cloud while anything is waiting, and red if your server refuses it, with the reason said in words and written to **Settings, Diagnostics**; what was refused is kept and tried again rather than dropped. What you log is kept in the browser, so it survives closing the tab, and it goes up on its own when the connection returns, through the same sync the Android app uses: a day changed in two places merges entry by entry rather than one copy overwriting the other. Two tabs cannot send it twice. Nothing is sent while you are offline, and the queue is only cleared once the server has confirmed it. Signing out sends what is waiting first, then clears this browser's copy. If it cannot reach your server, it asks before discarding anything rather than clearing it silently.
+The menu button shows an amber cloud while anything is waiting, and red if your server refuses it, with the reason said in words and written to **Settings, Diagnostics**; what was refused is kept and tried again rather than dropped. What you log is kept in the browser, so it survives closing the tab, and it goes up on its own when the connection returns, through the same sync the Android app uses: a day changed in two places merges entry by entry rather than one copy overwriting the other, and from 1.5.0 a food, meal or measurement changed in two places keeps the newest edit of each field (see [How sync works](../mobile/sync.md#two-edits-of-the-same-thing-the-newer-edit-of-each-field)). Two tabs cannot send it twice. Nothing is sent while you are offline, and the queue is only cleared once the server has confirmed it. Signing out sends what is waiting first, then clears this browser's copy. If it cannot reach your server, it asks before discarding anything rather than clearing it silently.
 
 What is kept is what you look at: a catalog is kept whole the first time its screen lists it, a diary day when you open it, all of your history when Statistics asks for it, and a photo once it has been shown. A day, food or picture this browser has never seen is not there offline: nothing is fetched in the background for later.
 

@@ -100,14 +100,16 @@ NoteTrace's editor actions (Tidy Up, Expand, Summarize, Make a Checklist, Custom
 
 ## NutriTrace
 
-Sixteen tools covering diary reads, wellness reads, and structured writes. The `propose_*` tools are photo-review paths; they display a card the user must confirm before anything writes.
+Eighteen tools covering diary reads, wellness reads, and structured writes. The `propose_*` tools are review paths, from a photo or in text; they display a card the user must confirm before anything writes.
 
 | Tool | Purpose | Args | Returns |
 |------|---------|------|---------|
 | `get_wellness_data` | Wearable metrics (steps, sleep, HR, HRV, readiness, VO2) | `from*`, `to*` | Daily rows across enabled sources |
 | `get_body_composition` | Withings scale data | `from*`, `to*` | Weight, body fat %, muscle mass, visceral fat, ECG, segmental |
-| `get_diary` | One date's diary | `date*` | Meals, items, nutrition, water, day notes, activities |
-| `get_meals` | Saved Meals and Recipes library | `query` | Items, totals, notes |
+| `get_diary` | One date's diary, or every day of a range | `date*`, `to` (last day of a range, up to 31 days a call) | Meals, items, nutrition, water, day notes, activities. With `to`: `days[]`, `days_with_nothing_logged` (counted, not listed), `complete`, `next_from` (where the rest starts) and `more`, about 16,000 characters a call |
+| `get_foods` | The Foods library with ids, page by page (from the next release) | `query` (name or brand, accents aside), `offset` | `count`, `offset`, `next_offset` and `foods[]` (100 a page): id, name, brand, categories, notes |
+| `update_foods` | Rename, translate or tidy foods, many at once (from the next release) | `items*` (array of `{food_id*, name, brand, notes, categories}`, up to 100) | `changed` (each food's old and new name) and `failed`. Nutrition, portions and photos stay as they are. |
+| `get_meals` | Saved Meals and Recipes library, page by page | `query`, `offset` | `count` (every match), `offset`, `returned`, `next_offset`, `complete`, `more` and `meals[]` (50 a page, meals then recipes, by name): items, totals, notes |
 | `get_workouts` | Wearable-synced workouts | `from*`, `to*` | Name, duration, distance, HR, GPS availability |
 | `get_goals` | Nutrition and wellness targets | none | Calorie, macro, nutrient targets |
 | `add_activity_entry` | Log a manual exercise | `name*`, `kcal*`, `date`, `duration_min`, `distance`, `source`, `met`, `is_template` | Diary Activity row |
@@ -117,9 +119,22 @@ Sixteen tools covering diary reads, wellness reads, and structured writes. The `
 | `get_adaptive_tdee` | Learned TDEE from 35-day regression | none | `ready`, `tdee`, `trendKgPerWeek`, `confidence`, `daysAvailable` |
 | `log_food` | Log a real food with full nutrition | `food*`, `meal*`, `portion`, `unit`, `quantity`, `date` | Logged / candidates / no_match / error |
 | `log_quick_calories` | Kcal-only diary row (Fitbit / MFP style) | `meal*`, `kcal*`, `name`, `protein_g`, `carbs_g`, `fat_g`, `date` | Diary row id |
-| `propose_quick_calories` | Photo-based Quick Calories, user must confirm | `name*`, `nutrition*`, `meal`, `date`, `serving_grams`, `serving_size` | Review card shown; nothing logged yet |
-| `propose_food` | Photo-based reusable food, user must confirm | `name*`, `nutrition*`, `brand`, `portion`, `unit`, `meal_hint`, `notes` | Review card shown; nothing saved yet |
+| `propose_quick_calories` | Estimated Quick Calories (a meal photo, or a text ask for quick calories), user must confirm | `name*`, `nutrition*`, `meal`, `date`, `serving_grams`, `serving_size` | Review card shown; nothing logged yet |
+| `propose_food` | Estimated food (a photo, an estimate asked for in text, or a food the search couldn't find), user must confirm | `name*`, `nutrition*`, `brand`, `portion`, `unit`, `notes` | Review card shown; nothing saved yet |
 | `get_activity_log` | Manually-logged activities | `from*`, `to*` | Name, kcal, duration, distance, source per entry |
+
+### NutriTrace coaching
+
+Offered only to people in coaching: the coach tools to anyone with the Coach role (or an admin who coaches), the client tool to anyone with a coach, a request or a past coach. None reads the conversation between a coach and a client, and none sends a recommendation: the `draft_*` tools prepare a draft the coach opens, reviews and sends. See [Coaching](../nutritrace/coaching.md).
+
+| Tool | Purpose | Args | Returns |
+|------|---------|------|---------|
+| `get_coaching_clients` | A coach's active clients | none | Id, name, last logged day, last 7 days on target |
+| `get_client_summary` | One client's last 7 days, targets and context | `client_id*` | Days vs targets, targets, calorie mode, adaptive TDEE, weights, meal names |
+| `get_client_foods` | Search a client's (or the coach's own) foods and recipes | `client_id*`, `query`, `mine` | Id, kind, name, brand, portion, calories and macros |
+| `draft_targets` | Draft recommended targets (not sent) | `client_id*`, `calories`, `protein_g`, `carbs_g`, `fat_g`, `mode`, `note` | A draft card: Open in Targets |
+| `draft_day_plan` | Draft a day plan from catalog items (not sent) | `client_id*`, `date*`, `meals*`, `note` | A draft card with the day's totals: Open in Plans |
+| `get_coach_recommendations` | A client's recommendations, to explain them | `status` | Kind, status, note, contents (targets, plan meals and totals, meal or recipe) |
 
 ## Tool-use loop
 

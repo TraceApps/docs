@@ -36,7 +36,7 @@ Setting any of the three env-locks the tile in Settings, so admins can no longer
 **Restore.** Settings, Backup and Restore, Upload backup. Multer caps uploads at `BACKUP_UPLOAD_MAX_MB` (default `512`). Larger archives should be dropped straight into `BACKUPS_PATH` on the host and restored via the pick-existing-backup path in the UI, which sidesteps the multer cap.
 
 !!! warning "Restore is destructive"
-    Uploading a backup ZIP replaces the current database and uploads tree in-place. Take a Layer 1 copy first, then restore. There is no undo.
+    Uploading a backup ZIP replaces the current database and uploads tree in-place. Take a Layer 1 copy first, then restore. There is no undo. From NutriTrace 1.5.0, a file that isn't that app's Full Backup is refused, and a restore that fails leaves everything as it was.
 
 === "NutriTrace note"
     The optional Open Food Facts (OFF) local mirror (`OFF_LOCAL_DB`) is **not** included in the Full Backup ZIP. That file is a shared read-only reference (roughly 7 to 8 GB of Parquet) that you can redownload at any time via Settings, Open Food Facts, Refresh Now. Keeping it out of the ZIP keeps backups small and restore fast. If you have `OFF_LOCAL_ONLY=1` set (air-gap mode), copy `/data/off-mirror` alongside your Layer 1 snapshot; it is not user data, but you'll want it before your container starts refusing lookups.
@@ -47,7 +47,7 @@ Per-user, not admin-only. Every app has Settings, Data Export where you can down
 
 - **CookTrace**: recipes, pantry, cook diary, shopping, cookbooks.
 - **LiftTrace**: workouts, programs, PRs, body stats.
-- **NutriTrace**: food diary, foods, meals, wellness, body-composition history, streaks.
+- **NutriTrace**: food diary with body measurements, foods, meals, recipes, activities, fasts, settings. No pictures or wellness data, and from 1.5.0 no keys or passwords ([details](../nutritrace/settings.md#backup-and-restore)).
 
 The JSON is documented and stable enough to migrate between instances or to a fresh install. It is **not** a system backup: OIDC providers, SMTP config, admin roles, and other users' data are excluded by design. Treat it as an escape hatch for a single user's data rather than a disaster-recovery mechanism.
 

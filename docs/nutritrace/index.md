@@ -4,6 +4,8 @@ NutriTrace is a self-hosted personal nutrition tracker. It runs as a single Dock
 
 The pitch is short. If you have ever used MyFitnessPal, Cronometer, MacroFactor, or Lose It and thought "I want that, but on my NAS", NutriTrace is what that looks like: a full daily diary with configurable meals, a personal food and recipe library, barcode and label scanning, wearable-informed calorie goals with an inspectable Adaptive TDEE algorithm, a wellness dashboard that pulls from Fitbit / Withings / Garmin / Health Connect, and an in-app AI assistant (Trace) that reads your actual data via tool use rather than making things up.
 
+**[Try the demo](https://traceapps.github.io/nutritrace/)**: it runs in your browser with a month of sample meals, no install or account needed. Coaching, Trace, wellness devices, sync and server settings aren't included.
+
 ## Honest comparisons
 
 **vs MyFitnessPal.** NutriTrace is ad-free, subscription-free, and un-monetizable (AGPL-3.0). The food database is your own foods plus live Open Food Facts and USDA lookups, not MFP's crowdsourced-and-noisy catalog. Barcode scanning works. Recipe builder works. What NutriTrace does not give you is MFP's social layer or its 20-year corpus of user-submitted foods.

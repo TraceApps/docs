@@ -48,9 +48,9 @@ Details in [HTTPS on the LAN](../self-hosting/lan-https.md) and [Cloudflare Tunn
 
 **Symptom:** Trace works with some providers but Gemini calls fail with 404, or the UI shows a "model not found" error after an upgrade.
 
-**Cause:** Google retires Gemini model IDs regularly. The saved user setting still points at a retired one (`gemini-1.5-flash`, `gemini-1.5-pro`, `gemini-2.0-flash`, `gemini-2.0-flash-lite`). The server keeps a `GEMINI_RETIRED` set and auto-remaps to the current default (`gemini-2.5-flash`) on next call, but the remap runs once at boot; a saved user preference can still slip through.
+**Cause:** Google retires Gemini model IDs regularly. The saved user setting still points at a retired one (`gemini-1.5-flash`, `gemini-1.5-pro`, `gemini-2.0-flash`, `gemini-2.0-flash-lite`). The server keeps a `GEMINI_RETIRED` set and sends the current default (`gemini-3.8-flash`) instead on every request, but only for the models its version knows about, so an older version can still ask for one Google has shut down since.
 
-**Fix:** Restart the container to trigger the remap, then open **Settings > Trace AI** and either pick a fresh model from the dropdown or clear the saved setting. If you want to override with a model that is not on the built-in list, use the `__custom__` option (`AI_MODEL_CUSTOM` on CookTrace) and type the ID by hand. See [Model list and Gemini retirement remap](../trace/models.md).
+**Fix:** Update the app, or open **Settings > Trace AI** and either pick a fresh model from the dropdown or clear the saved setting. If you want to override with a model that is not on the built-in list, use the `__custom__` option (`AI_MODEL_CUSTOM` on CookTrace) and type the ID by hand. See [Model list and Gemini retirement remap](../trace/models.md).
 
 ## Saving
 

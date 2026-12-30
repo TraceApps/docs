@@ -9,7 +9,7 @@ All four apps are in Unraid's Community Applications. In the Apps tab, search fo
 ## Prerequisites
 
 - Docker Engine 24+ with the Compose plugin (`docker compose`, not the legacy `docker-compose`).
-- Roughly 200 MB of disk for the container image, plus whatever your data grows to (SQLite database plus uploaded images).
+- Roughly 200 to 400 MB of disk for the container image, depending on the app (NutriTrace is about 370 MB), plus whatever your data grows to (SQLite database plus uploaded images).
 - A long random string for `JWT_SECRET`. Generate one with `openssl rand -base64 48`.
 
 ## Minimal compose file
