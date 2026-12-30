@@ -23,6 +23,16 @@ Each recipe carries:
 
 Rest is its own slot (bread proof, marinade, dough chill) so it rolls into Total without hiding inside Cook. If Total is left blank on save, it auto-calculates as `prep + cook + rest`. If you type your own Total, that value wins. Any of the four can stay empty.
 
+### Paste ingredients and steps
+
+Already have the recipe as text? In the editor, tap **Paste** under the ingredients or the steps and paste a list, or a whole recipe (from the next release). You see the result before **Add to Recipe** adds it after what's already there.
+
+- **Ingredients** are split into amount, unit, name and note. Section names ("Ragù", "For the sauce:") become sections.
+- **Steps** can be numbered, bulleted, one per line, or written as "Step 1: Brown the Pork" with the text below, which becomes the step's title.
+- **A whole recipe** goes to its places by its headings, such as Ingredients and Instructions, in the common European languages and several others. Parts with no place here, such as Tools or Notes, are named under the preview and left out.
+
+Some apps drop the bullets when you copy, so a line like "Salt" can look like a section name. The button beside it switches a line between ingredient and section. Pasting needs no AI and works offline.
+
 ### Per-step photos and rich text
 
 Each step has a camera button that attaches a photo taken or picked on device. In step text, `**bold**`, `*italic*`, and `__underline__` render inline. Times written in a step become timer chips you tap to start (see [Timers](#timers)).
