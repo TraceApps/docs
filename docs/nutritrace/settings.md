@@ -90,8 +90,9 @@ Per-user integrations for food data:
 - **Open Food Facts** (OFF) (`offEnabled`, `offSearchLanguage`, `offSearchCountry`, `offUploadCountry`, `offImportPortion`, `offUsername`, `offPassword`). Also the admin-only **local mirror** controls (auto-refresh schedule, Refresh Now) which are saved in server config, not user prefs. See [Open Food Facts](off.md).
 - **USDA FoodData Central** (`usdaEnabled`, `usdaApiKey`).
 - **Mealie** (`mealieEnabled`, `mealieBaseUrl`, `mealieApiToken`). Token is filtered from client payloads.
+- **Tandoor** (`tandoorEnabled`, `tandoorBaseUrl`, `tandoorApiToken`), from 1.6.0. Token is encrypted on the server.
 
-See [USDA and Mealie integration](usda-mealie.md).
+See [USDA, Mealie and Tandoor integration](usda-mealie.md).
 
 ## AI Assistant
 

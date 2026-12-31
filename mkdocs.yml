@@ -241,7 +241,7 @@ nav:
       - Health Connect (Android): nutritrace/health-connect.md
       - Activity & IF tracking: nutritrace/activity-if.md
       - Open Food Facts: nutritrace/off.md
-      - USDA & Mealie integration: nutritrace/usda-mealie.md
+      - USDA, Mealie & Tandoor: nutritrace/usda-mealie.md
       - Trace in NutriTrace + Smart Log: nutritrace/trace.md
       - Federation API (v1): nutritrace/federation-api.md
       - Public REST API: nutritrace/public-api.md

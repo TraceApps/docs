@@ -1,8 +1,10 @@
-# USDA and Mealie integration
+# USDA, Mealie and Tandoor integration
 
-Two optional per-user sources that live alongside Open Food Facts (OFF) in the Foods picker. **USDA FoodData Central** gives you the US government's own nutrition database (better than OFF for US foods, narrower coverage). **Mealie** pulls your self-hosted recipes into the picker so you can log them the same way you log any other meal.
+Optional per-user sources that live alongside Open Food Facts (OFF) in the Foods picker. **USDA FoodData Central** gives you the US government's own nutrition database (better than OFF for US foods, narrower coverage). **Mealie** pulls your self-hosted recipes into the picker so you can log them the same way you log any other meal.
 
-Both are free. Both are configured per-user under **Settings → Food Sources**. Neither requires anything at the container level unless you want to env-lock the setting.
+**Tandoor** and **CookTrace** bring in recipes with their ingredients.
+
+All are free and configured per-user under **Settings → Food Sources**. None requires anything at the container level unless you want to env-lock the setting.
 
 ## USDA FoodData Central
 
@@ -83,6 +85,38 @@ When you pick a Mealie recipe from the picker, NutriTrace opens it in the Food e
 
 Saved, it's a food in your NutriTrace Foods like any other. It isn't kept in sync with Mealie: if you change the recipe there, pick it again to get its current values. Picking it again always opens it with what Mealie has now; anything you changed in the editor and didn't save comes back on top of that for up to 4 hours.
 
+## Tandoor
+
+From 1.6.0. [Tandoor](https://tandoor.dev/) is a self-hosted recipe manager. If you keep your recipes there, NutriTrace can search them on the Foods screen's **Recipes** tab and bring one in with its ingredients, each with its own nutrition.
+
+### Prerequisite: a running Tandoor instance with a token
+
+Tandoor needs to be reachable from your NutriTrace server (not from the browser). In Tandoor, open **Settings**, then **API**, and make a token. Read access is enough.
+
+### Configure NutriTrace
+
+**Settings, Food Sources, Tandoor**:
+
+1. Toggle **Enable Tandoor** (`tandoorEnabled`).
+2. **Base URL** (`tandoorBaseUrl`): the URL Tandoor is served at, such as `https://tandoor.example.com`. An internal container name works too, but **Open original** and the picture shown before you save only work with an address your browser can open.
+3. **API Token** (`tandoorApiToken`): the token from Tandoor.
+
+NutriTrace tests the connection when you leave the field. The server sends the requests to Tandoor (`POST /api/tandoor/proxy`), and only for recipes. The Android app needs a NutriTrace server for this.
+
+### How Tandoor recipes are imported
+
+Search on the Recipes tab under **Tandoor** or **All** and pick a recipe. The Recipe editor opens with:
+
+- **Name, servings and picture** from Tandoor. Saving keeps a copy of the picture on your NutriTrace server.
+- **Ingredients**, each with the nutrition of its own amount, worked out from the properties its food has in Tandoor.
+- **Totals** the way Tandoor's own recipe page shows them: from the foods, or the values typed onto the recipe when a food is missing one.
+
+If Tandoor has no calories for an ingredient, a note names it, because the total doesn't include it. Add the values to that food in Tandoor and pick the recipe again, or edit the ingredient in NutriTrace.
+
+A saved recipe shows **From Tandoor** with a link to the original. Picking it on the Foods screen and saving again updates the same recipe. Picked after tapping **+** on a meal in the Diary, a recipe is saved and logged right away; one you've imported before is logged as your own copy.
+
+NutriTrace reads Tandoor's nutrients by their FoodData Central id, or by their English name when they have none. Any it can't match are left out.
+
 ## CookTrace
 
 [CookTrace](https://cooktrace-media.github.io/cooktrace/) is the recipes sibling in the TraceApps family. If you keep recipes there, NutriTrace can pull them into the Foods picker's **Recipes** tab as a source chip, mirroring the Mealie flow: pick, open in NT's Recipe editor pre-filled, save into your NT recipes catalog. Picked from the Diary's **+**, a recipe is logged right away instead (from 1.5.0).
@@ -120,7 +154,7 @@ See [Pull a CookTrace recipe into NutriTrace](../cooktrace/nt-federation.md#pull
 
 ## USER_PREFS vs DEVICE_PREFS
 
-`usdaEnabled`, `usdaApiKey`, `mealieEnabled`, `mealieBaseUrl`, `mealieApiToken`, `cooktraceEnabled`, `cooktraceBaseUrl`, and `cooktraceApiToken` are all `USER_PREFS`: they sync with the user across devices. The Mealie and CookTrace API tokens stay on the server side of every federation request (the browser posts to `/api/mealie/proxy` and `/api/cooktrace/proxy`; only the server sees the outbound Bearer header).
+`usdaEnabled`, `usdaApiKey`, `mealieEnabled`, `mealieBaseUrl`, `mealieApiToken`, `tandoorEnabled`, `tandoorBaseUrl`, `tandoorApiToken`, `cooktraceEnabled`, `cooktraceBaseUrl`, and `cooktraceApiToken` are all `USER_PREFS`: they sync with the user across devices. The Mealie, Tandoor and CookTrace requests are made by your server (the browser posts to `/api/mealie/proxy`, `/api/tandoor/proxy` and `/api/cooktrace/proxy`; only the server sees the outbound Bearer header).
 
 ## Related
 

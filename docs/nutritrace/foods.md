@@ -95,13 +95,14 @@ Only the rows you turn on show up in the food editor. Open Food Facts and USDA f
 
 If you already made a custom nutrient with one of these names, such as Copper, it keeps its values and stays separate from the new built-in. Delete the custom one when you no longer need it.
 
-## Import from Open Food Facts / USDA / Mealie
+## Import from Open Food Facts / USDA / Mealie / Tandoor
 
 Each source is a per-user toggle under **Settings → Food Sources**:
 
 - **Open Food Facts**: no key, on by default. Barcode and name lookups; per-serving vs per-100g preference when both are published; optional OFF account credentials for the Share-to-OFF button and per-user language / country biasing. See [Open Food Facts](off.md) for the local-mirror setup.
 - **USDA FoodData Central**: free API key required (`usdaEnabled`, `usdaApiKey`). Per-source data-type badge on results.
 - **Mealie**: self-hosted recipe manager integration. `mealieEnabled`, `mealieBaseUrl`, `mealieApiToken`. Server proxies via `POST /api/mealie/proxy`; the token never touches the browser.
+- **Tandoor** (from 1.6.0): self-hosted recipe manager. Its recipes are on the **Recipes** tab and come in with their ingredients. See [Tandoor](usda-mealie.md#tandoor).
 
 Import from any source puts the food in your Local catalog with a `source` tag preserved for provenance.
 
