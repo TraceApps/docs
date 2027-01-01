@@ -10,7 +10,7 @@ All four apps are in Unraid's Community Applications. In the Apps tab, search fo
 
 - Docker Engine 24+ with the Compose plugin (`docker compose`, not the legacy `docker-compose`).
 - Roughly 200 to 400 MB of disk for the container image, depending on the app (NutriTrace is about 370 MB), plus whatever your data grows to (SQLite database plus uploaded images).
-- A long random string for `JWT_SECRET`. Generate one with `openssl rand -base64 48`.
+- A long random string for `JWT_SECRET`, in `.env` (below). Generate one with `openssl rand -base64 48`, and never leave a value copied from an example: anyone can read those. From NutriTrace 1.5.1 and the next release of the other apps, a server with no `JWT_SECRET` (or one from an example) makes its own and keeps it in `session-secret.key` next to the database.
 
 ## Minimal compose file
 
@@ -31,7 +31,6 @@ Pick the tab for the app you're installing. Each snippet is a complete, working 
         environment:
           DB_PATH: /data/db/cooktrace.db
           UPLOADS_PATH: /data/uploads
-          JWT_SECRET: change-me-to-a-long-random-string
         env_file: .env
         restart: unless-stopped
     ```
@@ -53,7 +52,6 @@ Pick the tab for the app you're installing. Each snippet is a complete, working 
         environment:
           DB_PATH: /data/db/lifttrace.db
           UPLOADS_PATH: /data/uploads
-          JWT_SECRET: change-me-to-a-long-random-string
         restart: unless-stopped
     ```
 
@@ -74,7 +72,6 @@ Pick the tab for the app you're installing. Each snippet is a complete, working 
         environment:
           DB_PATH: /data/db/notetrace.db
           UPLOADS_PATH: /data/uploads
-          JWT_SECRET: change-me-to-a-long-random-string
         env_file: .env
         restart: unless-stopped
     ```
@@ -96,7 +93,6 @@ Pick the tab for the app you're installing. Each snippet is a complete, working 
         environment:
           DB_PATH: /data/db/nutritrace.db
           UPLOADS_PATH: /data/uploads
-          JWT_SECRET: change-me-to-a-long-random-string
         env_file: .env
         restart: unless-stopped
     ```
@@ -132,12 +128,13 @@ Both volumes are plain bind mounts. Back them up with the same tool you use for 
 
 ## Using an `.env` file
 
-Anything past the required trio (`DB_PATH`, `UPLOADS_PATH`, `JWT_SECRET`) is easier to keep out of the compose file. Create `.env` next to `docker-compose.yml`:
+Anything past `DB_PATH` and `UPLOADS_PATH` is easier to keep out of the compose file, and secrets belong there. Create `.env` next to `docker-compose.yml`:
 
 ```env
-JWT_SECRET=paste-openssl-rand-base64-48-output-here
-TOKEN_ENC_KEY=paste-another-openssl-rand-base64-48-here
-RECOVERY_TOKEN=one-more-random-string
+# Each value is your own output of: openssl rand -base64 48
+JWT_SECRET=
+TOKEN_ENC_KEY=
+RECOVERY_TOKEN=
 
 SMTP_HOST=smtp.example.com
 SMTP_PORT=587
