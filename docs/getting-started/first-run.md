@@ -13,8 +13,8 @@ The wizard is short by design:
 
 Every account created after this one is a normal user by default. You can promote another account to admin later from **Settings** then **User Management**.
 
-!!! warning "Set `JWT_SECRET` before you visit the wizard"
-    The server refuses to start in production with the built-in `dev-secret`. If you skipped it, the wizard never loads. Set `JWT_SECRET` to a long random string (`openssl rand -base64 48`), `docker compose up -d` again, then reload the page.
+!!! warning "Set your own `JWT_SECRET`"
+    Sessions are signed with `JWT_SECRET`. Set it to a long random string of your own (`openssl rand -base64 48`), never a value copied from an example. Releases up to NutriTrace 1.5.0, NoteTrace 1.2.0, CookTrace 1.4.1 and LiftTrace 1.4.0 fall back to a value anyone can read when it is unset, so anyone could sign in as an administrator: set it, or update. From NutriTrace 1.5.1 and the next release of the other apps, a server without one (or with a value from an example) makes its own and keeps it in `session-secret.key` next to the database; keep that file with your data.
 
 ## Password policy
 
